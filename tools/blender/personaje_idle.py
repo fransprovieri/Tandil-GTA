@@ -75,14 +75,17 @@ for pb in arm.pose.bones: pb.matrix_basis = Matrix.Identity(4)
 # palmas mirando adelante. En cada cuadro: brazos un poco atrás, codo más abierto y palmas giradas hacia el
 # cuerpo. Una sola vez por importación (marca "brazos_ajustados"; para cambiar valores, volver a correr
 # personaje_meshy.py, que reimporta las animaciones originales).
-RUN_BACK = globals().get("RUN_BACK", 12); RUN_CODO = globals().get("RUN_CODO", 12)
-AJUSTES = {"Running": (RUN_BACK, RUN_CODO), "Walking": (0, 0)}
+# SWING = cuánto del balanceo original queda (1 = igual que Meshy; 0.6 = los brazos van y vienen menos,
+# alrededor de su posición media: así no se van tan atrás del torso)
+RUN_BACK = globals().get("RUN_BACK", 4); RUN_CODO = globals().get("RUN_CODO", 12)
+RUN_SWING = globals().get("RUN_SWING", 0.6); WALK_SWING = globals().get("WALK_SWING", 0.65)
+AJUSTES = {"Running": (RUN_BACK, RUN_CODO, RUN_SWING), "Walking": (0, 0, WALK_SWING)}
 sc = bpy.context.scene
 fixed = {}
-for name, (back, codo) in AJUSTES.items():
+for name, (back, codo, swing) in AJUSTES.items():
     a = bpy.data.actions.get(name)
     if not a or a.get("brazos_ajustados"): continue
-    a["brazos_ajustados"] = [back, codo, TW_ARM, TW_FORE]
+    a["brazos_ajustados"] = [back, codo, swing, TW_ARM, TW_FORE]
     ad.action = a
     frames = set()
     for fc in (a.fcurves if hasattr(a, "fcurves") else []):
@@ -92,8 +95,24 @@ for name, (back, codo) in AJUSTES.items():
             for st in lay.strips:
                 for cb in st.channelbags:
                     for fc in cb.fcurves: frames.update(round(k.co[0], 4) for k in fc.keyframe_points)
+    # balanceo más chico: el giro de cada brazo se acerca a su giro medio del ciclo
+    SW = [side + "Arm" for side in ("Left", "Right")]
+    qs = {n: [] for n in SW}
+    if swing < 0.999:
+        for f in sorted(frames):
+            sc.frame_set(int(f), subframe=f - int(f))
+            for n in SW: qs[n].append(P(n).rotation_quaternion.copy())
+        mean = {}
+        for n in SW:
+            ref = qs[n][0]; acc = Quaternion((0, 0, 0, 0))
+            for q in qs[n]:
+                q = q if ref.dot(q) >= 0 else -q
+                acc = Quaternion((acc.w + q.w, acc.x + q.x, acc.y + q.y, acc.z + q.z))
+            acc.normalize(); mean[n] = acc
     for f in sorted(frames):
         sc.frame_set(int(f), subframe=f - int(f))
+        if swing < 0.999:
+            for n in SW: P(n).rotation_quaternion = mean[n].slerp(P(n).rotation_quaternion, swing)
         bpy.context.view_layer.update()
         for side, s in (("Left", 1), ("Right", -1)):
             if back: rot_world(P(side + "Arm"), "X", back)
