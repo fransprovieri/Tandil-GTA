@@ -49,6 +49,8 @@ function streetviewSelection() {
 
 export default defineConfig({
   plugins: [streetviewSelection()],
+  // rutas relativas: el sitio publicado vive en fransprovieri.github.io/Tandil-GTA/ (GitHub Pages)
+  base: './',
   // sólo se ignora la carpeta data/ de la raíz (datos crudos); public/data sí se sirve
   server: { watch: { ignored: ['**/streetview/**', '**/Imagenes referencia/**', '**/Modelos 3D meshy/**', resolve('data').replace(/\\/g, '/') + '/**'] } },
   build: { target: 'es2022', rollupOptions: { input: { main: resolve('index.html'), review: resolve('review.html'), kit: resolve('kit.html'), models: resolve('models.html') } } },
