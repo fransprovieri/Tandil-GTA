@@ -45,7 +45,7 @@ export function buildStreets(map, layout, cfg, mats) {
     const ga = map.gridAngle || 0, mbs = [new MeshBuilder(), new MeshBuilder()];
     const piece = CB.piece ?? 4;
     for (const st of map.streets) {
-      const whole = (CB.streets || []).includes(st.name);
+      const whole = (CB.streets || []).includes(st.name) || (CB.fromOSM && ['cobblestone', 'sett', 'unhewn_cobblestone'].includes(st.surface));
       const { L, R } = G.stripEdges(st.pts, roadWidthOf(cfg, st.name) + (CB.extraWidth ?? 1));
       for (let i = 0; i + 1 < st.pts.length; i++) {
         const a = st.pts[i], b = st.pts[i + 1], len = G.dist(a, b);

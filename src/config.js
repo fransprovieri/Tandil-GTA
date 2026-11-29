@@ -40,7 +40,10 @@ const cfg = {
     // adoquines (textura del usuario, public/textures/adoquin): calzada a menos de aroundPlaza m de la
     // manzana de la plaza, más las calles enteras de 'streets' (nombres). tile = m por repetición
     // (12 hileras: ~12 cm cada una); tint = tono que multiplica la textura (0xffffff = tal cual)
-    cobbles: { enabled: true, aroundPlaza: 18, streets: [], tile: 1.45, tint: 0xffffff, piece: 4, extraWidth: 1 },
+    // fromOSM: también todas las calles que OpenStreetMap marca como adoquín (cobblestone/sett): en la zona
+    // son casi todas; quedan de asfalto 9 de Julio y un tramo de San Martín (la foto satelital no alcanza
+    // para distinguirlo: adoquín y asfalto se ven del mismo gris)
+    cobbles: { enabled: true, fromOSM: true, aroundPlaza: 18, streets: [], tile: 1.45, tint: 0xffffff, piece: 4, extraWidth: 1 },
 
     markings: {
       enabled: true,
@@ -569,11 +572,12 @@ const cfg = {
   // ---------------------------------------------------------------------------
   // LUZ, CIELO, NIEBLA
   // ---------------------------------------------------------------------------
-  // Hora: ~15 h de fines de noviembre en Tandil (sol real: ~56° de altura, rumbo ~290°).
+  // Hora: ~17:30 h de fines de noviembre en Tandil (sol real: ~28° de altura, rumbo ~262°, casi oeste).
+  // (antes: 15 h = elevation 56, azimuth 290)
   // Referencias: 17 h ≈ elevation 35 · 18:30 h ≈ 20 (dorado) · 13 h ≈ 72 (sombras cortas).
   sun: {
-    elevation: 56,            // altura del sol sobre el horizonte (°). Más bajo = más tarde, sombras más largas
-    azimuth: 290,             // dirección (° desde el norte, horario). 290 ≈ oeste-noroeste
+    elevation: 28,            // altura del sol sobre el horizonte (°). Más bajo = más tarde, sombras más largas
+    azimuth: 262,             // dirección (° desde el norte, horario). 262 ≈ oeste (al atardecer, en verano, baja hacia el oeste-sudoeste)
     intensity: 3.8,
     color: 0xfff1dc,          // blanco apenas cálido (para atardecer: 0xffd39a)
     shadowArea: 110,          // lado del área con sombras alrededor del personaje (m). Más chico = sombras más nítidas (antes 180: la del personaje salía muy tenue)
@@ -835,7 +839,7 @@ const cfg = {
       // con todo mate (grime.matte) sólo da luz difusa pareja, no brillos
       // las sombras de SA son oscuras y marcadas: sol fuerte y relleno moderado
       // shadowSoftness: borde de las sombras difuso como en SA (0 = nítido)
-      sun: { intensity: 3.3, color: 0xffe9c8, shadowSoftness: 3.5 },  // shadowSoftness antes 6 (la sombra del personaje casi no se veía)
+      sun: { intensity: 3.2, color: 0xffdcb0, shadowSoftness: 3.5 },  // color: más cálido de tarde (a las 15 h era 0xffe9c8)  // shadowSoftness antes 6 (la sombra del personaje casi no se veía)
       ambient: { skyColor: 0xd4ecf2, groundColor: 0x8a7a62, intensity: 1.0, envIntensity: 0.55 },
       renderer: { exposure: 0.9 },
       post: {
