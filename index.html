@@ -4,6 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
     <title>Plaza Independencia — Tandil</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#15120e" />
     <style>
       html, body { margin: 0; height: 100%; overflow: hidden; background: #d9c9b0; font-family: system-ui, sans-serif; }
       #app { position: fixed; inset: 0; }
@@ -35,6 +39,13 @@
         font-family: system-ui, sans-serif; font-size: 12px; opacity: 0.8; }
       #loading .what { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
       #loading.error .bar > i { background: #b33; }
+      /* celular en vertical: pedir que lo giren */
+      #rotate { display: none; position: fixed; inset: 0; z-index: 20; flex-direction: column; align-items: center;
+        justify-content: center; gap: 18px; background: rgba(15, 12, 9, 0.93); color: #f2e6cf; text-align: center;
+        font-family: 'Arial Black', Impact, system-ui, sans-serif; font-size: 22px; padding: 24px; }
+      #rotate .ico { font-size: 64px; animation: girar 2s ease-in-out infinite; }
+      #rotate small { font-family: system-ui, sans-serif; font-size: 14px; opacity: 0.75; }
+      @keyframes girar { 0%, 30% { transform: rotate(0deg); } 60%, 100% { transform: rotate(-90deg); } }
     </style>
   </head>
   <body>
@@ -44,6 +55,7 @@
       <div class="bar"><i></i></div>
       <div class="row"><span class="what">Cargando mapa…</span><span class="pct">0%</span></div>
     </div>
+    <div id="rotate"><div class="ico">📱</div><div>Girá el celular</div><small>El juego se ve en horizontal · tocá para pantalla completa</small></div>
     <div id="app"></div>
     <div id="touch"><div id="stick-base"><div id="stick-knob"></div></div></div>
     <div id="help" class="hud"></div>

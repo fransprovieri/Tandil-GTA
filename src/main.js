@@ -19,6 +19,8 @@ import { buildHorizon } from './world/horizon.js';
 import { createPost } from './post.js';
 import { applyGrime } from './world/grime.js';
 import { loading } from './loading.js';
+import { setupMobile } from './mobile.js';
+setupMobile();
 
 // ---------- calidad (auto: celular/pantalla chica = baja) ----------
 const isLowDevice = matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) < 700;
