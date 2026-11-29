@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import * as G from '../lib/geo.js';
 import { flatPoly, slab, merge, MeshBuilder } from './geomutil.js';
 import { roadWidthOf } from './layout.js';
+const loader = new THREE.TextureLoader();
 
 export function buildStreets(map, layout, cfg, mats) {
   const S = cfg.streets, M = S.markings;
@@ -29,6 +30,48 @@ export function buildStreets(map, layout, cfg, mats) {
     const m = new THREE.Mesh(mb.build(), mats.cobble);
     m.receiveShadow = true;
     group.add(m);
+  }
+
+  // --- adoquines alrededor de la plaza (config.streets.cobbles): la calzada de cada calle a menos
+  // de aroundPlaza m de la manzana de la plaza (y las calles enteras de 'streets'). Las hileras van
+  // cruzando la calle; la textura (public/textures/adoquin) mide 'tile' m por repetición.
+  const CB = S.cobbles;
+  if (CB?.enabled && layout.plazaBlock) {
+    const ring = layout.plazaBlock.lot, near = (p) => {
+      let d = Infinity;
+      for (let i = 0; i < ring.length; i++) d = Math.min(d, G.distToSeg(p, ring[i], ring[(i + 1) % ring.length]));
+      return d;
+    };
+    const ga = map.gridAngle || 0, mbs = [new MeshBuilder(), new MeshBuilder()];
+    const piece = CB.piece ?? 4;
+    for (const st of map.streets) {
+      const whole = (CB.streets || []).includes(st.name);
+      const { L, R } = G.stripEdges(st.pts, roadWidthOf(cfg, st.name) + (CB.extraWidth ?? 1));
+      for (let i = 0; i + 1 < st.pts.length; i++) {
+        const a = st.pts[i], b = st.pts[i + 1], len = G.dist(a, b);
+        if (len < 0.01) continue;
+        const d = G.norm(G.sub(b, a)), n = G.left(d);
+        // las calles de una dirección y las cruzadas van en mallas distintas (en los cruces gana una)
+        const k = Math.abs(Math.cos(Math.atan2(d[1], d[0]) - ga)) > 0.7 ? 0 : 1;
+        const steps = Math.max(1, Math.ceil(len / piece));
+        for (let s = 0; s < steps; s++) {
+          const t0 = s / steps, t1 = (s + 1) / steps;
+          const mid = G.lerp2(a, b, (t0 + t1) / 2);
+          if (!whole && near(mid) > CB.aroundPlaza) continue;
+          const q = [G.lerp2(R[i], R[i + 1], t0), G.lerp2(R[i], R[i + 1], t1), G.lerp2(L[i], L[i + 1], t1), G.lerp2(L[i], L[i + 1], t0)];
+          const v = q.map((p) => [p[0], 0.004 + k * 0.002, -p[1]]);
+          const uv = q.map((p) => [G.dot(p, n) / CB.tile, G.dot(p, d) / CB.tile]);   // u cruza la calle, v a lo largo
+          mbs[k].quad(v[0], v[1], v[2], v[3], [0, 1, 0], uv);
+        }
+      }
+    }
+    const t = loader.load(CB.texture || 'textures/adoquin/color.jpg');
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+    const mat = new THREE.MeshStandardMaterial({ map: t, color: CB.tint ?? 0xffffff, roughness: 0.95, metalness: 0 });
+    for (const mb of mbs) {
+      if (!mb.pos.length) continue;
+      const m = new THREE.Mesh(mb.build(), mat); m.receiveShadow = true; m.name = 'adoquines calle'; group.add(m);
+    }
   }
 
   // --- veredas elevadas con cordón ---

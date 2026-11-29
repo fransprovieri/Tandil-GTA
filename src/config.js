@@ -37,6 +37,10 @@ const cfg = {
 
     // 'asphalt' = todo asfalto; 'osm' = adoquines donde OSM dice cobblestone/sett
     surface: 'asphalt',
+    // adoquines (textura del usuario, public/textures/adoquin): calzada a menos de aroundPlaza m de la
+    // manzana de la plaza, más las calles enteras de 'streets' (nombres). tile = m por repetición
+    // (12 hileras: ~12 cm cada una); tint = tono que multiplica la textura (0xffffff = tal cual)
+    cobbles: { enabled: true, aroundPlaza: 18, streets: [], tile: 1.45, tint: 0xffffff, piece: 4, extraWidth: 1 },
 
     markings: {
       enabled: true,
