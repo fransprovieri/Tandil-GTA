@@ -1,0 +1,15 @@
+﻿node_modules/
+dist/
+.env
+.claude/settings.local.json
+
+# referencias y material de trabajo pesado (quedan sólo en la PC)
+streetview/
+Imagenes referencia/
+Texturas/
+Modelos 3D meshy/
+data/meshy_raw/
+*.blend1
+
+# capturas de depuración
+debug-*.jpg

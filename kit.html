@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kit de fachadas</title>
+    <style>
+      :root { --bg: #1b1c1f; --panel: #25272b; --line: #383b41; --text: #e9e6df; --muted: #9a978f; --no: #d06a5a; --sel: #f2c14e; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.4 system-ui, sans-serif; }
+      header { position: sticky; top: 0; z-index: 2; background: var(--panel); border-bottom: 1px solid var(--line); padding: 10px 16px; display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; }
+      header h1 { font-size: 16px; margin: 0; }
+      header p { margin: 0; color: var(--muted); font-size: 12px; flex-basis: 100%; }
+      #saved { margin-left: auto; color: var(--muted); font-size: 12px; }
+      main { padding: 8px 16px 40px; }
+      h2 { font-size: 15px; color: var(--sel); margin: 20px 0 4px; }
+      h2 small { color: var(--muted); font-weight: normal; }
+      .grid { display: flex; flex-wrap: wrap; gap: 10px; }
+      .mod { position: relative; background: #000; border: 2px solid transparent; border-radius: 6px; padding: 0; cursor: pointer; color: inherit; font: inherit; }
+      .mod img { display: block; height: 120px; width: auto; border-radius: 4px; }
+      .mod .tag { position: absolute; left: 4px; top: 4px; background: #000a; font-size: 11px; padding: 1px 6px; border-radius: 4px; }
+      .mod.off { border-color: var(--no); }
+      .mod.off img { opacity: 0.3; filter: grayscale(1); }
+      .mod.off::after { content: "vetado"; position: absolute; inset: 0; display: grid; place-items: center; color: var(--no); font-weight: 700; font-size: 16px; }
+      .mod:focus-visible { outline: 2px solid var(--sel); outline-offset: 2px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Kit de fachadas</h1>
+      <span>vetados <b id="n-off">0</b> de <b id="n-all">0</b></span>
+      <span id="saved">—</span>
+      <p>Hacé clic en un módulo para vetarlo (otro clic lo recupera). Se guarda solo. Después corré <code>npm run kit-build</code> y recargá el juego.</p>
+    </header>
+    <main id="main"></main>
+    <script type="module" src="/src/kitReview.js"></script>
+  </body>
+</html>

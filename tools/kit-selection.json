@@ -1,0 +1,10 @@
+{
+  "_info": "Módulos del kit de fachadas elegidos de streetview/kit_cand (número = el del archivo). Tipos: local, casa (planta baja), antiguo, depto, torre (pisos), remate (cornisa/pretil), liso (medianeras).",
+  "local": [23, 46, 54, 60, 74, 75, 173, 195, 218, 222, 224, 237, 244, 278, 286, 303],
+  "casa": [2, 5, 10, 19, 33, 59, 66, 87, 93, 116, 142, 144, 146, 148, 154, 165, 189, 203, 212, 214, 250, 259, 294],
+  "antiguo": [6, 11, 32, 63, 67, 72, 166, 168, 182, 190, 209],
+  "depto": [24, 30, 65, 108, 172, 242, 245, 263, 272, 281, 298],
+  "torre": [53, 58, 128, 153, 192, 251],
+  "remate": [84, 101, 130, 207, 210, 213, 266, 291],
+  "liso": [88, 160]
+}

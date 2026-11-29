@@ -1,0 +1,43 @@
+{
+  "_nota": "Trazado limpio de la plaza. Coordenadas en metros en el marco de la manzana: u = a lo largo de Belgrano desde la esquina con Chacabuco (0) hasta Gral. Rodríguez (~235); v = desde Belgrano (0) hacia Gral. Pinto (~157), medidas desde el cordón. Vista de referencia con grilla cada 5 m: data/ortho/plaza_frame.jpg (node tools/plaza-frame.mjs). Caminos: de 'de' a 'a' (un nudo o [u, v]), 'ancho' en metros; se cortan en el cordón. La vereda perimetral (franja de tierra + losas) se ajusta en config.js -> plaza.edge.",
+  "nudos": {
+    "centro": [112.5, 80.5],
+    "oeste": [68.5, 80.5],
+    "este": [159.0, 80.5],
+    "esquinaChacabucoBelgrano": [0, 0],
+    "esquinaChacabucoPinto": [-1.1, 154.7],
+    "esquinaRodriguezBelgrano": [235.4, 0],
+    "esquinaRodriguezPinto": [234.8, 159.6]
+  },
+  "caminos": [
+    { "nombre": "eje central (Belgrano - Pinto)", "de": [112.5, -2], "a": [112.5, 162], "ancho": 5.6 },
+    { "nombre": "transversal oeste", "de": "centro", "a": "oeste", "ancho": 3.6 },
+    { "nombre": "transversal este", "de": "centro", "a": "este", "ancho": 3.6 },
+    { "nombre": "diagonal hacia Chacabuco y Pinto", "de": "oeste", "a": "esquinaChacabucoPinto", "ancho": 3.8 },
+    { "nombre": "diagonal hacia Chacabuco y Belgrano", "de": "oeste", "a": "esquinaChacabucoBelgrano", "ancho": 3.8 },
+    { "nombre": "diagonal hacia Rodríguez y Pinto", "de": "este", "a": "esquinaRodriguezPinto", "ancho": 3.8 },
+    { "nombre": "diagonal hacia Rodríguez y Belgrano", "de": "este", "a": "esquinaRodriguezBelgrano", "ancho": 3.8 }
+  ],
+  "fuente": { "_nota": "centro de la fuente: queda al este del nudo, entre las dos diagonales, sin pisarlas", "centro": [177.5, 80.5] },
+  "explanadas": [
+    { "nombre": "rotonda del obelisco", "centro": "centro", "radio": 9.5 }
+  ],
+  "canteros": {
+    "_nota": "Pasto en todo lo que queda entre caminos, salvo los márgenes de tierra y las explanadas de tierra; más los canteros redondos.",
+    "margenCaminos": 8.5,
+    "margenVereda": 8.0,
+    "redondeo": 9.0,
+    "explanadasTierra": [
+      { "nombre": "alrededor de la rotonda", "centro": "centro", "radio": 22 },
+      { "nombre": "nudo oeste", "centro": [62, 80.5], "radio": 22 },
+      { "nombre": "fuente", "centro": [178, 82], "radio": 30 },
+      { "nombre": "glorieta", "centro": [214, 82], "radio": 14 }
+    ],
+    "redondos": [
+      { "nombre": "cantero redondo (estatua) junto al nudo oeste", "centro": [48, 79.6], "radio": 6 },
+      { "nombre": "cantero redondo lado Belgrano, oeste", "centro": [64, 42.6], "radio": 9.5 },
+      { "nombre": "cantero redondo lado Pinto, oeste", "centro": [62, 116.6], "radio": 8 },
+      { "nombre": "cantero redondo lado Belgrano, este", "centro": [176, 41.6], "radio": 7.5 }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "resource": "multi-image-to-3d",
+  "task": {
+    "id": "01a223d9-89dc-7090-9946-ec4554517165",
+    "type": "multi-image-to-3d",
+    "name": "",
+    "status": "SUCCEEDED",
+    "progress": 100,
+    "preceding_tasks": 0,
+    "created_at": 1795897790830,
+    "started_at": 1795897790843,
+    "finished_at": 1795897886697,
+    "expires_at": 1796157086697,
+    "task_error": null,
+    "model_urls": {
+      "glb": "https://assets.meshy.ai/48ec6a3b-a681-42d5-8232-2f423baae455/tasks/01a223d9-89dc-7090-9946-ec4554517165/output/model.glb?Expires=1796157086&Signature=lB~4c5UsCfnG7KvApyrmmbEquox~9XzFR5O7tTfxk3AWIyEVg37ftLDP~mB93YXn8PgWyb1leHR3dW9yEDvm9iLCOiePwZOf3M4XHTCQ3oqAK5oaxQspoCRSZTcdyTNZUzgRy61bl2csn40skPK81RKr0DO0e5uwXcHFoOnOKiIbJ7HltBoJNqD7pY0xOcfzU~C61fQ9LYRh9MCg2I43RmEennrMkpjMuCveN3CqnfCmy60a6nn6-9uwAWjD-14PTRwmpMkFwxNBDagDMMfPRnKYYNSyojn9i-fcyeOzamYtiyqREARMPvqGnBSoEp9CoaHxtfui9GyDknzXFyJ-fQ__&Key-Pair-Id=K1VGYTHIYLM9UM"
+    },
+    "texture_urls": [
+      {
+        "base_color": "https://assets.meshy.ai/48ec6a3b-a681-42d5-8232-2f423baae455/tasks/01a223d9-89dc-7090-9946-ec4554517165/output/texture_0.png?Expires=1796157086&Signature=Xt0OXuC34bfUMPZJ91ScFXGRW~sur-PvfHWz~wr56f8QL0v8dUzxajVrAkmNLYgOEIWP~Qv0AIcqCgszTBI2ggiGJWcWO8FKKh7i5HrtBpQx~ucdYdZYIfjngQjfb-1ygjS7R0NWtxlajuPd~nUZuOjBqA~UEZ4XWARlvsEcLhdWqMQztYHh-NnrkE7bO8Nwmw7Y-bfmEh52VPjuwrh1dvfhO1662XyZ7nmnwCv-Fe6sHtcHTHZcJ-NJ7-JkhO~UYgavEPh4pAEDJxJq~svRjuAKNFdLWvImxXAPJi9s6ysJN92SUnUz~GorkVvZckTWJVTbXM8MR8cKI3zKxa0OQA__&Key-Pair-Id=K1VGYTHIYLM9UM"
+      }
+    ],
+    "thumbnail_url": "https://assets.meshy.ai/48ec6a3b-a681-42d5-8232-2f423baae455/tasks/01a223d9-89dc-7090-9946-ec4554517165/output/preview.png?Expires=1796157086&Signature=AOUH3XbLTXjXeGsGOc1b1U0CEBeqGM5-0vIUbY07p7eXR20WXjexw6EuPqk48Rzogyo94jvtwaM3heVpxwj9tq3Ngc2cUKNfv4UZyVW3M~w1kGHGS7bvb9OM1s8k-aVuVoab2O0zkA4pId649HF0CK8F9unpcFBAXDnjpd1wzsr4qoWe7MV2zqMJBOqFDaxiAwL1BDM5xcTMqtU7TwvLhoHQCDP5PF3o2M9ScbG62x6P~vUiZsvBupVg51RGdT5KdvlreZUlhSdi9CrmsYdQSP2eai1iDAPOr72VNojdLpvzxX5hIRxfUx~kFKwQdstTJ9eXFyt06A6MXVGb0sp6YA__&Key-Pair-Id=K1VGYTHIYLM9UM",
+    "consumed_credits": 30,
+    "texture_prompt": "",
+    "texture_image_url": "",
+    "text_style_prompt": "",
+    "image_style_url": "",
+    "art_style": "",
+    "object_prompt": "",
+    "style_prompt": "",
+    "negative_prompt": "",
+    "model_url": "https://assets.meshy.ai/48ec6a3b-a681-42d5-8232-2f423baae455/tasks/01a223d9-89dc-7090-9946-ec4554517165/output/model.glb?Expires=1796157086&Signature=lB~4c5UsCfnG7KvApyrmmbEquox~9XzFR5O7tTfxk3AWIyEVg37ftLDP~mB93YXn8PgWyb1leHR3dW9yEDvm9iLCOiePwZOf3M4XHTCQ3oqAK5oaxQspoCRSZTcdyTNZUzgRy61bl2csn40skPK81RKr0DO0e5uwXcHFoOnOKiIbJ7HltBoJNqD7pY0xOcfzU~C61fQ9LYRh9MCg2I43RmEennrMkpjMuCveN3CqnfCmy60a6nn6-9uwAWjD-14PTRwmpMkFwxNBDagDMMfPRnKYYNSyojn9i-fcyeOzamYtiyqREARMPvqGnBSoEp9CoaHxtfui9GyDknzXFyJ-fQ__&Key-Pair-Id=K1VGYTHIYLM9UM",
+    "hd_texture": true,
+    "texture_resolution": "4k"
+  },
+  "saved_files": [
+    "F:\\Tandil GTA\\tools\\personaje\\meshy_pj\\model.glb",
+    "F:\\Tandil GTA\\tools\\personaje\\meshy_pj\\thumbnail.png"
+  ],
+  "skipped": [
+    {
+      "key": "texture.0.base_color",
+      "reason": "embedded_textures"
+    }
+  ],
+  "downloaded_at": "2026-11-28T20:31:28.659Z"
+}

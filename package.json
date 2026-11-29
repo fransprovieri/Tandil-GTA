@@ -1,0 +1,33 @@
+{
+  "name": "tandil-gta",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Recorrido 3D de la Plaza Independencia de Tandil (uso personal)",
+  "scripts": {
+    "dev": "vite --open",
+    "build": "vite build",
+    "preview": "vite preview",
+    "fetch-osm": "node tools/fetch-osm.mjs",
+    "build-map": "node tools/build-map.mjs",
+    "fetch-textures": "node tools/fetch-textures.mjs",
+    "sv-panos": "node tools/sv-panos.mjs",
+    "sv-fetch": "node tools/sv-fetch.mjs",
+    "sv-rectify": "node tools/sv-rectify.mjs",
+    "sv-auto": "node tools/sv-auto.mjs",
+    "sv-pack": "node tools/sv-pack.mjs",
+    "sv-heights": "node tools/sv-heights.mjs",
+    "kit-candidates": "node tools/kit-candidates.mjs",
+    "kit-build": "node tools/kit-build.mjs"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.14.0",
+    "postprocessing": "^6.36.4",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "jpeg-js": "^0.4.4",
+    "meshoptimizer": "^0.22.0",
+    "vite": "^8.3.8"
+  }
+}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Revisión de fachadas</title>
+    <style>
+      :root { --bg: #1b1c1f; --panel: #25272b; --line: #383b41; --text: #e9e6df; --muted: #9a978f; --ok: #5cc27a; --no: #d06a5a; --sel: #f2c14e; }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.4 system-ui, sans-serif; }
+      header { position: sticky; top: 0; z-index: 5; background: var(--panel); border-bottom: 1px solid var(--line); padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+      header h1 { font-size: 16px; margin: 0 12px 0 0; }
+      header .stat { color: var(--muted); }
+      header .stat b { color: var(--text); }
+      header select, header label { color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; }
+      #saved { margin-left: auto; color: var(--muted); font-size: 12px; }
+      .help { color: var(--muted); font-size: 12px; width: 100%; }
+      main { display: grid; grid-template-columns: 320px 1fr; gap: 16px; padding: 16px; }
+      @media (max-width: 900px) { main { grid-template-columns: 1fr; } #mapwrap { position: static !important; } }
+      #mapwrap { position: sticky; top: 90px; align-self: start; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
+      #map { width: 100%; height: auto; display: block; }
+      #map .chunk { stroke-width: 3; cursor: pointer; }
+      #map .chunk.cur { stroke-width: 7; }
+      .legend { font-size: 12px; color: var(--muted); margin-top: 6px; display: flex; gap: 10px; flex-wrap: wrap; }
+      .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+      h2 { font-size: 15px; margin: 18px 0 8px; color: var(--sel); }
+      .card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px; margin-bottom: 10px; scroll-margin-top: 100px; }
+      .card.cur { outline: 2px solid var(--sel); }
+      .card .top { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; margin-bottom: 8px; }
+      .card .top .id { color: var(--muted); font-size: 12px; }
+      .card .top .state { margin-left: auto; font-size: 12px; }
+      .opts { display: flex; gap: 10px; flex-wrap: wrap; align-items: stretch; }
+      .opt { position: relative; border: 2px solid transparent; border-radius: 6px; cursor: pointer; background: #000; padding: 0; color: inherit; }
+      .opt img { display: block; height: 170px; width: auto; max-width: 100%; border-radius: 4px; }
+      .opt .tag { position: absolute; left: 4px; top: 4px; background: #000a; padding: 1px 6px; border-radius: 4px; font-size: 12px; }
+      .opt .raw { position: absolute; right: 4px; bottom: 4px; background: #000a; color: var(--text); border: 0; border-radius: 4px; font-size: 11px; padding: 2px 6px; cursor: zoom-in; }
+      .opt.on { border-color: var(--sel); }
+      .none { width: 120px; min-height: 120px; display: grid; place-items: center; text-align: center; background: var(--bg); border: 2px dashed var(--line); border-radius: 6px; cursor: pointer; color: var(--muted); padding: 6px; font: inherit; }
+      .none.on { border-color: var(--no); color: var(--text); border-style: solid; }
+      #lightbox { position: fixed; inset: 0; background: #000d; display: none; place-items: center; z-index: 10; cursor: zoom-out; }
+      #lightbox img { max-width: 92vw; max-height: 92vh; }
+      button:focus-visible, .opt:focus-visible { outline: 2px solid var(--sel); outline-offset: 2px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Revisión de fachadas</h1>
+      <span class="stat">Revisados <b id="s-done">0</b> / <b id="s-total">0</b></span>
+      <span class="stat">con foto <b id="s-photo">0</b></span>
+      <span class="stat">generadas <b id="s-none">0</b></span>
+      <select id="f-street"><option value="">Todas las calles</option></select>
+      <label><input type="checkbox" id="f-todo" /> sólo sin revisar o automáticas</label>
+      <span id="saved">—</span>
+      <div class="help">Elegí la captura buena de cada tramo o "Ninguna" (usa fachada generada). Teclado: <b>1</b>/<b>2</b> elegir · <b>0</b> ninguna · <b>J</b>/<b>K</b> siguiente/anterior · clic en "original" para ver la captura completa. Se guarda solo.</div>
+    </header>
+    <main>
+      <div id="mapwrap">
+        <svg id="map"></svg>
+        <div class="legend"><span><i style="background:#6b6f76"></i>sin revisar</span><span><i style="background:#5cc27a"></i>con foto</span><span><i style="background:#d06a5a"></i>ninguna</span></div>
+      </div>
+      <div id="list"></div>
+    </main>
+    <div id="lightbox"><img alt="Captura original de Street View" /></div>
+    <script type="module" src="/src/review.js"></script>
+  </body>
+</html>

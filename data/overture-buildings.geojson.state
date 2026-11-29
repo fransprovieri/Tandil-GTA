@@ -1,0 +1,14 @@
+{
+  "last_release": "2026-11-18.0",
+  "last_run": "2026-11-25T01:52:11.134039+00:00",
+  "theme": "buildings",
+  "type": "building",
+  "bbox": {
+    "xmin": -59.1421,
+    "ymin": -37.3328,
+    "xmax": -59.1316,
+    "ymax": -37.3245
+  },
+  "backend": "geojson",
+  "output": "F:\\Tandil GTA\\data\\overture-buildings.geojson"
+}

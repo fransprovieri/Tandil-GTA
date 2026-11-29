@@ -1,0 +1,71 @@
+{
+  "resource": "text-to-3d",
+  "task": {
+    "id": "01a22499-a026-74dd-be55-5587be830c40",
+    "type": "text-to-3d-refine",
+    "name": "",
+    "status": "SUCCEEDED",
+    "progress": 100,
+    "preceding_tasks": 0,
+    "created_at": 1795910379541,
+    "started_at": 1795910379551,
+    "finished_at": 1795910418433,
+    "expires_at": 0,
+    "task_error": null,
+    "model_urls": {
+      "glb": "https://assets.meshy.ai/48ec6a3b-a681-42d5-8232-2f423baae455/tasks/01a22499-a026-74dd-be55-5587be830c40/output/model.glb?Expires=4949510400&Signature=TricBMHhwmtzVBntCSApqaraXKVWxcRSoA3Zdh7X0RqnOmkGffAshPvFWh57G90uVaULzR~5eaTLSxYkP8a59sGcKDDJ9QheyN8WXwklbIZbnDxeguTgK79SgyWz6v-Ilc1r7FF0PcSpI~kQwQz6ftYkLYk85YPZFO~FPzQ5EtwONkxxOxBFcdqzNXxhgAXbe3OCiv76FEpOW-mzPBpEA4NkFpL~3~CV5jI2sLcdZeiCJHxxex~dSeeX6lbZTxHjxFCCOAKcWG64nKdbz3Rz9zmmVhOW78DFyP9LwJnVzxPdCnzHWj5d9DT6aINUz~WgH2oiXXqdpFbKS5G3TFS9WQ__&Key-Pair-Id=K1VGYTHIYLM9UM"
+    },
+    "texture_urls": [
+      {
+        "base_color": "https://assets.meshy.ai/48ec6a3b-a681-42d5-8232-2f423baae455/tasks/01a22499-a026-74dd-be55-5587be830c40/output/texture_0.png?Expires=4949510400&Signature=AWvMpKZf2bEEFjXcskv4A5cf7RD4PLa~Ip4ZcV9H52JluKQvC9Zf9KMFbHm1yZXLN9fjNDgS4y1KZA8k1VB0qycb3D0CeCw0VZbJydRUTvtxfNKxLQSOczOVx9abACT~R-Fggag~ZXqozCG~bwIuhqEc6qS4eYVEKYLc9bqk44v-azFApl-qd6YsPA6K6aGQCNAraBKxf1MawVXe~feiR1pQHbmkD2Tqz8Q8BOV~7tLak2X4s5sZE3M2u4ES1scpBBpECaAQfinIv1AibSaFHJF4V7VOaY3MM-x5~Ps2K9X-IBxanNRI2Z8FdA0DkOlbUl6Lyapnvmujk42~bqnfnw__&Key-Pair-Id=K1VGYTHIYLM9UM"
+      }
+    ],
+    "thumbnail_url": "https://assets.meshy.ai/48ec6a3b-a681-42d5-8232-2f423baae455/tasks/01a22499-a026-74dd-be55-5587be830c40/output/preview.png?Expires=4949510400&Signature=Zu9RDOFk3nUh1AVNL~8z8hCud0NaVkHGleV7lhU9tXPHZGel7DDo52~PXEaQpHJBuK9ABHsiwTuYz8ewzvw1y9Zg8VhX6wjJCdXDIpIHwErBIwZOKpYNn7Ug6xwqN3lFmcUrxBmHjVDy5w6qI9~jK9W~UM0R0GrXi2tUDvU3AeXx5f76pHW5JneWxOFwbsaQK5lBWZWiu3oBdL50~jhGtcdyKc5su6cVU51zeNrt3nXrTENxGp7GrQx2z32wDq2wKU-xJ7mJyqeaNGV8zUV5M9fu93YM2kzHREO4usd1x3ak5nXwPKj9SBowc3B5sRLNw-vHW9y7NyF-Enxhqldpdg__&Key-Pair-Id=K1VGYTHIYLM9UM",
+    "consumed_credits": 10,
+    "prompt": "a generic small 3-door hatchback city car from the early 2000s, compact rounded boxy body, short hood, large windows, black plastic bumpers and side trims, simple steel wheels with plain hubcaps, side mirrors, no logos, no badges, realistic proportions, low-poly video game vehicle",
+    "texture_prompt": "plain light grey car paint body (clean, uniform, slightly matte), dark grey tinted glass windows, black plastic bumpers, side trims and mirrors, black rubber tires, silver hubcaps, clear headlights, red rear lights, no logos, no text, no stickers, no dirt",
+    "texture_image_url": "",
+    "mode": "refine",
+    "model_type": "smart-topology",
+    "seed": 4131413021,
+    "input": {
+      "enable_pbr": false,
+      "mode": "refine",
+      "preview_task_id": "01a22497-3334-71cb-aff0-2280033dff77",
+      "target_formats": [
+        "glb"
+      ],
+      "texture_prompt": "plain light grey car paint body (clean, uniform, slightly matte), dark grey tinted glass windows, black plastic bumpers, side trims and mirrors, black rubber tires, silver hubcaps, clear headlights, red rear lights, no logos, no text, no stickers, no dirt",
+      "texture_resolution": "2k"
+    },
+    "output": {
+      "seed": 4131413021,
+      "model_urls": {
+        "glb": "https://assets.meshy.ai/48ec6a3b-a681-42d5-8232-2f423baae455/tasks/01a22499-a026-74dd-be55-5587be830c40/output/model.glb?Expires=4949510400&Signature=TricBMHhwmtzVBntCSApqaraXKVWxcRSoA3Zdh7X0RqnOmkGffAshPvFWh57G90uVaULzR~5eaTLSxYkP8a59sGcKDDJ9QheyN8WXwklbIZbnDxeguTgK79SgyWz6v-Ilc1r7FF0PcSpI~kQwQz6ftYkLYk85YPZFO~FPzQ5EtwONkxxOxBFcdqzNXxhgAXbe3OCiv76FEpOW-mzPBpEA4NkFpL~3~CV5jI2sLcdZeiCJHxxex~dSeeX6lbZTxHjxFCCOAKcWG64nKdbz3Rz9zmmVhOW78DFyP9LwJnVzxPdCnzHWj5d9DT6aINUz~WgH2oiXXqdpFbKS5G3TFS9WQ__&Key-Pair-Id=K1VGYTHIYLM9UM"
+      },
+      "thumbnail_url": "https://assets.meshy.ai/48ec6a3b-a681-42d5-8232-2f423baae455/tasks/01a22499-a026-74dd-be55-5587be830c40/output/preview.png?Expires=4949510400&Signature=Zu9RDOFk3nUh1AVNL~8z8hCud0NaVkHGleV7lhU9tXPHZGel7DDo52~PXEaQpHJBuK9ABHsiwTuYz8ewzvw1y9Zg8VhX6wjJCdXDIpIHwErBIwZOKpYNn7Ug6xwqN3lFmcUrxBmHjVDy5w6qI9~jK9W~UM0R0GrXi2tUDvU3AeXx5f76pHW5JneWxOFwbsaQK5lBWZWiu3oBdL50~jhGtcdyKc5su6cVU51zeNrt3nXrTENxGp7GrQx2z32wDq2wKU-xJ7mJyqeaNGV8zUV5M9fu93YM2kzHREO4usd1x3ak5nXwPKj9SBowc3B5sRLNw-vHW9y7NyF-Enxhqldpdg__&Key-Pair-Id=K1VGYTHIYLM9UM",
+      "alpha_thumbnail_url": null,
+      "texture_urls": [
+        {
+          "base_color": "https://assets.meshy.ai/48ec6a3b-a681-42d5-8232-2f423baae455/tasks/01a22499-a026-74dd-be55-5587be830c40/output/texture_0.png?Expires=4949510400&Signature=AWvMpKZf2bEEFjXcskv4A5cf7RD4PLa~Ip4ZcV9H52JluKQvC9Zf9KMFbHm1yZXLN9fjNDgS4y1KZA8k1VB0qycb3D0CeCw0VZbJydRUTvtxfNKxLQSOczOVx9abACT~R-Fggag~ZXqozCG~bwIuhqEc6qS4eYVEKYLc9bqk44v-azFApl-qd6YsPA6K6aGQCNAraBKxf1MawVXe~feiR1pQHbmkD2Tqz8Q8BOV~7tLak2X4s5sZE3M2u4ES1scpBBpECaAQfinIv1AibSaFHJF4V7VOaY3MM-x5~Ps2K9X-IBxanNRI2Z8FdA0DkOlbUl6Lyapnvmujk42~bqnfnw__&Key-Pair-Id=K1VGYTHIYLM9UM",
+          "metallic": null,
+          "roughness": null,
+          "normal": null,
+          "metallic_roughness": null,
+          "emission": null
+        }
+      ]
+    }
+  },
+  "saved_files": [
+    "F:\\Tandil GTA\\tools\\auto\\refine\\model.glb",
+    "F:\\Tandil GTA\\tools\\auto\\refine\\thumbnail.png"
+  ],
+  "skipped": [
+    {
+      "key": "texture.0.base_color",
+      "reason": "embedded_textures"
+    }
+  ],
+  "downloaded_at": "2026-11-29T00:00:19.432Z"
+}

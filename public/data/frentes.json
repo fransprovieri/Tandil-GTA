@@ -1,0 +1,692 @@
+{
+ "w904335325:3": {
+  "n": 1,
+  "tipo": "emblematico",
+  "pisos": 2,
+  "alto": 14,
+  "estilo": "antigua",
+  "local": false,
+  "color": "#d9d4c8",
+  "nota": "palacio/banco",
+  "mapa": {
+   "alto": 14,
+   "pisos": 2
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "w904335328:18": {
+  "n": 2,
+  "tipo": "emblematico",
+  "pisos": 2,
+  "alto": 20,
+  "estilo": "antigua",
+  "local": false,
+  "color": "#f0eee8",
+  "nota": "iglesia",
+  "mapa": {
+   "alto": 10,
+   "pisos": 4
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "w938071788:6": {
+  "n": 3,
+  "tipo": "local",
+  "pisos": 1,
+  "alto": 6.2,
+  "estilo": "antigua",
+  "local": true,
+  "color": "#e6dcc8",
+  "nota": "Bodegón del Fuerte: una planta alta con parapeto",
+  "mapa": {
+   "alto": 6.8,
+   "pisos": 2
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "w938071789:9": {
+  "n": 4,
+  "tipo": "local",
+  "pisos": 1,
+  "alto": 6.5,
+  "estilo": "moderna",
+  "local": true,
+  "color": "#dcdcd6",
+  "nota": "bar Ladrán con galería vidriada",
+  "mapa": {
+   "alto": 6.8,
+   "pisos": 2
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "w938071790:7": {
+  "n": 5,
+  "tipo": "local",
+  "pisos": 2,
+  "alto": 8,
+  "estilo": "racionalista",
+  "local": true,
+  "color": "#e8dcc4",
+  "nota": "esquina curva racionalista, café abajo",
+  "mapa": {
+   "alto": 6.8,
+   "pisos": 2
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "w938071790:8": {
+  "n": 6,
+  "tipo": "local",
+  "pisos": 2,
+  "alto": 8,
+  "estilo": "racionalista",
+  "local": true,
+  "color": "#e8dcc4",
+  "nota": "mismo edificio racionalista, café",
+  "mapa": {
+   "alto": 6.8,
+   "pisos": 2
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "w938071792:0": {
+  "n": 7,
+  "tipo": "edificio",
+  "pisos": 3,
+  "alto": 11,
+  "estilo": "moderna",
+  "local": true,
+  "color": "#f2f2f0",
+  "nota": "estación de servicio ACA: oficinas blancas sobre playa",
+  "mapa": {
+   "alto": 6.8,
+   "pisos": 2
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "w938071792:2": {
+  "n": 8,
+  "tipo": "edificio",
+  "pisos": 3,
+  "alto": 11,
+  "estilo": "moderna",
+  "local": true,
+  "color": "#f2f2f0",
+  "nota": "ACA",
+  "mapa": {
+   "alto": 6.8,
+   "pisos": 2
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "w938071792:11": {
+  "n": 9,
+  "tipo": "edificio",
+  "pisos": 3,
+  "alto": 11,
+  "estilo": "moderna",
+  "local": true,
+  "color": "#f2f2f0",
+  "nota": "ACA",
+  "mapa": {
+   "alto": 6.8,
+   "pisos": 2
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "ga8a0235c305a40:7": {
+  "n": 10,
+  "tipo": "local",
+  "pisos": 2,
+  "alto": 8,
+  "estilo": "racionalista",
+  "local": true,
+  "color": "#d9d9d6",
+  "nota": "esquina racionalista con café",
+  "mapa": {
+   "alto": 6.8,
+   "pisos": 2
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "gf841dc1db8f544:0": {
+  "n": 11,
+  "tipo": "edificio",
+  "pisos": 4,
+  "alto": 13.5,
+  "estilo": "moderna",
+  "local": true,
+  "color": "#c9c9c6",
+  "nota": "departamentos grises con locales",
+  "mapa": {
+   "alto": 6.8,
+   "pisos": 2
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "g1e9245b961d841:0": {
+  "n": 12,
+  "tipo": "edificio",
+  "pisos": 2,
+  "alto": 10,
+  "estilo": "antigua",
+  "local": false,
+  "color": "#eeeae2",
+  "nota": "banco clásico de dos plantas altas",
+  "mapa": {
+   "alto": 6.8,
+   "pisos": 2
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "g06e33ced083849:0": {
+  "n": 13,
+  "tipo": "edificio",
+  "pisos": 2,
+  "alto": 12,
+  "estilo": "antigua",
+  "local": false,
+  "color": "#e8e6e0",
+  "nota": "banco con columnas (casi emblemático)",
+  "mapa": {
+   "alto": 6.8,
+   "pisos": 2
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "gef580bdacae746:5": {
+  "n": 14,
+  "tipo": "local",
+  "pisos": 2,
+  "alto": 8,
+  "estilo": "antigua",
+  "local": true,
+  "color": "#d9c6c2",
+  "nota": "casa italianizante rosada con locales",
+  "mapa": {
+   "alto": 3.8,
+   "pisos": 1
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "g7832cab905f447:7": {
+  "n": 15,
+  "tipo": "edificio",
+  "pisos": 7,
+  "alto": 22,
+  "estilo": "moderna",
+  "local": true,
+  "color": "#d8d2cc",
+  "nota": "Hotel Dior: torre retirada, locales abajo",
+  "mapa": {
+   "alto": 21.8,
+   "pisos": 7
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "g98780441cac243:3": {
+  "n": 16,
+  "tipo": "local",
+  "pisos": 1,
+  "alto": 7,
+  "estilo": "antigua",
+  "local": true,
+  "color": "#d6ccc2",
+  "nota": "cervecería con frente de madera y cartel",
+  "mapa": {
+   "alto": 15.8,
+   "pisos": 5
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "gc1910dd7d54d49:3": {
+  "n": 17,
+  "tipo": "local",
+  "pisos": 2,
+  "alto": 9.5,
+  "estilo": "antigua",
+  "local": true,
+  "color": "#d9c8a8",
+  "nota": "petit hotel italianizante + local moderno",
+  "mapa": {
+   "alto": 9.8,
+   "pisos": 3
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "g1172111a19b944:5": {
+  "n": 18,
+  "tipo": "local",
+  "pisos": 2,
+  "alto": 9,
+  "estilo": "antigua",
+  "local": true,
+  "color": "#d8cdbd",
+  "nota": "italianizante con balcón de hierro y teatro bar",
+  "mapa": {
+   "alto": 6.8,
+   "pisos": 2
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "ga7a76f76b22742:5": {
+  "n": 19,
+  "tipo": "local",
+  "pisos": 2,
+  "alto": 9,
+  "estilo": "antigua",
+  "local": true,
+  "color": "#d6d0c4",
+  "nota": "petit hotel italianizante con local",
+  "mapa": {
+   "alto": 6.8,
+   "pisos": 2
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "g4f5c56aa4f4a43:3": {
+  "n": 20,
+  "tipo": "local",
+  "pisos": 1,
+  "alto": 6.5,
+  "estilo": "antigua",
+  "local": true,
+  "color": "#c9c4ba",
+  "nota": "Nueva Era 1919: planta alta con parapeto, cortinas verdes",
+  "mapa": {
+   "alto": 6.8,
+   "pisos": 2
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "gb4da8747569244:5": {
+  "n": 21,
+  "tipo": "casa",
+  "pisos": 1,
+  "alto": 6.5,
+  "estilo": "antigua",
+  "local": false,
+  "color": "#d2cabc",
+  "nota": "casa art nouveau con ventanales en arco",
+  "mapa": {
+   "alto": 12.8,
+   "pisos": 4
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "ge4747cc4048240:3": {
+  "n": 22,
+  "tipo": "local",
+  "pisos": 1,
+  "alto": 6.5,
+  "estilo": "antigua",
+  "local": true,
+  "color": "#8e9498",
+  "nota": "farmacia en casa antigua gris",
+  "mapa": {
+   "alto": 6.8,
+   "pisos": 2
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "gf03835d1155448:3": {
+  "n": 23,
+  "tipo": "local",
+  "pisos": 1,
+  "alto": 6.5,
+  "estilo": "antigua",
+  "local": true,
+  "color": "#8e9498",
+  "nota": "farmacia y café en casa antigua",
+  "mapa": {
+   "alto": 12.8,
+   "pisos": 4
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "g8a5d0060227b41:0": {
+  "n": 24,
+  "tipo": "local",
+  "pisos": 2,
+  "alto": 7.5,
+  "estilo": "moderna",
+  "local": true,
+  "color": "#eeeae0",
+  "nota": "dos plantas modernas con locales",
+  "mapa": {
+   "alto": 3.8,
+   "pisos": 1
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "g169429cd79974e:1": {
+  "n": 25,
+  "tipo": "local",
+  "pisos": 2,
+  "alto": 7.5,
+  "estilo": "moderna",
+  "local": true,
+  "color": "#d9cdb8",
+  "nota": "dos plantas con locales (Vasca, Beldent)",
+  "mapa": {
+   "alto": 3.8,
+   "pisos": 1
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "geb4077119e7148:1": {
+  "n": 26,
+  "tipo": "local",
+  "pisos": 2,
+  "alto": 8,
+  "estilo": "antigua",
+  "local": true,
+  "color": "#e2dccc",
+  "nota": "casa italianizante con galería y local",
+  "mapa": {
+   "alto": 3.8,
+   "pisos": 1
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "g34fb8a837a074c:1": {
+  "n": 27,
+  "tipo": "casa",
+  "pisos": 2,
+  "alto": 7.5,
+  "estilo": "moderna",
+  "local": false,
+  "color": "#f0ece0",
+  "nota": "chalet moderno blanco",
+  "mapa": {
+   "alto": 12.8,
+   "pisos": 4
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "gd3a77c721f5647:1": {
+  "n": 28,
+  "tipo": "casa",
+  "pisos": 1,
+  "alto": 5.8,
+  "estilo": "antigua",
+  "local": false,
+  "color": "#cfc8b4",
+  "nota": "casa chorizo con puerta antigua",
+  "mapa": {
+   "alto": 6.8,
+   "pisos": 2
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "g2793f66961374d:1": {
+  "n": 29,
+  "tipo": "casa",
+  "pisos": 1,
+  "alto": 5.8,
+  "estilo": "antigua",
+  "local": false,
+  "color": "#b9c0c6",
+  "nota": "casa antigua gris con portón",
+  "mapa": {
+   "alto": 3.8,
+   "pisos": 1
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "g29a2cd4863864b:1": {
+  "n": 30,
+  "tipo": "casa",
+  "pisos": 2,
+  "alto": 7.8,
+  "estilo": "moderna",
+  "local": false,
+  "color": "#e8c9a8",
+  "nota": "casa rosada con balcón y mansarda (como B5)",
+  "mapa": {
+   "alto": 3.8,
+   "pisos": 1
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "g91aecda0c42a45:1": {
+  "n": 31,
+  "tipo": "local",
+  "pisos": 1,
+  "alto": 6.5,
+  "estilo": "moderna",
+  "local": true,
+  "color": "#9a9a96",
+  "nota": "casa antigua reformada con vidriera grande",
+  "mapa": {
+   "alto": 9.8,
+   "pisos": 3
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "ge120359ea28a41:1": {
+  "n": 32,
+  "tipo": "local",
+  "pisos": 2,
+  "alto": 7.5,
+  "estilo": "moderna",
+  "local": true,
+  "color": "#e6d6b4",
+  "nota": "esquina con Beldent",
+  "mapa": {
+   "alto": 6.8,
+   "pisos": 2
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "ge120359ea28a41:2": {
+  "n": 33,
+  "tipo": "local",
+  "pisos": 2,
+  "alto": 7.5,
+  "estilo": "moderna",
+  "local": true,
+  "color": "#e6d6b4",
+  "nota": "esquina con Beldent",
+  "mapa": {
+   "alto": 6.8,
+   "pisos": 2
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "g63c7e907dd5d4e:2": {
+  "n": 34,
+  "tipo": "edificio",
+  "pisos": 3,
+  "alto": 10.5,
+  "estilo": "moderna",
+  "local": true,
+  "color": "#e6e6e2",
+  "nota": "oficinas vidriadas",
+  "mapa": {
+   "alto": 6.8,
+   "pisos": 2
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "g55799750603349:1": {
+  "n": 35,
+  "tipo": "edificio",
+  "pisos": 7,
+  "alto": 22,
+  "estilo": "moderna",
+  "local": false,
+  "color": "#2a2a2a",
+  "nota": "edificio en obra con malla negra",
+  "mapa": {
+   "alto": 6.8,
+   "pisos": 2
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "gb2a2e864f79543:1": {
+  "n": 36,
+  "tipo": "edificio",
+  "pisos": 7,
+  "alto": 22,
+  "estilo": "moderna",
+  "local": false,
+  "color": "#c8b8a8",
+  "nota": "torre de departamentos con balcones (obra al lado)",
+  "mapa": {
+   "alto": 12.8,
+   "pisos": 4
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "gb2a2e864f79543:3": {
+  "n": 37,
+  "tipo": "edificio",
+  "pisos": 7,
+  "alto": 22,
+  "estilo": "moderna",
+  "local": false,
+  "color": "#2a2a2a",
+  "nota": "obra con malla negra",
+  "mapa": {
+   "alto": 12.8,
+   "pisos": 4
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "gd26e4aaeec4c48:1": {
+  "n": 38,
+  "tipo": "edificio",
+  "pisos": 4,
+  "alto": 13,
+  "estilo": "moderna",
+  "local": false,
+  "color": "#9c6a52",
+  "nota": "departamentos de ladrillo con balcones",
+  "mapa": {
+   "alto": 3.8,
+   "pisos": 1
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "g0611b54961c140:1": {
+  "n": 39,
+  "tipo": "edificio",
+  "pisos": 4,
+  "alto": 15,
+  "estilo": "moderna",
+  "local": true,
+  "color": "#2c2c2e",
+  "nota": "Federación Patronal (modelo E3)",
+  "mapa": {
+   "alto": 24.8,
+   "pisos": 8
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "g339144d6fd4a44:0": {
+  "n": 40,
+  "tipo": "edificio",
+  "pisos": 6,
+  "alto": 19,
+  "estilo": "moderna",
+  "local": true,
+  "color": "#d8d8d4",
+  "nota": "ANSES / Plaza Hotel: base comercial y torre",
+  "mapa": {
+   "alto": 18.8,
+   "pisos": 6
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "g5828e09c12bf4f:0": {
+  "n": 41,
+  "tipo": "edificio",
+  "pisos": 4,
+  "alto": 13,
+  "estilo": "moderna",
+  "local": true,
+  "color": "#ece6da",
+  "nota": "departamentos con galería comercial",
+  "mapa": {
+   "alto": 3.8,
+   "pisos": 1
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "g30dab20354f04b:0": {
+  "n": 43,
+  "tipo": "casa",
+  "pisos": 2,
+  "alto": 7.5,
+  "estilo": "racionalista",
+  "local": false,
+  "color": "#d9ceb4",
+  "nota": "esquina racionalista curva",
+  "mapa": {
+   "alto": 6.8,
+   "pisos": 2
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "g30dab20354f04b:1": {
+  "n": 44,
+  "tipo": "baldio",
+  "pisos": 0,
+  "alto": 2.6,
+  "estilo": "moderna",
+  "local": false,
+  "color": "#9a9488",
+  "nota": "terreno con cerco de obra y afiches",
+  "mapa": {
+   "alto": 6.8,
+   "pisos": 2
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "g99bdae92c8854f:1": {
+  "n": 45,
+  "tipo": "casa",
+  "pisos": 2,
+  "alto": 8,
+  "estilo": "antigua",
+  "local": true,
+  "color": "#e8e0cc",
+  "nota": "casa con mansarda y balcón, local chico",
+  "mapa": {
+   "alto": 6.8,
+   "pisos": 2
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "ge5fb81d56f2048:0": {
+  "n": 46,
+  "tipo": "casa",
+  "pisos": 1,
+  "alto": 6,
+  "estilo": "antigua",
+  "local": false,
+  "color": "#c9c6be",
+  "nota": "casa antigua gris con portón",
+  "mapa": {
+   "alto": 15.8,
+   "pisos": 5
+  },
+  "fuente": "streetview+satelite+mapa"
+ },
+ "g408f34ae06d244:5": {
+  "n": 47,
+  "tipo": "local",
+  "pisos": 2,
+  "alto": 7.5,
+  "estilo": "moderna",
+  "local": true,
+  "color": "#cfcbc2",
+  "nota": "dos plantas con librería y portón",
+  "mapa": {
+   "alto": 12.8,
+   "pisos": 4
+  },
+  "fuente": "streetview+satelite+mapa"
+ }
+}

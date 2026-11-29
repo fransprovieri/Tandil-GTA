@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Modelos 3D</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #24262b; font-family: system-ui, sans-serif; color: #eee; }
+      #bar { position: fixed; left: 10px; top: 10px; display: flex; gap: 6px; z-index: 2; }
+      #bar button { background: #3a3d44; color: #eee; border: 1px solid #555; border-radius: 6px; padding: 6px 10px; cursor: pointer; font: inherit; }
+      #bar button.on { background: #f2c14e; color: #222; }
+      #info { position: fixed; left: 10px; bottom: 10px; font-size: 12px; opacity: 0.8; }
+    </style>
+  </head>
+  <body>
+    <div id="bar"></div>
+    <div id="info"></div>
+    <script type="module" src="/src/modelViewer.js"></script>
+  </body>
+</html>

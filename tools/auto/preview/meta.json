@@ -1,0 +1,53 @@
+{
+  "resource": "text-to-3d",
+  "task": {
+    "id": "01a22497-3334-71cb-aff0-2280033dff77",
+    "type": "text-to-3d-preview",
+    "name": "",
+    "status": "SUCCEEDED",
+    "progress": 100,
+    "preceding_tasks": 0,
+    "created_at": 1795910220414,
+    "started_at": 1795910313255,
+    "finished_at": 1795910369490,
+    "expires_at": 0,
+    "task_error": null,
+    "model_urls": {
+      "glb": "https://assets.meshy.ai/48ec6a3b-a681-42d5-8232-2f423baae455/tasks/01a22497-3334-71cb-aff0-2280033dff77/output/model.glb?Expires=4949424000&Signature=czxgBARzAZRQfz54g~~Se9xcZS5noimVWcPPksfB8LVsOaEuTSM7evH3EvZi~nKg9FAEX4gRbxoYpJthqNFmiOuBUtvB4JI4thjtvcDLO1MXHnnlSdM0rIoQv~iotxnDzH904trNUoDxSqb6rEWxjENqGqvzDT6oK5xKyoFF0G9NmmAE1sfHohmaMGevCZwAEzmE89AKeiqC3aYjUtPsDmIWDriIdiAkZCbAdroDXm21FQrkFvfMHR1UF4JZGLvXUs3ls99wUgIXshiVVOJiH8pn91Q~tkrst5Q2Yn0KiB4FkSqICoveZu9-C0IRiEzuAljik2XdY8-zYm4qYDAruQ__&Key-Pair-Id=K1VGYTHIYLM9UM"
+    },
+    "texture_urls": [],
+    "thumbnail_url": "https://assets.meshy.ai/48ec6a3b-a681-42d5-8232-2f423baae455/tasks/01a22497-3334-71cb-aff0-2280033dff77/output/preview.png?Expires=4949424000&Signature=OTF7HWBv2BZxOG0O2vn7wSuoTVOnx2zjreQMBiODYECb9RL9dH5jToTTEGuYB5H9P7Qpyb~3J7zmRz11Z9ejRK0mA-8PAV4C8o7Ls-N4GDRkszvXVMwajDze2R8RytZpLxqm4~I2nWjC-ahc3LAiY9OKD4rhbqmgdQutXWfFGg9itd9vBohTz4jDkPaTZswuSZaTZxNPLMe3vM20-0xC4LJaDitP6osnh9n27t61xduOhL-KQCDUfY21AZnlbzv2hmSBcYEEbwR7abp8S2msa6GYwyfvr~27LxJHlWBO9jYs01gFKULijAUubU~julUSfuB8gL1cfjZ8gCLo6pxq3g__&Key-Pair-Id=K1VGYTHIYLM9UM",
+    "consumed_credits": 5,
+    "prompt": "a generic small 3-door hatchback city car from the early 2000s, compact rounded boxy body, short hood, large windows, black plastic bumpers and side trims, simple steel wheels with plain hubcaps, side mirrors, no logos, no badges, realistic proportions, low-poly video game vehicle",
+    "texture_prompt": "",
+    "texture_image_url": "",
+    "mode": "preview",
+    "model_type": "smart-topology",
+    "seed": 2153830082,
+    "input": {
+      "ai_model": "meshy-t2.5",
+      "mode": "preview",
+      "model_type": "smart-topology",
+      "prompt": "a generic small 3-door hatchback city car from the early 2000s, compact rounded boxy body, short hood, large windows, black plastic bumpers and side trims, simple steel wheels with plain hubcaps, side mirrors, no logos, no badges, realistic proportions, low-poly video game vehicle",
+      "target_formats": [
+        "glb"
+      ],
+      "target_polycount": 3000
+    },
+    "output": {
+      "seed": 2153830082,
+      "model_urls": {
+        "glb": "https://assets.meshy.ai/48ec6a3b-a681-42d5-8232-2f423baae455/tasks/01a22497-3334-71cb-aff0-2280033dff77/output/model.glb?Expires=4949424000&Signature=czxgBARzAZRQfz54g~~Se9xcZS5noimVWcPPksfB8LVsOaEuTSM7evH3EvZi~nKg9FAEX4gRbxoYpJthqNFmiOuBUtvB4JI4thjtvcDLO1MXHnnlSdM0rIoQv~iotxnDzH904trNUoDxSqb6rEWxjENqGqvzDT6oK5xKyoFF0G9NmmAE1sfHohmaMGevCZwAEzmE89AKeiqC3aYjUtPsDmIWDriIdiAkZCbAdroDXm21FQrkFvfMHR1UF4JZGLvXUs3ls99wUgIXshiVVOJiH8pn91Q~tkrst5Q2Yn0KiB4FkSqICoveZu9-C0IRiEzuAljik2XdY8-zYm4qYDAruQ__&Key-Pair-Id=K1VGYTHIYLM9UM"
+      },
+      "thumbnail_url": "https://assets.meshy.ai/48ec6a3b-a681-42d5-8232-2f423baae455/tasks/01a22497-3334-71cb-aff0-2280033dff77/output/preview.png?Expires=4949424000&Signature=OTF7HWBv2BZxOG0O2vn7wSuoTVOnx2zjreQMBiODYECb9RL9dH5jToTTEGuYB5H9P7Qpyb~3J7zmRz11Z9ejRK0mA-8PAV4C8o7Ls-N4GDRkszvXVMwajDze2R8RytZpLxqm4~I2nWjC-ahc3LAiY9OKD4rhbqmgdQutXWfFGg9itd9vBohTz4jDkPaTZswuSZaTZxNPLMe3vM20-0xC4LJaDitP6osnh9n27t61xduOhL-KQCDUfY21AZnlbzv2hmSBcYEEbwR7abp8S2msa6GYwyfvr~27LxJHlWBO9jYs01gFKULijAUubU~julUSfuB8gL1cfjZ8gCLo6pxq3g__&Key-Pair-Id=K1VGYTHIYLM9UM",
+      "alpha_thumbnail_url": null,
+      "texture_urls": []
+    }
+  },
+  "saved_files": [
+    "F:\\Tandil GTA\\tools\\auto\\preview\\model.glb",
+    "F:\\Tandil GTA\\tools\\auto\\preview\\thumbnail.png"
+  ],
+  "skipped": [],
+  "downloaded_at": "2026-11-28T23:59:30.170Z"
+}
