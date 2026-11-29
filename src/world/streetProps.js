@@ -59,7 +59,8 @@ export function buildStreetProps(map, layout, cfg) {
       if (rand() > (e.plaza ? 0.95 : ts ? 0.97 : SP.treeChance)) continue;
       const p = G.add(G.add(e.a, G.mul(e.d, t + (rand() - 0.5) * (ts ? 0.8 : 2))), G.mul(inward, 0.95));
       if (!free(p, 1.6)) continue;
-      trees.push({ x: p[0], y: y0, z: -p[1], kind: 'leafy', s: sc[0] + rand() * (sc[1] - sc[0]), sx: 0.85, rot: rand() * 6.28, tint: treeTint('leafy', rand, cfg), r: 1.6 });
+      // pit: giro del cantero cuadrado, alineado con el cordón
+      trees.push({ x: p[0], y: y0, z: -p[1], kind: 'leafy', s: sc[0] + rand() * (sc[1] - sc[0]), sx: 0.85, rot: rand() * 6.28, tint: treeTint('leafy', rand, cfg), r: 1.6, pit: Math.atan2(e.d[1], e.d[0]) });
       taken.push({ p, r: 1.6 });
     }
   }
@@ -86,11 +87,15 @@ export function buildStreetProps(map, layout, cfg) {
   inst(new THREE.CylinderGeometry(0.2, 0.2, 0.03, 10).scale(1, 1, 2.0).translate(0, 8.02, -2.05), head, lamps, 'luminarias');
   for (const l of lamps) colliders.push({ type: 'cyl', x: l.p[0], z: -l.p[1], r: 0.12, h: 7.5, y0 });
 
+  // árboles sueltos (config.streetProps.extraTrees): sin cantero de vereda
+  for (const t of SP.extraTrees || []) {
+    trees.push({ x: t.at[0], y: y0, z: -t.at[1], kind: t.kind || 'leafy', s: t.s ?? 1, sx: t.kind === 'palm' ? 1 : 0.85, rot: rand() * 6.28, tint: treeTint(t.kind || 'leafy', rand, cfg), r: 1.6, pit: null });
+  }
   // árboles de vereda + cantero
   if (trees.length) {
     group.userData.trees = trees;
     group.add(buildTrees(trees, cfg, makeTreeGeometries(13, cfg.runtime?.quality.treeDetail ?? 1)));
-    const pits = trees.map((t) => ({ p: [t.x, -t.z], rot: 0 }));
+    const pits = trees.filter((t) => t.pit !== null).map((t) => ({ p: [t.x, -t.z], rot: t.pit ?? 0 }));
     inst(new THREE.BoxGeometry(1.1, 0.06, 1.1).translate(0, 0.02, 0), new THREE.MeshStandardMaterial({ color: 0x5a4636, roughness: 1 }), pits, 'canteros vereda');
     for (const t of trees) colliders.push({ type: 'cyl', x: t.x, z: t.z, r: 0.3 * t.s, h: 4, y0 });
   }

@@ -61,11 +61,17 @@ ROOF = Tile("techo", 0, 120, 600, 220, 650, 5.0, color=(0.47, 0.47, 0.45))
 GRANITE = Tile("granito", 0, 300, 760, 420, 815, 2.2, raw=True)                 # zócalo gris del frente
 PAVE = Tile("vereda", 0, 0, 0, 1, 1, 2.0, color=(0.86, 0.85, 0.81), var=0.08, fine=0.1)
 GRASS = Tile("pasto", 0, 0, 0, 1, 1, 3.0, color=(0.29, 0.40, 0.20), var=0.3, fine=0.45)
-HEDGE = Tile("ligustro", 0, 0, 0, 1, 1, 1.2, color=(0.17, 0.29, 0.12), var=0.55, fine=0.7)
+HEDGE = Tile("ligustro", 0, 0, 0, 1, 1, 1.2, color=(0.22, 0.37, 0.15), var=0.55, fine=0.7)
 MULCH = Tile("tierra", 0, 0, 0, 1, 1, 2.0, color=(0.27, 0.21, 0.15), var=0.3, fine=0.5)
 DARK = Tile("metal", 0, 0, 0, 1, 1, 1.0, color=(0.18, 0.17, 0.15), var=0.1, fine=0.1)
 GOLD = Tile("dorado", 0, 0, 0, 1, 1, 1.0, color=(0.55, 0.45, 0.26), var=0.2, fine=0.2)
 SKY = Tile("celeste", 0, 0, 0, 1, 1, 1.0, color=(0.45, 0.68, 0.88), var=0.05, fine=0.0)
+GRAVEL = Tile("canto", 0, 0, 0, 1, 1, 2.0, color=(0.60, 0.50, 0.41), var=0.35, fine=0.75)   # canto rodado del patio
+OCHRE = Tile("ocre", 0, 0, 0, 1, 1, 1.5, color=(0.80, 0.68, 0.48), var=0.12, fine=0.2)      # pedestales y borde de la pileta
+WATER = Tile("agua", 0, 0, 0, 1, 1, 3.0, color=(0.12, 0.42, 0.78), var=0.15, fine=0.1)
+URN = Tile("terracota", 0, 0, 0, 1, 1, 1.0, color=(0.50, 0.20, 0.13), var=0.2, fine=0.3)
+WHITE = Tile("marmol", 0, 0, 0, 1, 1, 1.0, color=(0.88, 0.87, 0.84), var=0.08, fine=0.15)
+CYPRESS = Tile("tuya", 0, 0, 0, 1, 1, 1.5, color=(0.15, 0.27, 0.12), var=0.6, fine=0.75)
 
 def face(pts, want, uvf, mat=0):
     pts = [tuple(p) for p in pts]
@@ -315,7 +321,8 @@ face([(W2 - RC, YB, 0), (-(W2 - RC), YB, 0), (-(W2 - RC), YB, HF), (W2 - RC, YB,
 PX0 = -W2 - 1.35                                              # caminito de baldosas junto al zócalo
 face([(PX0, 0.0, 0.03), (-W2, 0.0, 0.03), (-W2, YR0, 0.03), (-XR, YR0, 0.03), (-XR, YR1, 0.03), (-W2, YR1, 0.03), (-W2, 31.0, 0.03), (PX0, 31.0, 0.03)], (0, 0, 1), PAVE)
 GX0, GX1, GY0, GY1 = PX0 - 6.0, PX0, 0.0, 30.5
-face([(GX0, GY0, 0.05), (GX1, GY0, 0.05), (GX1, GY1, 0.05), (GX0, GY1, 0.05)], (0, 0, 1), GRASS)
+ZG = 0.19   # en el juego la vereda/lote está a 0,16 m: el pasto va apenas arriba para que se vea
+face([(GX0, GY0, ZG), (GX1, GY0, ZG), (GX1, GY1, ZG), (GX0, GY1, ZG)], (0, 0, 1), GRASS)
 def hedge(x0, x1, y0, y1, h=0.55):
     box(x0, x1, y0, y1, 0, h, HEDGE, skip=('-z',))
 T = 0.4
@@ -354,6 +361,167 @@ column(fx, fy, 0.09, 2.6, 13.0, PAVE, sides=4)
 for k, mat in enumerate((SKY, PAVE, SKY)):                    # bandera (celeste, blanca, celeste)
     z1 = 12.8 - k * 0.45
     box(fx + 0.1, fx + 2.1, fy - 0.02, fy + 0.02, z1 - 0.45, z1, mat)
+
+# ================= piezas de jardín (pedestales, estatuas, faroles bajos, urnas, tuyas, bancos) =================
+def prism(cx, cy, r, z0, z1, uvf, sides=8, rot=0.0):          # prisma con tapa
+    P = [(cx + r * math.cos(rot + 2 * math.pi * k / sides), cy + r * math.sin(rot + 2 * math.pi * k / sides)) for k in range(sides)]
+    for k in range(sides):
+        a, b = P[k], P[(k + 1) % sides]
+        face([(a[0], a[1], z0), (b[0], b[1], z0), (b[0], b[1], z1), (a[0], a[1], z1)], ((a[0] + b[0]) / 2 - cx, (a[1] + b[1]) / 2 - cy, 0), uvf)
+    face([(x, y, z1) for x, y in P], (0, 0, 1), uvf)
+
+def lathe(cx, cy, prof, uvf, sides=8, z0=0.0):                # perfil [(radio, z)] de abajo hacia arriba
+    rings = [[(cx + r * math.cos(2 * math.pi * k / sides), cy + r * math.sin(2 * math.pi * k / sides), z0 + z) for k in range(sides)] for r, z in prof]
+    for j in range(len(prof) - 1):
+        A, B = rings[j], rings[j + 1]
+        for k in range(sides):
+            a0, a1, b0, b1 = A[k], A[(k + 1) % sides], B[k], B[(k + 1) % sides]
+            mx, my = (a0[0] + a1[0]) / 2 - cx, (a0[1] + a1[1]) / 2 - cy
+            dr = prof[j][0] - prof[j + 1][0]
+            if prof[j + 1][0] < 1e-4: face([a0, a1, b0], (mx, my, max(dr, 0.05)), uvf)
+            elif prof[j][0] < 1e-4: face([a0, b1, b0], (mx, my, -0.3), uvf)
+            else: face([a0, a1, b1, b0], (mx, my, dr * 2), uvf)
+    if prof[-1][0] > 1e-4: face(rings[-1], (0, 0, 1), uvf)
+
+def pedestal(cx, cy, s=0.7, h=1.2):                           # pedestal ocre: zócalo, dado y cornisa
+    box(cx - s / 2 - 0.12, cx + s / 2 + 0.12, cy - s / 2 - 0.12, cy + s / 2 + 0.12, 0, 0.42, OCHRE, skip=('-z',))
+    box(cx - s / 2, cx + s / 2, cy - s / 2, cy + s / 2, 0.42, h, OCHRE, skip=('-z',))
+    box(cx - s / 2 - 0.07, cx + s / 2 + 0.07, cy - s / 2 - 0.07, cy + s / 2 + 0.07, h, h + 0.12, OCHRE, skip=('-z',))
+    return h + 0.12
+
+def statue(cx, cy):                                           # figura de mármol blanco sobre pedestal ocre
+    z = pedestal(cx, cy)
+    lathe(cx, cy, [(0.26, 0), (0.27, 0.12), (0.22, 0.6), (0.17, 1.0), (0.2, 1.22), (0.14, 1.36), (0.07, 1.42)], WHITE, sides=7, z0=z)
+    lathe(cx, cy, [(0.06, 1.42), (0.12, 1.5), (0.11, 1.66), (0.0, 1.74)], WHITE, sides=6, z0=z)
+    box(cx + 0.14, cx + 0.24, cy - 0.06, cy + 0.06, z + 0.75, z + 1.3, WHITE)               # brazo
+
+def bollard(cx, cy):                                          # farol bajo de jardín: poste negro y difusor blanco
+    prism(cx, cy, 0.09, 0, 0.62, DARK, sides=6)
+    prism(cx, cy, 0.12, 0.62, 0.86, WHITE, sides=6)
+    prism(cx, cy, 0.14, 0.86, 0.92, DARK, sides=6)
+
+def urn(cx, cy):                                              # urna de terracota sobre pedestal ocre
+    box(cx - 0.42, cx + 0.42, cy - 0.42, cy + 0.42, 0, 0.3, OCHRE, skip=('-z',))
+    box(cx - 0.32, cx + 0.32, cy - 0.32, cy + 0.32, 0.3, 0.95, OCHRE, skip=('-z',))
+    box(cx - 0.38, cx + 0.38, cy - 0.38, cy + 0.38, 0.95, 1.05, OCHRE, skip=('-z',))
+    lathe(cx, cy, [(0.13, 0), (0.2, 0.1), (0.33, 0.38), (0.35, 0.58), (0.24, 0.84), (0.3, 0.92), (0.3, 0.98), (0.16, 1.04), (0.0, 1.16)], URN, sides=8, z0=1.05)
+
+def cypress(cx, cy, hgt, r=0.75):                             # tuya alta y angosta contra el muro
+    lathe(cx, cy, [(0.3, 0.1), (r, 0.9), (r * 0.95, hgt * 0.45), (r * 0.6, hgt * 0.8), (0.0, hgt)], CYPRESS, sides=7)
+
+def bench(cx, cy, ang):                                       # banco blanco de hierro (asiento, respaldo y patas)
+    ca, sa = math.cos(ang), math.sin(ang)
+    def bx(x0, x1, y0, y1, z0, z1):                             # caja en el marco del banco (x a lo largo, y hacia atrás)
+        P = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+        Q = [(cx + x * ca - y * sa, cy + x * sa + y * ca) for x, y in P]
+        for k in range(4):
+            a, b = Q[k], Q[(k + 1) % 4]
+            face([(a[0], a[1], z0), (b[0], b[1], z0), (b[0], b[1], z1), (a[0], a[1], z1)], ((a[0] + b[0]) / 2 - cx - (x0 + x1) / 2 * ca + (y0 + y1) / 2 * sa,
+                 (a[1] + b[1]) / 2 - cy - (x0 + x1) / 2 * sa - (y0 + y1) / 2 * ca, 0), WHITE)
+        face([(x, y, z1) for x, y in Q], (0, 0, 1), WHITE)
+    bx(-0.75, 0.75, -0.25, 0.25, 0.42, 0.48)
+    bx(-0.75, 0.75, 0.22, 0.28, 0.48, 0.95)
+    for x in (-0.68, 0.62):
+        for y in (-0.22, 0.2): bx(x, x + 0.06, y, y + 0.06, 0.0, 0.42)
+
+# ================= JARDÍN del otro costado (fotos: césped con cercos de ligustro, conos recortados,
+# estatuas en pedestales ocres, escultura de pájaro y faroles bajos; caminito de baldosas junto al zócalo) =================
+SX0, SX1, SY0, SY1 = W2 + 1.5, 27.0, 1.0, 33.0
+face([(W2, -1.0, ZG - 0.005), (SX0, -1.0, ZG - 0.005), (SX0, SY1 + 1.0, ZG - 0.005), (W2, SY1 + 1.0, ZG - 0.005)], (0, 0, 1), PAVE)
+face([(SX0, SY0, ZG), (SX1, SY0, ZG), (SX1, SY1, ZG), (SX0, SY1, ZG)], (0, 0, 1), GRASS)
+hedge(SX1 - T, SX1, SY0, SY1, 0.7)                            # cerco del lado de afuera, más alto
+hedge(SX0, SX1 - T, SY0, SY0 + T, 0.6)
+hedge(SX0, SX1 - T, SY1 - T, SY1, 0.6)
+for y0, y1 in ((SY0 + T, 7.0), (10.0, 16.0), (19.0, 25.0), (28.0, SY1 - T)):   # cerco bajo junto al caminito, con pasos
+    hedge(SX0, SX0 + T, y0, y1, 0.5)
+scx = (SX0 + SX1) / 2
+for y0 in (11.6, 22.4):                                       # cercos transversales con paso al medio
+    hedge(SX0 + T, scx - 0.8, y0, y0 + T, 0.55); hedge(scx + 0.8, SX1 - T, y0, y0 + T, 0.55)
+for yy in (4.2, 15.0, 26.0, 30.5):
+    topiary(scx - 1.9, yy); topiary(scx + 1.9, yy)
+for yy in (8.2, 19.0, 26.0):
+    half_dome(scx, yy, ZG, 0.6, 0.65, HEDGE)
+statue(scx, 6.8)
+statue(scx, 29.0)
+cbx, cby = scx, 17.2                                          # escultura de pájaro sobre un poste
+box(cbx - 0.05, cbx + 0.05, cby - 0.05, cby + 0.05, 0, 1.45, DARK)
+lathe(cbx, cby, [(0.0, 1.4), (0.2, 1.5), (0.22, 1.6), (0.0, 1.72)], DARK, sides=6)
+face([(cbx - 0.1, cby, 1.6), (cbx - 0.75, cby + 0.15, 1.82), (cbx - 0.4, cby + 0.05, 1.58)], (0, -1, 0.3), DARK)
+face([(cbx + 0.1, cby, 1.6), (cbx + 0.75, cby + 0.15, 1.82), (cbx + 0.4, cby + 0.05, 1.58)], (0, -1, 0.3), DARK)
+box(cbx - 0.25, cbx + 0.25, cby - 0.25, cby + 0.25, 0, 0.3, GRANITE, skip=('-z',))
+box(cbx + 1.2, cbx + 1.6, cby - 0.2, cby + 0.2, 0, 0.4, DARK, skip=('-z',))   # placa
+for yy in (3.0, 9.0, 15.0, 21.0, 27.0, 32.0):
+    bollard(SX0 + 0.75, yy)
+
+# ================= PATIO DE LA FUENTE (atrás): canto rodado, pileta larga con bordes redondeados, tres urnas,
+# palmeras (las pone el juego: config.streetProps.extraTrees), bancos blancos, banco curvo, hilera de tuyas
+# contra el muro del fondo y reja negra hacia la calle =================
+BX0, BX1, BY0, BY1 = -31.0, 28.5, 37.6, 49.0
+face([(BX0, YB, ZG - 0.005), (BX1, YB, ZG - 0.005), (BX1, BY0, ZG - 0.005), (BX0, BY0, ZG - 0.005)], (0, 0, 1), PAVE)   # vereda junto al contrafrente
+face([(BX0, BY0, ZG), (BX1, BY0, ZG), (BX1, BY1 + 0.4, ZG), (BX0, BY1 + 0.4, ZG)], (0, 0, 1), GRAVEL)
+box(BX0, BX1, BY0 - 0.12, BY0, 0, ZG + 0.06, GRANITE, skip=('-z',))           # cordón entre vereda y canto rodado
+# pileta: contorno de estadio (rectángulo con medias lunas), borde ocre y agua azul
+PCX, PCY, PL, PR, RIM = -5.0, 43.3, 12.0, 1.55, 0.35
+def stadium(r, n=7):
+    pts = [(PCX + PL / 2 + r * math.cos(-math.pi / 2 + math.pi * k / n), PCY + r * math.sin(-math.pi / 2 + math.pi * k / n)) for k in range(n + 1)]
+    pts += [(PCX - PL / 2 + r * math.cos(math.pi / 2 + math.pi * k / n), PCY + r * math.sin(math.pi / 2 + math.pi * k / n)) for k in range(n + 1)]
+    return pts
+OUT_, IN_ = stadium(PR + RIM), stadium(PR)
+ZR, ZW = 0.68, 0.5
+for k in range(len(OUT_)):
+    a, b = OUT_[k], OUT_[(k + 1) % len(OUT_)]; c, d = IN_[k], IN_[(k + 1) % len(IN_)]
+    mo = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+    cxp = min(max(mo[0], PCX - PL / 2), PCX + PL / 2)
+    outw = (mo[0] - cxp, mo[1] - PCY, 0)
+    face([(a[0], a[1], 0), (b[0], b[1], 0), (b[0], b[1], ZR), (a[0], a[1], ZR)], outw, OCHRE)
+    face([(a[0], a[1], ZR), (b[0], b[1], ZR), (d[0], d[1], ZR), (c[0], c[1], ZR)], (0, 0, 1), OCHRE)
+    face([(c[0], c[1], ZW), (d[0], d[1], ZW), (d[0], d[1], ZR), (c[0], c[1], ZR)], (-outw[0], -outw[1], 0), GRANITE)
+face([(x, y, ZW) for x, y in IN_], (0, 0, 1), WATER)
+for xx in (PCX - 3.5, PCX, PCX + 3.5):                        # surtidores chiquitos (platitos)
+    prism(xx, PCY, 0.22, ZW, ZW + 0.04, DARK, sides=6)
+for xx in (PCX - 4.0, PCX, PCX + 4.0):                        # tres urnas entre la pileta y el muro
+    urn(xx, 46.6)
+for k in range(19):                                           # hilera de tuyas contra el muro del fondo
+    xx = -28.0 + k * 2.95
+    if -23.5 < xx < -20.5: continue                           # hueco detrás del banco curvo
+    cypress(xx, 48.2 + (0.25 if k % 2 else 0.0), 5.2 + 1.4 * ((k * 37) % 5) / 4.0)
+# banco curvo de mampostería (del lado de la reja), abierto hacia la pileta
+ccx, ccy, cr, NA = -21.5, PCY, 3.2, 8
+arc = [(ccx - cr * math.cos(a), ccy + cr * math.sin(a)) for a in (-1.1 + 2.2 * k / NA for k in range(NA + 1))]
+arc2 = [(ccx - (cr + 0.45) * math.cos(a), ccy + (cr + 0.45) * math.sin(a)) for a in (-1.1 + 2.2 * k / NA for k in range(NA + 1))]
+for k in range(NA):
+    a, b, c, d = arc[k], arc[k + 1], arc2[k], arc2[k + 1]
+    face([(a[0], a[1], 0), (b[0], b[1], 0), (b[0], b[1], 0.62), (a[0], a[1], 0.62)], (ccx - a[0], ccy - a[1], 0), OCHRE)
+    face([(c[0], c[1], 0), (d[0], d[1], 0), (d[0], d[1], 0.62), (c[0], c[1], 0.62)], (c[0] - ccx, c[1] - ccy, 0), OCHRE)
+    face([(a[0], a[1], 0.62), (b[0], b[1], 0.62), (d[0], d[1], 0.62), (c[0], c[1], 0.62)], (0, 0, 1), OCHRE)
+for p, q, nxt in ((arc[0], arc2[0], arc[1]), (arc[-1], arc2[-1], arc[-2])):   # puntas
+    face([(p[0], p[1], 0), (q[0], q[1], 0), (q[0], q[1], 0.62), (p[0], p[1], 0.62)], (p[0] - nxt[0], p[1] - nxt[1], 0), OCHRE)
+# bancos blancos mirando a la pileta
+for bxp, byp, ang in ((-14.5, 40.0, math.pi), (4.5, 40.0, math.pi), (-14.5, 46.9, 0.0), (6.5, 46.9, 0.0), (14.0, 43.3, -math.pi / 2)):
+    bench(bxp, byp, ang)
+# farol antiguo junto a la entrada
+column(BX0 + 2.0, 47.2, 0.2, 0, 0.6, DARK, sides=6)
+column(BX0 + 2.0, 47.2, 0.07, 0.6, 3.6, DARK, sides=6)
+prism(BX0 + 2.0, 47.2, 0.22, 3.6, 4.1, WHITE, sides=6)
+prism(BX0 + 2.0, 47.2, 0.26, 4.1, 4.2, DARK, sides=6)
+# reja negra hacia la calle (pilares, dos travesaños y barrotes)
+FY0, FY1 = YB + 1.0, BY1 + 0.4
+box(BX0 - 0.05, BX0 + 0.05, FY0, FY1, 0.25, 0.32, DARK)
+box(BX0 - 0.05, BX0 + 0.05, FY0, FY1, 1.55, 1.62, DARK)
+nb = int((FY1 - FY0) / 0.16)
+for k in range(nb + 1):
+    yy = FY0 + (FY1 - FY0) * k / nb
+    box(BX0 - 0.015, BX0 + 0.015, yy - 0.015, yy + 0.015, 0, 1.78, DARK, skip=('-z', '+z'))
+for yy in (FY0, (FY0 + FY1) / 2, FY1):
+    box(BX0 - 0.18, BX0 + 0.18, yy - 0.18, yy + 0.18, 0, 1.95, GRANITE, skip=('-z',))
+box(BX0 - 0.12, BX0 + 0.12, FY0, FY1, 0, 0.3, GRANITE, skip=('-z',))           # murete bajo
+# pájaros de hierro pegados al muro del fondo (edificio vecino, cara en y = 49,1)
+BIRD = [(-1.0, 0.32), (-0.5, 0.06), (-0.12, 0.02), (0.0, -0.12), (0.12, 0.02), (0.5, 0.06), (1.0, 0.32), (0.42, -0.06), (0.08, -0.32), (-0.08, -0.32), (-0.42, -0.06)]
+for k, (bxp, bzp, s, rt) in enumerate(((-6.0, 6.2, 0.42, 0.2), (-3.5, 5.3, 0.36, -0.15), (-1.2, 6.6, 0.4, 0.1), (0.8, 4.6, 0.34, 0.3), (2.6, 5.9, 0.45, -0.2),
+                                       (4.8, 6.8, 0.38, 0.15), (6.1, 4.9, 0.33, -0.3), (8.4, 6.0, 0.44, 0.25), (10.2, 5.0, 0.36, -0.1), (12.5, 6.5, 0.4, 0.2),
+                                       (14.0, 4.4, 0.32, -0.25), (16.3, 5.6, 0.42, 0.1), (18.6, 6.7, 0.36, -0.2), (20.5, 4.9, 0.4, 0.3))):
+    cr_, sr_ = math.cos(rt), math.sin(rt)
+    face([(bxp + s * (x * cr_ - z * sr_), 48.95, bzp + s * (x * sr_ + z * cr_)) for x, z in BIRD], (0, -1, 0), DARK)
 
 # ================= TECHO (contorno con el retiro y las esquinas redondeadas) =================
 outline = [(-W2, 0), (W2, 0), (W2, YR0), (XR, YR0), (XR, YR1), (W2, YR1), (W2, YC)]

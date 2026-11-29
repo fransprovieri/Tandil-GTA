@@ -5,6 +5,7 @@
 import * as THREE from 'three';
 import * as G from '../lib/geo.js';
 import { flatPoly, merge, MeshBuilder } from './geomutil.js';
+import { addLateTrimesh, addLateShape, modelCollider } from './lateColliders.js';
 import { propMaterials, buildFountain, buildGlorieta, buildObelisk, buildStatues, buildFurniture } from './plazaProps.js';
 import { makeTreeGeometries, buildTrees, treeTint } from './vegetation.js';
 import { loadModel } from './modelLoader.js';
@@ -179,9 +180,12 @@ export function buildPlaza(map, layout, cfg, mats) {
   const updaters = [];
   for (const f of fountains) { const g = buildFountain(f.poly, y0, M, colliders); group.add(g); updaters.push(g.userData.update); }
   for (const b of glorietas) {
+    const n0 = colliders.length;
     const g = buildGlorieta(b.poly, y0, M, colliders, PZ.glorietaModel ? PZ.glorietaPlinth : 1.0);
     group.add(g);
-    // modelo propio: reemplaza lo generado (las colisiones quedan)
+    // modelo propio: reemplaza lo generado; choca con su propia geometría (las colisiones generadas
+    // quedaban corridas respecto del modelo, sobre todo la escalera). Si no carga, vuelven las generadas.
+    const genCol = PZ.glorietaModel ? colliders.splice(n0) : [];
     if (PZ.glorietaModel) loadModel(PZ.glorietaModel).then(({ object }) => {
       const size = new THREE.Box3().setFromObject(object).getSize(new THREE.Vector3());
       const k = ((2 * g.userData.R + 0.8) / Math.max(size.x, size.z)) * (PZ.glorietaModelScale || 1);
@@ -194,7 +198,8 @@ export function buildPlaza(map, layout, cfg, mats) {
       holder.add(object);
       g.children.forEach((ch) => (ch.visible = false));
       g.add(holder);
-    }).catch((e) => console.warn('glorieta: no se pudo cargar el modelo, queda la generada', e?.message || e));
+      addLateTrimesh(modelCollider(holder));
+    }).catch((e) => { console.warn('glorieta: no se pudo cargar el modelo, queda la generada', e?.message || e); genCol.forEach(addLateShape); });
   }
   if (ring) {
     const og = buildObelisk(center, y0, M, colliders, LP ? LP.angle : 0); // base paralela a los caminos

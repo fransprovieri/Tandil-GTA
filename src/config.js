@@ -238,9 +238,9 @@ const cfg = {
       { model: 'models/blender/tanda/t5_art_deco/model.glb', at: [-104.39, -90.9] },      // Chacabuco
       // H = alto real (m) para los de piso repetible (en Street View: C1 y E1 ~7 pisos, E2 13)
       { model: 'models/blender/tanda/c1_departamentos/model.glb', at: [-90.45, 51.88], H: 21 },  // Pinto
-      { model: 'models/meshy/casa-e2/model.obj', at: [-111.4, -76.3], H: 39 },                  // Chacabuco, torre de balcones curvos
-      { model: 'models/meshy/casa-e3/model.glb', at: [-133.96, -29.5] },                  // Chacabuco, oficina vidriada
-      { model: 'models/meshy/casa-b5/model.obj', at: [-98.87, -102.36] },                // Chacabuco
+      { model: 'models/blender/tanda/m_e2/model.glb', at: [-111.4, -76.3], H: 39 },                  // Chacabuco, torre de balcones curvos (tanda4.py; antes Meshy)
+      { model: 'models/blender/tanda/m_e3/model.glb', at: [-133.96, -29.5] },                  // Chacabuco, oficina vidriada (tanda4.py)
+      { model: 'models/blender/tanda/m_b5/model.glb', at: [-98.87, -102.36] },                // Chacabuco, casa con mansarda (tanda4.py)
       // tanda 2 (vuelta a la plaza, streetview/vuelta/listado.md)
       { model: 'models/blender/tanda/r02_cerveceria/model.glb', at: [88.67, 112.31] },
       // r04 (dulcería y heladería) no entra: el mapa junta ese tramo con el de T2 en un solo edificio de 11,5 m
@@ -255,7 +255,7 @@ const cfg = {
       { model: 'models/blender/tanda/p11_departamentos/model.glb', at: [-19.72, 86.46] },
       // tanda 3 (tools/tanda/tanda3.py): el de la recova (los altos van en facadeModels)
       { model: 'models/blender/tanda/a4_blanco_ladrillo/model.glb', at: [-76.06, 58.36] },       // P07
-      { model: 'models/meshy/casa-e2/model.obj', at: [4.14, 98.36], H: 40 },                    // P12-P13: torre de balcones curvos (como la de Chacabuco)
+      { model: 'models/blender/tanda/m_e2/model.glb', at: [4.14, 98.36], H: 40 },                    // P12-P13: torre de balcones curvos (como la de Chacabuco)
     ],
     // esquinas fijadas: el modelo de esquina va en el cruce más cercano a 'at' (aunque el edificio tenga más pisos)
     cornerPins: [
@@ -275,11 +275,11 @@ const cfg = {
     variantWoods: [0x8a5a34, 0x5e3b22, 0xa8784a, 0x4a3324, 0x6f4a2c, 0xb98c5e],
     library: [
       // tanda 3
-      { model: 'models/meshy/casa-b5/model.obj', width: 6.5, height: 7.9, floors: 2, pinOnly: true },  // aberturas 2,6
+      { model: 'models/blender/tanda/m_b5/model.glb', width: 7.1, height: 8.6, floors: 2, saStyle: false, pinOnly: true },  // casa con mansarda (tanda4.py; antes Meshy)
       // tanda 4: edificios altos de la vuelta de la plaza. stack en metros: groundHeight = alto de
       // la parte de abajo (local + 1er piso), floorHeight = alto de cada piso tipo
-      { model: 'models/meshy/casa-e2/model.obj', width: 16, floors: 9, stack: { ground: 0.24, top: 0.785, floors: 5, groundHeight: 6.2, floorHeight: 3.0 }, front: -2.5, pinOnly: true }, // torre de balcones curvos (Chacabuco) · front = metros hacia la vereda (negativo: retirada; sus balcones sobresalen 3,7 m)
-      { model: 'models/meshy/casa-e3/model.glb', width: 7.3, floors: 4, height: 12, rare: 2.5, pinOnly: true },  // oficina vidriada (Chacabuco) · rare = que salga poco
+      { model: 'models/blender/tanda/m_e2/model.glb', width: 14, floors: 9, saStyle: false, stack: { ground: 0.1463, top: 0.8537, floors: 6, groundHeight: 3.6, floorHeight: 2.9 }, front: -2.4, pinOnly: true }, // torre de balcones curvos (Chacabuco) · front = metros hacia la vereda (negativo: retirada; sus balcones sobresalen 3,7 m)
+      { model: 'models/blender/tanda/m_e3/model.glb', width: 10.3, floors: 5, height: 17, saStyle: false, pinOnly: true },  // oficina vidriada (Chacabuco) · rare = que salga poco
       // hechos en Blender (tools/blender/*.py): escala exacta, pocos polígonos
       { model: 'models/blender/edificio-522/model.glb', width: 17, height: 14.2, floors: 4, exactFloors: true, variants: 1, mirror: false },  // Belgrano 522: 2 locales + 3 pisos, 1264 triángulos · exactFloors = sólo en edificios de 4 niveles (no se aplasta); sin variantes de color ni espejo (tiene número escrito)
       // tanda 1 hecha en Blender sin IA (tools/tanda/tanda.py: ficha por edificio + biblioteca de texturas).
@@ -342,22 +342,22 @@ const cfg = {
       line: { a: [119.77, -253.91], c: [122.33, -259.43], out: [-0.9073, -0.4205] },
       from: -0.7, to: 5.2, saStyle: { size: 512, saturation: 1.15 } },
     // B1: modo detallado de Meshy simplificado a 8000 triángulos (el de pocos polígonos falló)
-    { name: 'B1 (Chacabuco)', model: 'models/meshy/casa-b1/model.obj', chunk: 'L6_12_e0_0',
+    { name: 'B1 (Chacabuco)', model: 'models/blender/tanda/m_b1/model.glb', chunk: 'L6_12_e0_0',
       line: { a: [-167.2, 39.74], c: [-171.94, 49.68], out: [0.9025, 0.4308] },
-      from: 3.3, to: 11.4, saStyle: { size: 512, saturation: 1.15 } },
+      from: 3.3, to: 11.4, saStyle: false },
     // segunda tanda (sin la franja de vereda: se recortó de la imagen antes del 3D)
     { name: 'A3 (San Martín)', model: 'models/meshy/casa-a3/model.glb', chunk: 'L6_22_e0_0',
       line: { a: [-232.3, 127.32], c: [-240.2, 123.51], out: [-0.4348, 0.9005] },
       from: 0.3, to: 12.6, saStyle: { size: 512, saturation: 1.15 } },
-    { name: 'B2 (General Pinto)', model: 'models/meshy/casa-b2/model.obj', chunk: 'L6_9_e0_0',
+    { name: 'B2 (General Pinto)', model: 'models/blender/tanda/m_b2/model.glb', chunk: 'L6_9_e0_0',
       line: { a: [-185.78, 4.91], c: [-175.12, 9.92], out: [0.4255, -0.9049] },
-      from: -0.6, to: 9.8, saStyle: { size: 512, saturation: 1.15 } },
-    { name: 'B3 (San Martín)', model: 'models/meshy/casa-b3/model.obj', chunk: 'L6_21_e0_0',
+      from: -0.6, to: 9.8, saStyle: false },
+    { name: 'B3 (San Martín)', model: 'models/blender/tanda/m_b3/model.glb', chunk: 'L6_21_e0_0',
       line: { a: [-224.94, 130.87], c: [-232.3, 127.32], out: [-0.4348, 0.9005] },
-      from: -0.6, to: 7.6, saStyle: { size: 512, saturation: 1.15 } },
-    { name: 'C3 (Belgrano)', model: 'models/meshy/casa-c3/model.obj', chunk: 'w1580995254_e0_0',
+      from: -0.6, to: 7.6, saStyle: false },
+    { name: 'C3 (Belgrano)', model: 'models/blender/tanda/m_c3/model.glb', chunk: 'w1580995254_e0_0',
       line: { a: [307.97, 56.36], c: [316.11, 60.14], out: [0.4212, -0.907] },
-      from: -0.6, to: 9.57, saStyle: { size: 512, saturation: 1.15 } },
+      from: -0.6, to: 9.57, saStyle: false },
     // palacete francés de Pinto (tools/tanda/unicos.py). En el mapa ahí hay una torre sin frente propio:
     // va como fachada sobre la línea de edificación (oculta lo que quede detrás)
     { name: 'Palacete (Pinto)', model: 'models/blender/tanda/u_palacete/model.glb', chunk: 'palacete',
@@ -396,8 +396,8 @@ const cfg = {
   // facing: rumbo hacia donde mira el frente (° desde el norte, horario)
   // footprint: [ancho, fondo] en m (tapa los edificios generados que caen debajo)
   placedModels: [
-    { name: 'Casa de la Cultura', model: 'models/meshy/casa-cultura/model.obj',
-      at: { lat: -37.328803, lon: -59.135140 }, facing: 244, modelScale: 9.4, footprint: [13.3, 16.3] },
+    { name: 'Casa de la Cultura', model: 'models/blender/tanda/m_cultura/model.glb', // tanda4.py (antes Meshy, 40.000 triángulos)
+      at: { lat: -37.328803, lon: -59.135140 }, facing: 244, footprint: [13.3, 16.3], anchor: [0, 0] },
     // únicos de la vuelta a la plaza hechos en Blender (tools/tanda/unicos.py), escala exacta.
     // at = cruce de las dos líneas de edificación de la esquina (m del mapa); facing = rumbo del frente principal.
     // Texturas pintadas por código: se reemplazan cuando estén las imágenes de frente y costado.
@@ -506,7 +506,8 @@ const cfg = {
     pedestalColor: 0xd9a63a,  // ocre de los pedestales y bases de faroles
     bronzeColor: 0xc9a24a,    // dorado de las estatuas
     glorietaRoofColor: 0x9fc9d6,
-    glorietaModel: 'models/meshy/glorieta-2/model.obj', // modelo propio ('models/meshy/glorieta/model.obj' = la anterior; borrar la línea = glorieta generada)
+    glorietaModel: 'models/blender/glorieta/model.glb', // tools/blender/glorieta.py (1490 triángulos; antes 'models/meshy/glorieta-2/model.obj', 60.000)
+    // modelo propio ('models/meshy/glorieta/model.obj' = la anterior; borrar la línea = glorieta generada)
     glorietaModelScale: 1.0,  // ajuste fino del tamaño del modelo
     glorietaPlinth: 1.6,      // altura del basamento (para la colisión y la escalera)
     waterColor: 0x14889a,     // turquesa de la fuente
@@ -647,6 +648,13 @@ const cfg = {
       'Fuerte Independencia': { spacing: 6, scale: [1.25, 1.55] },   // entre la iglesia y la Municipalidad: árboles grandes
     },
     treeStreetsRadius: 280,
+    // árboles sueltos fuera de la vereda (m del mapa, x este / y norte): palmeras del patio de la fuente,
+    // detrás de la Municipalidad (el patio lo trae su modelo de Blender). kind: palm | conifer | leafy
+    extraTrees: [
+      { at: [45.7, -144.5], kind: 'palm', s: 1.15 }, { at: [33.7, -142.8], kind: 'palm', s: 0.95 },
+      { at: [27.0, -146.2], kind: 'palm', s: 1.05 }, { at: [15.2, -160.5], kind: 'palm', s: 1.2 },
+      { at: [3.8, -157.9], kind: 'palm', s: 0.9 }, { at: [-0.4, -167.4], kind: 'palm', s: 1.1 },
+    ],
     treeSpacingPlaza: 9,      // vereda de la plaza (más tupida)
     treeChance: 0.55,         // probabilidad de que haya árbol en cada lugar
     treeScale: [0.75, 1.05],

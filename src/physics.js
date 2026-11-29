@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import * as G from './lib/geo.js';
 import { flatPoly, slab } from './world/geomutil.js';
 import { rampGeometry } from './world/streets.js';
+import { setLatePhysics } from './world/lateColliders.js';
 
 // Mundo físico (Rapier). Todo es estático salvo el personaje (cinemático).
 export async function createPhysics() {
@@ -74,6 +75,11 @@ export function addWorldColliders(phys, { map, layout, cfg, scene }) {
     const ang = Math.atan2(s.dir[1], s.dir[0]);
     phys.addBox(s.p[0], 0.75, -s.p[1], 1.9, 0.75, 0.86, ang);   // auto de 3.75 x 1.72 m
   }
+  // caños de los carteles de esquina
+  const signs = scene.getObjectByName('carteles');
+  for (const c of signs?.userData.colliders || []) phys.addCylinder(c.x, c.z, c.r, c.h, c.y0);
+  // modelos 3D que terminan de cargar después (chocan con su propia geometría)
+  setLatePhysics(phys);
   // borde de la zona: paredes invisibles
   const z = G.ensureCCW(map.zone);
   for (let i = 0; i < z.length; i++) {

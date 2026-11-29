@@ -2,6 +2,7 @@
 // cúpulas, Municipalidad y palacios con pórtico, balaustrada y cornisa.
 // Usan texturas propias dibujadas por código y la forma real de OSM.
 import * as THREE from 'three';
+import { addLateTrimesh, modelCollider } from './lateColliders.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import * as G from '../lib/geo.js';
 import { loadModel, saStyleTextures, frontWallZ } from './modelLoader.js';
@@ -76,7 +77,16 @@ export function createLandmarks(cfg, layout) {
   const columns = [], balusters = [], flags = [];
   const domes = [];
   const P = (p, y) => [p[0], y, -p[1]];
-  const plazaC = layout.plazaBlock ? G.centroid(layout.plazaBlock.lot) : [0, 0];
+  // paredes de 12 m sobre polígonos del mapa (colisión de respaldo si un modelo no carga)
+  const polyWalls = (polys) => {
+    const mb = new MeshBuilder();
+    for (const pl of polys) for (let i = 0; i < pl.length; i++) {
+      const a = pl[i], c = pl[(i + 1) % pl.length], d = G.norm(G.sub(c, a));
+      mb.quad(P(a, 0), P(c, 0), P(c, 12), P(a, 12), [d[1], 0, d[0]], [[0, 0], [1, 0], [1, 1], [0, 1]]);
+    }
+    return mb.build();
+  };
+  const plazaC =layout.plazaBlock ? G.centroid(layout.plazaBlock.lot) : [0, 0];
 
   // cara principal: la más larga de las que miran a la plaza
   function mainFace(poly) {
@@ -360,7 +370,7 @@ export function createLandmarks(cfg, layout) {
     loadModel(s.model).then(({ object: model }) => {
       const size = new THREE.Box3().setFromObject(model).getSize(new THREE.Vector3());
       if (s.saStyle) saStyleTextures(model, s.saStyle);
-      if (exactMode) { holder.add(model); console.log(`modelo ${s.name}: exacto, ${size.x.toFixed(1)} x ${size.z.toFixed(1)} m, ${size.y.toFixed(1)} m de alto`); return; }
+      if (exactMode) { holder.add(model); if (!facadeMode) addLateTrimesh(modelCollider(holder)); console.log(`modelo ${s.name}: exacto, ${size.x.toFixed(1)} x ${size.z.toFixed(1)} m, ${size.y.toFixed(1)} m de alto`); return; }
       // modelHeight: alto real (m) cuando la IA deformó las proporciones (imagen cuadrada)
       if (facadeMode && s.modelHeight) { const k = s.modelScale || W / size.x; model.scale.set(k, s.modelHeight / size.y, k); }
       else if (facadeMode) model.scale.setScalar(s.modelScale || W / size.x);
@@ -370,22 +380,18 @@ export function createLandmarks(cfg, layout) {
       // fachada: el frente del modelo queda un poco adelante de la línea de edificación
       model.position.sub(new THREE.Vector3(c2.x, box2.min.y, facadeMode ? box2.max.z - (s.modelFront ?? 0.6) : c2.z));
       holder.add(model);
+      if (!facadeMode) addLateTrimesh(modelCollider(holder));
       console.log(`modelo ${s.name}: ${W.toFixed(1)} m de ancho, ${(box2.max.y - box2.min.y).toFixed(1)} m de alto`);
     }).catch((e) => {
       console.warn('No se pudo cargar', s.model, '— se usa la versión generada.', e?.message || e);
       if (facadeMode && s.facade) placeFacade(m, out, renderer, holder.parent || null);
+      if (!facadeMode) addLateTrimesh(polyWalls(m.polys)); // sin modelo: paredes de la planta del mapa
     });
-    // colisión: fachada = bloque al frente; edificio completo = paredes de la planta OSM
+    // colisión: fachada = bloque al frente; edificio completo = la geometría del modelo al cargar
+    // (lateColliders.modelCollider); si no carga, las paredes de la planta OSM
     if (facadeMode) {
       const depth = 8, cs = Math.cos(rot), sn = Math.sin(rot), lz = -depth / 2 + 0.6;
       (out.boxes ||= []).push({ type: 'box', x: center[0] + lz * sn, z: -center[1] + lz * cs, y: 8, hx: W / 2, hy: 8, hz: depth / 2, rot });
-    } else for (const pl of m.polys) {
-      const mb = new MeshBuilder();
-      for (let i = 0; i < pl.length; i++) {
-        const a = pl[i], c = pl[(i + 1) % pl.length], d = G.norm(G.sub(c, a));
-        mb.quad(P(a, 0), P(c, 0), P(c, 12), P(a, 12), [d[1], 0, d[0]], [[0, 0], [1, 0], [1, 1], [0, 1]]);
-      }
-      (out.trimeshes ||= []).push(mb.build());
     }
   }
 
@@ -436,13 +442,8 @@ export function createLandmarks(cfg, layout) {
         if (m.s.anchor) object.position.sub(new THREE.Vector3(m.s.anchor[0], bx.min.y, m.s.anchor[1]));
         else object.position.sub(new THREE.Vector3(bx.max.x, bx.min.y, bx.max.z));
         holder.add(object);
-      }).catch((e) => console.warn('No se pudo cargar', m.s.model, e?.message || e));
-      const mb = new MeshBuilder();
-      for (let i = 0; i < 4; i++) {
-        const a = m.rect[i], c = m.rect[(i + 1) % 4], d = G.norm(G.sub(c, a));
-        mb.quad(P(a, 0), P(c, 0), P(c, 12), P(a, 12), [d[1], 0, d[0]], [[0, 0], [1, 0], [1, 1], [0, 1]]);
-      }
-      (out.trimeshes ||= []).push(mb.build());
+        addLateTrimesh(modelCollider(holder));                         // choca con su propia geometría
+      }).catch((e) => { console.warn('No se pudo cargar', m.s.model, e?.message || e); addLateTrimesh(polyWalls([m.rect])); });
     }
     for (const m of fModels) {
       const s = m.s, mid = G.lerp2(m.A, m.C, 0.5), o3 = [m.out[0], -m.out[1]], rot = Math.atan2(o3[0], o3[1]);
@@ -460,10 +461,11 @@ export function createLandmarks(cfg, layout) {
         const wallZ = frontWallZ(object);
         object.position.sub(new THREE.Vector3(c.x, bx.min.y, wallZ - (s.front ?? 0.05)));
         holder.add(object);
+        // colisión: la geometría del modelo + un bloque detrás del frente (los modelos de fachada no tienen fondo)
+        addLateTrimesh(modelCollider(holder));
         console.log(`casa ${s.name}: ${m.W.toFixed(1)} x ${(bx.max.y - bx.min.y).toFixed(1)} m`);
       }).catch((e) => console.warn('No se pudo cargar', s.model, e?.message || e));
-      // colisión: bloque detrás de la línea de frente
-      const depth = s.collideDepth ?? 4, cs = Math.cos(rot), sn = Math.sin(rot), lz = -depth / 2;
+      const depth = s.collideDepth ?? 4, cs = Math.cos(rot), sn = Math.sin(rot), lz = -depth / 2 - 0.3;
       (out.boxes ||= []).push({ type: 'box', x: mid[0] + lz * sn, z: -mid[1] + lz * cs, y: 4, hx: m.W / 2, hy: 4, hz: depth / 2, rot });
     }
     for (const m of facadesDetailed) placeFacade(m, out, renderer);
