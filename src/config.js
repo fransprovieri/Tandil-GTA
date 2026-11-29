@@ -143,7 +143,7 @@ const cfg = {
       model: 'models/blender/escuela/model.glb', modelFit: 'exact', modelBack: 4.45 },
     // Banco (Belgrano y Chacabuco): hecho en Blender (tools/blender/banco2.py) con el frente y costado de Gemini
     { id: 'w904335325', name: 'Banco (Belgrano y Chacabuco)', style: 'palace', color: 0xd8c8a8, height: 13, floors: 2,
-      model: 'models/blender/banco/model.glb', modelFit: 'exact' },
+      model: 'models/blender/banco/model.glb', modelFit: 'exact', modelBack: 1.5 }, // modelBack: sobresalía 1,5 m de la línea sobre Belgrano
   ],
 
   // Asignador automático: a cada edificio con frente a la calle (hasta maxLevels pisos y a
@@ -166,10 +166,10 @@ const cfg = {
     // empaquetado: cada frente se llena con modelos a su ancho real; lo que sobra se reparte
     // estirando un poco (si es menos de stretchMax m) o va un EDIFICIO MOLDEABLE hecho por
     // código (fillerBuilding.js: ventanas y puerta se acomodan a cualquier ancho y alto)
-    fillers: true, stretchMax: 1.5, minFront: 1.5,
+    fillers: true, stretchMax: 4, minFront: 1.5,          // (moldeables sólo como último recurso)
     // un edificio del mapa = una pieza (modelo o moldeable del ancho entero) si el frente mide
     // hasta singleMax m; los modelos se pueden estirar hasta singleStretch para entrar
-    onePiece: true, singleMax: 20, singleStretch: 1.35,
+    onePiece: true, singleMax: 20, singleStretch: 1.7,
     // zonas donde NO va ningún edificio (atrios, explanadas, lotes que el mapa inventa): punto en
     // metros del mapa (x este, y norte; doble clic en vista libre muestra coordenadas) y radio en m
     noBuild: [
@@ -190,7 +190,9 @@ const cfg = {
       'casa-b5': 3.5, 'casa-b6': 4.5, 'casa-e1': 12.5, 'casa-e2': 7.6, 'casa-e3': 8.1,
       't3_nueva_era': 6, 't4_farmacia': 6, 't9_golosinas': 7, 't2_casa_deco': 7, 't5_art_deco': 7, 'c4_balcon_hierro': 8, 'c1_departamentos': 10,
       'r02_cerveceria': 10, 'r04_comercial': 8, 'r06_casona': 8, 'r07_bar_casona': 8, 'r11_local_gris': 8, 'p02_oficina_hormigon': 10,
-      'p07_comercial_blanco': 8, 'p08_cafe_oliva': 8, 'c03a_casa_beige': 8, 'c03b_casa_gris': 8, 'b03_bodegon': 8, 'p11_departamentos': 10 },
+      'p07_comercial_blanco': 8, 'p08_cafe_oliva': 8, 'c03a_casa_beige': 8, 'c03b_casa_gris': 8, 'b03_bodegon': 8, 'p11_departamentos': 10,
+      'a4_blanco_ladrillo': 12,
+      'a5_basamento_torres': 6, 'a6_casa_blanca_postigos': 8, 'a7_beige_balcones': 10, 'a2_torre_blanca': 12, 'a3_torre_ladrillo': 11 },
     // estilo y si tiene local en planta baja, de cada modelo: con la clasificación de frentes
     // (public/data/frentes.json) se elige el modelo que más se parece a lo real
     modelTags: { 'casa-a1': ['antigua', false], 'casa-a2': ['antigua', false], 'casa-a3': ['antigua', false], 'casa-a5': ['antigua', false],
@@ -202,8 +204,11 @@ const cfg = {
       't5_art_deco': ['moderna', false], 'c4_balcon_hierro': ['antigua', true], 'c1_departamentos': ['moderna', true], 'k4_esquina_moderna': ['moderna', true],
       'r02_cerveceria': ['moderna', true], 'r04_comercial': ['antigua', true], 'r06_casona': ['antigua', true], 'r07_bar_casona': ['antigua', true],
       'r11_local_gris': ['moderna', true], 'p02_oficina_hormigon': ['moderna', true], 'p07_comercial_blanco': ['moderna', true], 'p08_cafe_oliva': ['moderna', true],
-      'c03a_casa_beige': ['antigua', false], 'c03b_casa_gris': ['antigua', false], 'b03_bodegon': ['antigua', true], 'p11_departamentos': ['moderna', true] },
-    useFrontData: true,       // usar la clasificación de frentes (Street View + satélite + mapa) donde exista
+      'c03a_casa_beige': ['antigua', false], 'c03b_casa_gris': ['antigua', false], 'b03_bodegon': ['antigua', true], 'p11_departamentos': ['moderna', true],
+      'a4_blanco_ladrillo': ['moderna', true],
+      'a5_basamento_torres': ['moderna', true], 'a6_casa_blanca_postigos': ['antigua', false], 'a7_beige_balcones': ['moderna', true], 'a2_torre_blanca': ['moderna', true], 'a3_torre_ladrillo': ['moderna', true],
+      'k5_esquina_curva_helados': ['antigua', true], 'k6_esquina_bar_deco': ['antigua', true], 'k7_esquina_gris': ['moderna', true] },
+    useFrontData: false,      // (asignador clásico: sorteo entre los modelos que entran) usar la clasificación de frentes (Street View + satélite + mapa) donde exista
     fillerDirt: 0.6,        // mugre pintada del moldeable (1 = como SA original, 0 = limpio)
     fillerPalette: [0xc9b58f, 0xb9965f, 0x8d9aa3, 0xa3ad92, 0xc39478, 0xaaa59b, 0xd6c9ab, 0xa5735a, 0x9fb0b5, 0xcbb9a0],
     fillerStyles: {
@@ -211,7 +216,7 @@ const cfg = {
       mid: { antigua: 0.4, local: 0.35, moderna: 0.25 },  // 2 pisos
       tall: { moderna: 0.6, local: 0.25, antigua: 0.15 }, // edificios altos (local con pisos arriba)
     },
-    typicalWidth: 8, minWidth: 4, minScale: 0.85, maxScale: 1.2,
+    typicalWidth: 8, minWidth: 4, minScale: 0.65, maxScale: 1.5,
     // edificios altos (desde tallFrom pisos): modelos con 'stack' = planta baja + piso tipo que se
     // repite hasta la altura real + remate. stack: { ground, top, floors } en fracciones del alto
     // del modelo: ground = dónde termina la parte de abajo, top = dónde empieza el remate,
@@ -242,13 +247,21 @@ const cfg = {
       { model: 'models/blender/tanda/r06_casona/model.glb', at: [111.89, 63.7] },
       { model: 'models/blender/tanda/r07_bar_casona/model.glb', at: [118.61, 49.63] },
       { model: 'models/blender/tanda/r11_local_gris/model.glb', at: [142.48, -0.33] },
-      { model: 'models/blender/tanda/p02_oficina_hormigon/model.glb', at: [-132.83, 30.06] },
       { model: 'models/blender/tanda/p07_comercial_blanco/model.glb', at: [-66.09, 63.34] },
       { model: 'models/blender/tanda/p08_cafe_oliva/model.glb', at: [-59.57, 66.59] },
       { model: 'models/blender/tanda/c03a_casa_beige/model.glb', at: [-91.13, -117.96] },
       { model: 'models/blender/tanda/c03b_casa_gris/model.glb', at: [-95.47, -108.95] },
       { model: 'models/blender/tanda/b03_bodegon/model.glb', at: [117.94, -51.56] },
       { model: 'models/blender/tanda/p11_departamentos/model.glb', at: [-19.72, 86.46] },
+      // tanda 3 (tools/tanda/tanda3.py): el de la recova (los altos van en facadeModels)
+      { model: 'models/blender/tanda/a4_blanco_ladrillo/model.glb', at: [-76.06, 58.36] },       // P07
+      { model: 'models/meshy/casa-e2/model.obj', at: [4.14, 98.36], H: 40 },                    // P12-P13: torre de balcones curvos (como la de Chacabuco)
+    ],
+    // esquinas fijadas: el modelo de esquina va en el cruce más cercano a 'at' (aunque el edificio tenga más pisos)
+    cornerPins: [
+      { model: 'models/blender/tanda/k5_esquina_curva_helados/model.glb', at: [146.36, -38.11] }, // B01-B02 Belgrano y Rodríguez
+      { model: 'models/blender/tanda/k6_esquina_bar_deco/model.glb', at: [-39.56, 76.56] },       // P10 Pinto
+      { model: 'models/blender/tanda/k7_esquina_gris/model.glb', at: [-83.67, -133.45] },         // C02 Chacabuco y Belgrano
     ],
     cornerMaxLevels: 3,      // esquinas de hasta tantos pisos llevan modelo de esquina (3 = entra la K4)
     cornerMaxWidth: 22,       // largo máximo de cada frente de un modelo de esquina (m)
@@ -261,27 +274,12 @@ const cfg = {
     variantWalls: [0xeeebe4, 0xdedbd5, 0xc9c7c2, 0xb4b2ae, 0xe8dfcf, 0xdcd0bb, 0xd2c6b4, 0xf1ece2],
     variantWoods: [0x8a5a34, 0x5e3b22, 0xa8784a, 0x4a3324, 0x6f4a2c, 0xb98c5e],
     library: [
-      { model: 'models/meshy/casa-a1/model.glb', width: 7.1, height: 6.2, floors: 1 },  // puerta 2,8
-      { model: 'models/meshy/casa-a2/model.glb', width: 7.0, height: 5.4, floors: 1 },  // puerta antigua 3,2
-      { model: 'models/meshy/casa-a3/model.glb', width: 8.5, height: 5.5, floors: 1 },  // puerta antigua 3,4
-      { model: 'models/meshy/casa-a5/model.glb', width: 5.9, height: 8.3, floors: 1 },  // portón 2,8
-      { model: 'models/meshy/fachada-1-lo/model.obj', width: 10, floors: 1 },
-      { model: 'models/meshy/fachada-2-lo/model.obj', width: 10, floors: 1 },
-      { model: 'models/meshy/casa-b1/model.obj', width: 7.1, height: 8.2, floors: 2 },  // puerta 2,3
-      { model: 'models/meshy/casa-b2/model.obj', width: 10.4, height: 8.5, floors: 2 }, // puerta 2,4
-      { model: 'models/meshy/casa-b3/model.obj', width: 5.1, height: 6.2, floors: 1 },  // local alto de una planta, puerta 3,2
-      { model: 'models/meshy/casa-c3/model.obj', width: 7.2, height: 9.4, floors: 2 },  // puerta antigua 3,2
       // tanda 3
-      { model: 'models/meshy/casa-a4/model.glb', width: 6.5, height: 4.8, floors: 1 },  // puerta con arco 3,0
-      { model: 'models/meshy/casa-a6/model.glb', width: 5.4, height: 5.4, floors: 1 },  // puerta antigua 3,4
-      { model: 'models/meshy/casa-b4/model.obj', width: 5.0, height: 6.5, floors: 1 },  // planta alta única + remate, puerta 3,5
-      { model: 'models/meshy/casa-b5/model.obj', width: 6.5, height: 7.9, floors: 2 },  // aberturas 2,6
-      { model: 'models/meshy/casa-b6/model.obj', width: 6.0, height: 8.8, floors: 2 },  // puerta 2,2
+      { model: 'models/meshy/casa-b5/model.obj', width: 6.5, height: 7.9, floors: 2, pinOnly: true },  // aberturas 2,6
       // tanda 4: edificios altos de la vuelta de la plaza. stack en metros: groundHeight = alto de
       // la parte de abajo (local + 1er piso), floorHeight = alto de cada piso tipo
-      { model: 'models/meshy/casa-e1/model.obj', width: 9.5, floors: 7, stack: { ground: 0.24, top: 0.83, floors: 4, groundHeight: 7.1, floorHeight: 3.0 } },  // departamentos con balcones (Pinto); local con puerta 2,5
-      { model: 'models/meshy/casa-e2/model.obj', width: 16, floors: 9, stack: { ground: 0.24, top: 0.785, floors: 5, groundHeight: 6.2, floorHeight: 3.0 }, front: -2.5 }, // torre de balcones curvos (Chacabuco) · front = metros hacia la vereda (negativo: retirada; sus balcones sobresalen 3,7 m)
-      { model: 'models/meshy/casa-e3/model.glb', width: 7.3, floors: 4, height: 12, rare: 2.5 },  // oficina vidriada (Chacabuco) · rare = que salga poco
+      { model: 'models/meshy/casa-e2/model.obj', width: 16, floors: 9, stack: { ground: 0.24, top: 0.785, floors: 5, groundHeight: 6.2, floorHeight: 3.0 }, front: -2.5, pinOnly: true }, // torre de balcones curvos (Chacabuco) · front = metros hacia la vereda (negativo: retirada; sus balcones sobresalen 3,7 m)
+      { model: 'models/meshy/casa-e3/model.glb', width: 7.3, floors: 4, height: 12, rare: 2.5, pinOnly: true },  // oficina vidriada (Chacabuco) · rare = que salga poco
       // hechos en Blender (tools/blender/*.py): escala exacta, pocos polígonos
       { model: 'models/blender/edificio-522/model.glb', width: 17, height: 14.2, floors: 4, exactFloors: true, variants: 1, mirror: false },  // Belgrano 522: 2 locales + 3 pisos, 1264 triángulos · exactFloors = sólo en edificios de 4 niveles (no se aplasta); sin variantes de color ni espejo (tiene número escrito)
       // tanda 1 hecha en Blender sin IA (tools/tanda/tanda.py: ficha por edificio + biblioteca de texturas).
@@ -308,12 +306,22 @@ const cfg = {
       { model: 'models/blender/tanda/b03_bodegon/model.glb', width: 14.7, height: 7.2, floors: 1, saStyle: false, pinOnly: true },
       { model: 'models/blender/tanda/p11_departamentos/model.glb', width: 16.4, height: 17.8, floors: 4, saStyle: false },
       { model: 'models/blender/tanda/u_palacete/model.glb', width: 14.0, height: 13.6, floors: 2, saStyle: false, pinOnly: true },
+      // tanda 3 (tools/tanda/tanda3.py, sin IA): sólo en su lugar real (pins / cornerPins)
+      { model: 'models/blender/tanda/a4_blanco_ladrillo/model.glb', width: 13.0, height: 14.0, floors: 4, saStyle: false },
+      { model: 'models/blender/tanda/k5_esquina_curva_helados/model.glb', corner: true, floors: 2, height: 8.8, saStyle: false },
+      { model: 'models/blender/tanda/k6_esquina_bar_deco/model.glb', corner: true, floors: 2, height: 7.6, saStyle: false },
+      { model: 'models/blender/tanda/k7_esquina_gris/model.glb', corner: true, floors: 2, height: 9.3, saStyle: false },
+      // tanda 3 en el sorteo general (los de cartel propio quedan sólo en su lugar: cervecería, bodegón, palacete, Plaza Hotel)
+      { model: 'models/blender/tanda/a5_basamento_torres/model.glb', width: 22.2, height: 4.4, floors: 1, saStyle: false, rare: 2 },   // basamento blanco con halls
+      { model: 'models/blender/tanda/a6_casa_blanca_postigos/model.glb', width: 7.2, height: 7.6, floors: 2, saStyle: false },         // casa blanca con persianas de madera
+      { model: 'models/blender/tanda/a7_beige_balcones/model.glb', width: 12.3, floors: 6, saStyle: false,
+        stack: { ground: 0.1905, top: 0.9577, floors: 5, groundHeight: 3.6, floorHeight: 2.9 } },             // beige de 6 pisos con balcones y fotocopiadora
+      { model: 'models/blender/tanda/a2_torre_blanca/model.glb', width: 11.0, floors: 9, saStyle: false,
+        stack: { ground: 0.1722, top: 0.9603, floors: 7, groundHeight: 5.2, floorHeight: 3.4 } },               // torre blanca de balcones profundos
+      { model: 'models/blender/tanda/a3_torre_ladrillo/model.glb', width: 8.0, floors: 8, saStyle: false,
+        stack: { ground: 0.1339, top: 0.9606, floors: 7, groundHeight: 3.4, floorHeight: 3.0 } },              // torre de ladrillo con balcones blancos
       // esquinas (edificio entero con los dos frentes y la ochava; se estira a cada frente real)
       { model: 'models/blender/tanda/k4_esquina_moderna/model.glb', corner: true, floors: 3, height: 10.4, saStyle: false }, // esquina moderna con locales (tanda 1)
-      { model: 'models/meshy/casa-k7/model.obj', corner: true, floors: 1, height: 5.5 },  // Maipú y Chacabuco
-      { model: 'models/meshy/casa-k10/model.obj', corner: true, floors: 1, height: 5.5 }, // 14 de Julio y Belgrano
-      { model: 'models/meshy/casa-k3/model.obj', corner: true, floors: 2, height: 7.5 },  // Pinto y Chacabuco
-      { model: 'models/meshy/casa-k9/model.obj', corner: true, floors: 2, height: 7.5 },  // 14 de Julio y Pinto
     ],
   },
 
@@ -354,6 +362,33 @@ const cfg = {
     // va como fachada sobre la línea de edificación (oculta lo que quede detrás)
     { name: 'Palacete (Pinto)', model: 'models/blender/tanda/u_palacete/model.glb', chunk: 'palacete',
       line: { a: [11.63, 102.1], c: [24.15, 108.34], out: [0.4462, -0.8949] }, from: 0, to: 14.0, height: 13.6 },
+    // tanda 3 (tools/tanda/tanda3.py): torres que en el mapa están corridas hacia atrás (sin frente propio):
+    // van sobre la línea de edificación con su alto real. hide = ids de esas torres del mapa (si no, se ven dobles)
+    // P02-P03: el lote es de la torre vieja del Plaza Hotel (oculta), así que la oficina va como fachada
+    { name: 'Oficina de hormigón (P02)', model: 'models/blender/tanda/p02_oficina_hormigon/model.glb', chunk: 'P02',
+      line: { a: [-145.36, 23.81], c: [-118.91, 37.0], out: [0.4462, -0.8949] }, from: 4.3, to: 23.7, height: 10.5, depth: 10 },
+    { name: 'Plaza Hotel (P04)', model: 'models/blender/tanda/a1_plaza_hotel/model.glb', chunk: 'P04',
+      line: { a: [-118.91, 37.0], c: [-105.69, 43.59], out: [0.4462, -0.8949] }, from: 1.45, to: 14.75, height: 37.45, depth: 12,
+      hide: ['g339144d6fd4a44'] },
+    { name: 'Torre blanca (C07)', model: 'models/blender/tanda/a2_torre_blanca/model.glb', chunk: 'C07',
+      line: { a: [-114.48, -69.49], c: [-120.64, -56.7], out: [0.9009, 0.434] }, from: 7.6, to: 18.6, height: 30.2, depth: 12 },
+      // (las dos torres de 13 pisos que quedan detrás son las gemelas de C08-C09, no ésta: no se ocultan)
+    // frentes que faltaban (tanda 3): basamento de las torres gemelas y los dos vecinos del Plaza Hotel
+    { name: 'Basamento torres gemelas (C08-C09)', model: 'models/blender/tanda/a5_basamento_torres/model.glb', chunk: 'C08',
+      line: { a: [-120.64, -56.7], c: [-132.97, -31.11], out: [0.9009, 0.434] }, from: 4.4, to: 26.6, height: 4.4, depth: 6 },
+    { name: 'Casa blanca (P03)', model: 'models/blender/tanda/a6_casa_blanca_postigos/model.glb', chunk: 'P03',
+      line: { a: [-132.14, 30.41], c: [-118.91, 37.0], out: [0.4462, -0.8949] }, from: 9.0, to: 16.2, height: 7.6, depth: 8 },
+    { name: 'Edificio beige con balcones (P05)', model: 'models/blender/tanda/a7_beige_balcones/model.glb', chunk: 'P05',
+      line: { a: [-105.69, 43.59], c: [-92.46, 50.19], out: [0.4462, -0.8949] }, from: 0, to: 12.3, height: 18.9, depth: 10 },
+    // huecos de la vuelta que quedaban al lado de edificios especiales (Dior, palacete, Banco Nación)
+    { name: 'Estacionamiento y bar (P12)', model: 'models/blender/tanda/a8_estacionamiento_bar/model.glb', chunk: 'P12',
+      line: { a: [-13.11, 89.75], c: [0.11, 96.35], out: [0.4462, -0.8949] }, from: 1.0, to: 11.0, height: 3.6, depth: 6 },
+    { name: 'Local al lado del Dior (R)', model: 'models/blender/tanda/t9_golosinas/model.glb', chunk: 'R-dior',
+      line: { a: [76.99, 136.76], c: [158.76, -34.43], out: [-0.9023, -0.431] }, from: 65.0, to: 71.0, height: 7.8, depth: 7 },
+    { name: 'Café entre el palacete y el Banco Nación (P)', model: 'models/blender/tanda/p08_cafe_oliva/model.glb', chunk: 'P-banco',
+      line: { a: [-158.59, 17.22], c: [79.46, 135.91], out: [0.4462, -0.8949] }, from: 204.5, to: 210.0, height: 8.3, depth: 7 },
+    { name: 'Torre de ladrillo (C10)', model: 'models/blender/tanda/a3_torre_ladrillo/model.glb', chunk: 'C10',
+      line: { a: [-132.97, -31.11], c: [-139.13, -18.32], out: [0.9009, 0.434] }, from: 6.5, to: 14.5, height: 25.4, depth: 11 },
   ],
 
   // Modelos 3D propios ubicados por coordenadas (no dependen de un edificio de OSM).
@@ -371,7 +406,7 @@ const cfg = {
     { name: 'Shopping (Pinto y Rodríguez, en obra)', model: 'models/blender/tanda/u_shopping/model.glb',
       at: { x: 77.79, y: 135.08 }, facing: 244.5, footprint: [35, 47], anchor: [0, 0] },
     { name: 'Hotel antiguo (Chacabuco y Pinto)', model: 'models/blender/tanda/u_hotel/model.glb',
-      at: { x: -149.67, y: 3.56 }, facing: 64.3, footprint: [34.5, 34.5], anchor: [0, 0] },
+      at: { x: -149.67, y: 3.56 }, facing: 64.3, footprint: [24.5, 34.5], anchor: [0, 0] }, // sobre Chacabuco 24,5 m (C11 en obra con malla)
   ],
 
   // ---------------------------------------------------------------------------
@@ -422,7 +457,14 @@ const cfg = {
     // canteros de pasto: borde (height m, sube en ramp m) + montículo hacia el medio (dome m,
     // en domeRamp m) + ondulaciones (bumps m de alto, de bumpSize m). Se camina por encima.
     grassMound: { height: 0.12, ramp: 1.2, dome: 0.35, domeRamp: 9, bumps: 0.12, bumpSize: 3.5 },
-    lamps: false,             // faroles dentro de la plaza (apagados: se ubican después)
+    lamps: true,              // faroles dentro de la plaza (el antiguo es el modelo de Blender de propModels.farol)
+    // banco, farol antiguo y obelisco hechos en Blender (tools/blender/plaza_props.py, de las fotos);
+    // borrar una línea = vuelve el generado por código
+    propModels: {
+      banco: 'models/blender/plaza/banco.glb',
+      farol: 'models/blender/plaza/farol.glb',
+      obelisco: 'models/blender/plaza/obelisco.glb',
+    },
     statues: false,           // estatuas dentro de la plaza (apagadas: se ubican después)
     // vereda de la plaza: desde el cordón, franja de tierra (con arbolitos en la realidad)
     // y después la vereda ancha de losas de hormigón, igual que los caminos
@@ -529,7 +571,7 @@ const cfg = {
     azimuth: 290,             // dirección (° desde el norte, horario). 290 ≈ oeste-noroeste
     intensity: 3.8,
     color: 0xfff1dc,          // blanco apenas cálido (para atardecer: 0xffd39a)
-    shadowArea: 180,          // lado del área con sombras alrededor del personaje (m). Más chico = sombras más nítidas
+    shadowArea: 110,          // lado del área con sombras alrededor del personaje (m). Más chico = sombras más nítidas (antes 180: la del personaje salía muy tenue)
   },
   ambient: {
     skyColor: 0xbcd4f5,
@@ -597,6 +639,14 @@ const cfg = {
     lampGlow: 0.15,           // brillo de las luminarias (de día casi nada)
     cornerClearance: 7,       // no poner nada a menos de esto de la esquina
     treeSpacing: 12,          // árboles de vereda
+    // calles CON árboles de vereda (relevado en la foto satelital, data/ortho/plaza_ortho.jpg: alrededor de
+    // la plaza casi ninguna vereda tiene). Sólo éstas, hasta treeStreetsRadius m del centro de la plaza.
+    // spacing (m), scale [mín, máx]. Para volver a árboles en todas las calles: treeStreets: null
+    treeStreets: {
+      'Yrigoyen': { spacing: 7, scale: [0.75, 0.95] },               // sale del medio de Pinto: arbolitos de los dos lados
+      'Fuerte Independencia': { spacing: 6, scale: [1.25, 1.55] },   // entre la iglesia y la Municipalidad: árboles grandes
+    },
+    treeStreetsRadius: 280,
     treeSpacingPlaza: 9,      // vereda de la plaza (más tupida)
     treeChance: 0.55,         // probabilidad de que haya árbol en cada lugar
     treeScale: [0.75, 1.05],
@@ -612,7 +662,9 @@ const cfg = {
   // ---------------------------------------------------------------------------
   streetSigns: {
     enabled: true,
-    testOnly: true,                              // true = un solo cartel de prueba (testCorner)
+    testOnly: false,                             // true = un solo cartel de prueba (testCorner)
+    radius: 450,              // carteles en las esquinas a menos de esto del centro de la plaza (m)
+    onePerCrossing: true,     // uno solo por cruce, en la esquina de donde vienen los autos (false = las 4 esquinas)
     testCorner: ['Belgrano', 'General Rodríguez'],
     cornerOffset: 0.3,        // distancia del cartel al borde del cordón (m)
     // caño
@@ -687,6 +739,8 @@ const cfg = {
     model: 'models/personaje/model_meshy.glb',
     height: 1.75,
     radius: 0.32,             // radio de la cápsula de colisión
+    // sombra redonda bajo los pies (estilo San Andreas). size = diámetro (m), opacity = qué tan oscura
+    blobShadow: { enabled: false, size: 1.15, opacity: 0.85, stretch: 0.8, hard: 0.4 }, // (apagada: se usa la sombra real del sol) // hard = hasta dónde es oscura pareja (0..1 del radio); más alto = borde más duro
     // estilo GTA: por defecto trota; Shift = esprint; C (o Alt) = caminar despacio
     walkSpeed: 1.7,           // m/s caminando (C)
     jogSpeed: 4.8,            // m/s trotando (lo normal)
@@ -769,7 +823,7 @@ const cfg = {
       // con todo mate (grime.matte) sólo da luz difusa pareja, no brillos
       // las sombras de SA son oscuras y marcadas: sol fuerte y relleno moderado
       // shadowSoftness: borde de las sombras difuso como en SA (0 = nítido)
-      sun: { intensity: 3.3, color: 0xffe9c8, shadowSoftness: 6 },     // antes 0xfff0d8 (un poco más cálido)
+      sun: { intensity: 3.3, color: 0xffe9c8, shadowSoftness: 3.5 },  // shadowSoftness antes 6 (la sombra del personaje casi no se veía)
       ambient: { skyColor: 0xd4ecf2, groundColor: 0x8a7a62, intensity: 1.0, envIntensity: 0.55 },
       renderer: { exposure: 0.9 },
       post: {

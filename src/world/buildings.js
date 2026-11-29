@@ -176,7 +176,7 @@ export function buildBuildings(layout, cfg, renderer, mats, facades = null, kit 
     const wallCol = col.clone();
     const sideCol = wallCol.clone().multiplyScalar(0.86);
     let poly = G.ensureCCW(b.poly), n = poly.length;
-    const H = b.H;
+    let H = b.H;
     const uOff = Math.floor(r() * 4) / 4;
     const P = (p, y) => [p[0], y, -p[1]];
     const roofOf = () => {
@@ -208,7 +208,7 @@ export function buildBuildings(layout, cfg, renderer, mats, facades = null, kit 
     // fachada automática adelante: se recorta la franja del frente y el resto queda liso
     const cut = auto.clip(b, poly);
     if (cut === 'hide') continue;
-    if (cut) { poly = G.ensureCCW(cut); n = poly.length; b = { ...b, fronts: [], front: null }; }
+    if (cut) { poly = G.ensureCCW(cut); n = poly.length; b = { ...b, fronts: [], front: null }; const cap = auto.capOf?.(b.id); if (cap && H > cap + 0.5) H = cap; }
     if (kitF) {
       const isFront = (i, a, c) => (b.fronts ? b.fronts.includes(i) : !!(b.front && G.dist(G.lerp2(a, c, 0.5), G.lerp2(b.front[0], b.front[1], 0.5)) < 0.5));
       kitF.building(b, poly, H, wallCol, sideCol, isFront, r);

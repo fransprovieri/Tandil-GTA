@@ -91,7 +91,7 @@ export function buildPlaza(map, layout, cfg, mats) {
     pm.receiveShadow = true; pm.name = 'senderos'; group.add(pm);
     const PV = PZ.edge.pavement || {};
     const bandMat = layer(mats.cobble, 5); bandMat.color.set(PV.bandColor ?? 0x8c929c);
-    const bm = new THREE.Mesh(polysGeometry(LP.bands, y0 + 0.045), bandMat);
+    const bm = new THREE.Mesh(polysGeometry(LP.bands, y0 + 0.045, true), bandMat);
     bm.receiveShadow = true; bm.name = 'bandas de adoquín'; group.add(bm);
     const jm = new THREE.Mesh(polysGeometry(LP.joints, y0 + 0.045), new THREE.MeshStandardMaterial({ color: PV.jointColor ?? 0x8f8b84, roughness: 1, polygonOffset: true, polygonOffsetFactor: -6, polygonOffsetUnits: -24 }));
     jm.receiveShadow = true; jm.name = 'juntas'; group.add(jm);
@@ -196,7 +196,16 @@ export function buildPlaza(map, layout, cfg, mats) {
       g.add(holder);
     }).catch((e) => console.warn('glorieta: no se pudo cargar el modelo, queda la generada', e?.message || e));
   }
-  if (ring) group.add(buildObelisk(center, y0, M, colliders, LP ? LP.angle : 0)); // base paralela a los caminos
+  if (ring) {
+    const og = buildObelisk(center, y0, M, colliders, LP ? LP.angle : 0); // base paralela a los caminos
+    group.add(og);
+    if (PZ.propModels?.obelisco) loadModel(PZ.propModels.obelisco).then(({ object }) => {
+      object.position.y = y0;
+      object.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } }); // (el modelo no traía sombra)
+      og.children.forEach((c) => (c.visible = false));
+      og.add(object);
+    }).catch((e) => console.warn('plaza: no se pudo cargar el obelisco', e?.message || e));
+  }
   group.userData.update = (t) => updaters.forEach((u) => u(t));
 
   // ---- estatuas sobre pedestales a lo largo de los senderos ----
@@ -239,7 +248,27 @@ export function buildPlaza(map, layout, cfg, mats) {
       taken.push({ p: edge, r: kind === 'banco' ? 1.2 : 0.6 });
     }
   }
-  group.add(buildFurniture(furn, y0, M, colliders));
+  const furnG = buildFurniture(furn, y0, M, colliders);
+  group.add(furnG);
+  // modelos propios hechos en Blender (tools/blender/plaza_props.py): reemplazan al banco y al farol
+  // generados; se instancian en los mismos lugares (las colisiones quedan las de siempre)
+  const PM = PZ.propModels || {};
+  const instFrom = (url, list, hide) => {
+    if (!url || !list.length) return;
+    loadModel(url).then(({ object }) => {
+      object.updateMatrixWorld(true);
+      const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), one = new THREE.Vector3(1, 1, 1), v = new THREE.Vector3();
+      object.traverse((o) => {
+        if (!o.isMesh) return;
+        const im = new THREE.InstancedMesh(o.geometry.clone().applyMatrix4(o.matrixWorld), o.material, list.length);
+        list.forEach((it, i) => { q.setFromAxisAngle(up, it.rot); m4.compose(v.set(it.p[0], y0, -it.p[1]), q, one); im.setMatrixAt(i, m4); });
+        im.castShadow = true; im.receiveShadow = true; im.name = 'modelo ' + url.split('/').pop(); furnG.add(im);
+      });
+      furnG.children.forEach((c) => { if (hide.includes(c.name)) c.visible = false; });
+    }).catch((e) => console.warn('plaza: no se pudo cargar', url, e?.message || e));
+  };
+  instFrom(PM.banco, furn.filter((f) => f.kind === 'banco'), ['bancos', 'bancos patas']);
+  instFrom(PM.farol, furn.filter((f) => f.kind === 'farol'), ['farol base', 'farol columna', 'farol globo']);
 
   // ---- árboles ----
   if (pb && PZ.showTrees !== false) {
@@ -484,11 +513,19 @@ function clipSegConvex(a, b, clip) {
   return t1 - t0 > 1e-3 ? [G.add(a, G.mul(d, t0)), G.add(a, G.mul(d, t1))] : null;
 }
 // polígonos convexos planos -> una geometría (uv en metros, como el resto del piso)
-function polysGeometry(polys, y) {
-  const pos = [];
-  for (const p of polys) for (let k = 1; k + 1 < p.length; k++) for (const q of [p[0], p[k], p[k + 1]]) pos.push(q[0], y, -q[1]);
-  const g = new THREE.BufferGeometry(), n = pos.length / 3, nor = new Float32Array(n * 3), uv = new Float32Array(n * 2);
-  for (let k = 0; k < n; k++) { nor[k * 3 + 1] = 1; uv[k * 2] = pos[k * 3]; uv[k * 2 + 1] = -pos[k * 3 + 2]; }
+// local = true: la textura sigue los ejes de cada polígono (su primer lado), no los del mapa: las
+// bandas de adoquines quedan con las piedras paralelas/perpendiculares al camino
+function polysGeometry(polys, y, local = false) {
+  const pos = [], uvl = [];
+  for (const p of polys) {
+    const d = local ? G.norm(G.sub(p[1], p[0])) : [1, 0], n = [-d[1], d[0]], o = local ? p[0] : [0, 0];
+    for (let k = 1; k + 1 < p.length; k++) for (const q of [p[0], p[k], p[k + 1]]) {
+      pos.push(q[0], y, -q[1]);
+      const v = G.sub(q, o); uvl.push(G.dot(v, d), G.dot(v, n));
+    }
+  }
+  const g = new THREE.BufferGeometry(), n = pos.length / 3, nor = new Float32Array(n * 3), uv = new Float32Array(uvl);
+  for (let k = 0; k < n; k++) nor[k * 3 + 1] = 1;
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   g.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
   g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));

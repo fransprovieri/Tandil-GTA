@@ -108,7 +108,7 @@ def banco_nacion():
     crown.cut(0, 6.1, 0.8, 7.0); crown.cut(cw - 0.8, 6.1, cw, 7.0)
     crown.box(2.15, 7.0, 2.25, 9.5, 0.0, lambda w, h: p_solid(w, h, (200, 200, 200)), back=-0.1)
     crown.box(2.25, 8.4, 3.4, 9.2, 0.0, lambda w, h: _flag(w, h), back=-0.05)
-    pts = [(-W, 0), (-R, 0)] + [(-R + R * math.cos(math.radians(a)), R + R * math.sin(math.radians(a))) for a in (-60, -30)] + [(0, R), (0, DS + R), (-DM, DS + R), (-DM, DM), (-W, DM)]
+    pts = [(-Wc, 0), (-R, 0)] + [(-R + R * math.cos(math.radians(a)), R + R * math.sin(math.radians(a))) for a in (-60, -30)] + [(0, R), (0, DS + R), (-DM, DS + R), (-DM, DM), (-W, DM)]
     def extra(geo, plain, roof, pu):
         poly_close(geo, pts, H, plain, roof, pu, front_edges=(0, 1, 2, 3, 4))
         prism(geo, crown, 3.0, plain, roof, pu)
@@ -206,6 +206,29 @@ def _pediment(w, h, wall):
     d.line([(0, h - 2), (w, h - 2)], fill=_shade(wall, 0.65) + (255,), width=3)
     return np.asarray(im, np.uint8).copy()
 
+def p_malla(w, h):
+    """malla negra de obra sobre andamio: tela oscura semitransparente con caños y crucetas"""
+    from PIL import Image, ImageDraw
+    a = np.zeros((h, w, 4), np.uint8); a[..., :3] = (30, 32, 38); a[..., 3] = 235
+    im = Image.fromarray(a, "RGBA"); d = ImageDraw.Draw(im)
+    s = max(8, int(2.0 * T.PPM)); fl = max(8, int(2.0 * T.PPM))
+    for x in range(0, w, s): d.line([(x, 0), (x, h)], fill=(120, 124, 130, 255), width=max(2, T.PPM // 20))
+    for y in range(0, h, fl): d.line([(0, y), (w, y)], fill=(110, 114, 120, 255), width=max(2, T.PPM // 24))
+    for x in range(0, w, s):
+        for y in range(0, h, fl): d.line([(x, y), (x + s, y + fl)], fill=(80, 84, 90, 255), width=1)
+    rr = np.asarray(im).astype(np.float32); g = np.linspace(1.15, 0.85, h)[:, None]
+    rr[..., :3] *= g[..., None]
+    return np.clip(rr, 0, 255).astype(np.uint8)
+
+def p_contenedor(w, h):
+    """contenedor de obra blanco con chapa ondulada y un graffiti azul"""
+    from PIL import Image, ImageDraw
+    a = T.p_chapa(w, h, (214, 214, 210)); im = Image.fromarray(a, "RGBA"); d = ImageDraw.Draw(im)
+    cx, cy = int(w * 0.35), int(h * 0.55)
+    d.ellipse([cx - int(w * 0.12), cy - int(h * 0.3), cx + int(w * 0.12), cy + int(h * 0.3)], fill=(60, 140, 220, 255), outline=(240, 140, 40, 255), width=max(2, h // 30))
+    d.line([(int(w * 0.62), int(h * 0.45)), (int(w * 0.9), int(h * 0.62))], fill=(30, 30, 30, 255), width=max(2, h // 40))
+    return np.asarray(im, np.uint8).copy()
+
 # ================================================================== HOTEL (Chacabuco y Pinto)
 def hotel():
     WM, R, DM, H = 30.0, 4.5, 14.0, 19.6
@@ -229,13 +252,20 @@ def hotel():
                 elif corner:
                     f.box(c - win / 2 - 0.15, z0 - 0.2, c + win / 2 + 0.15, z0, 0.15, lambda w, h: p_solid(w, h, _shade(wall, 0.95)))
             f.hole(c - 0.5, 16.2, c + 0.5, 18.4, 0.15, lambda w, h: p_window(w, h, cols=2, pers=0.2, frame=(230, 228, 220)))
-    def side(f):
-        xs = [2.2 + 3.4 * i for i in range(8)]
+    def side(f, obra=0.0):
+        # obra: los primeros 'obra' metros del frente (lado lejano a la esquina) están tapados con malla
+        xs = [x for x in (2.2 + 3.4 * i for i in range(int((f.W - 0.5) / 3.4))) if x > obra + 1.0]
         floors(f, xs)
+        if obra > 0:
+            f.paint(0, 0, obra, H, lambda w, h: p_malla(w, h))
+            f.box(1.2, 0, obra - 0.4, 2.6, 1.0, lambda w, h: p_contenedor(w, h))
         f.awning(-0.05, f.W + 0.05, 4.1, 0.3, 2.4, lambda w, h: p_chapa(w, h, (110, 112, 114)), 0.15)
         for x in np.arange(1.0, f.W, 3.4): f.box(x, 0, x + 0.1, 3.8, 2.4, lambda w, h: p_solid(w, h, (60, 62, 64)), back=2.3)
     # frente sobre Chacabuco (el principal) y costado sobre Pinto: iguales (el costado es el mismo diseño)
-    fm = Front(WM, H, wall, "revoque_beige_manchado", p0=(-W, 0, 0), u=(1, 0, 0), n=(0, -1, 0), k=0.8); side(fm)
+    # sobre Chacabuco el hotel ocupa ~24 m desde la esquina (C11-C13); los 14 m del extremo están en obra (C11)
+    WC, OBRA = 20.0, 14.0
+    Wc = WC + R
+    fm = Front(WC, H, wall, "revoque_beige_manchado", p0=(-Wc, 0, 0), u=(1, 0, 0), n=(0, -1, 0), k=0.8); side(fm, OBRA)
     fs = Front(WM, H, wall, "revoque_beige_manchado", p0=(0, R, 0), u=(0, 1, 0), n=(1, 0, 0), k=0.8); side(fs)
     # esquina redondeada: ventanas en cada tramo, entrada en arco con marquesina de vidrio en el medio
     arcs = arc_fronts(-R, R, R, -90, 0, 4, H, wall, "revoque_beige_manchado", 0.8)
@@ -250,7 +280,7 @@ def hotel():
     drum = arc_fronts(-R, R, 2.6, -180, 180, 8, 2.6, _shade(wall, 1.03), "revoque_beige_manchado", 0.8, z0=H)
     for f in drum:
         f.box(-0.02, 2.2, f.W + 0.02, 2.6, 0.2, lambda w, h: p_strip(w, h, "cornisa_escuela", wall))
-    pts = [(-W, 0), (-R, 0)] + [(-R + R * math.cos(math.radians(a)), R + R * math.sin(math.radians(a))) for a in (-67.5, -45, -22.5)] + [(0, R), (0, W), (-DM, W), (-DM, DM), (-W, DM)]
+    pts = [(-W, 0), (-R, 0)] + [(-R + R * math.cos(math.radians(a)), R + R * math.sin(math.radians(a))) for a in (-67.5, -45, -22.5)] + [(0, R), (0, W), (-DM, W), (-DM, DM), (-Wc, DM)]
     dpts = [(-R + 2.6 * math.cos(math.radians(a)), R + 2.6 * math.sin(math.radians(a))) for a in np.linspace(-180, 135, 8)]
     def extra(geo, plain, roof, pu):
         poly_close(geo, pts, H, plain, roof, pu, front_edges=(0, 1, 2, 3, 4, 5))
@@ -261,7 +291,7 @@ def hotel():
                            ((1, 0, 0), [[b, R - 0.06, z0], [b, R + 0.06, z0], [b, R + 0.06, z1], [b, R - 0.06, z1]])):
                 geo.face(q, [r[0]] * 4, nrm)
         for x in (-W + 6, -W + 18): prism_box(geo, x, 6, 0.8, 0.8, H, H + 1.4, plain, pu)
-    return [fm] + arcs + [fs] + drum, dict(extra=extra, corner=True, height=H, footprint=[W, W], depth=DM)
+    return [fm] + arcs + [fs] + drum, dict(extra=extra, corner=True, height=H, footprint=[Wc, W], depth=DM)
 
 def prism_box(geo, x, y, w, d, z0, z1, plain, pu):
     pts = [(x, y), (x + w, y), (x + w, y + d), (x, y + d)]

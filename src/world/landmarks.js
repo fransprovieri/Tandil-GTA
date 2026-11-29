@@ -117,7 +117,27 @@ export function createLandmarks(cfg, layout) {
     const rect = G.ensureCCW([fr, fl, bl, br]);
     return { s, p, front, right, rect };
   });
-  const underPlaced = (poly) => placed.some((m) => G.pointInPoly(G.centroid(poly), G.offsetPolygon(m.rect, m.rect.map(() => -0.5))));
+  // un edificio del mapa queda tapado si la mayor parte de su planta cae dentro del modelo (antes sólo se
+  // ocultaban los lotes generados y por el centro: los de OSM quedaban encimados con el modelo nuevo)
+  const fracIn = (poly, rect) => {
+    let xs = poly.map((p) => p[0]), ys = poly.map((p) => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const rx = rect.map((p) => p[0]), ry = rect.map((p) => p[1]);
+    if (x1 < Math.min(...rx) || x0 > Math.max(...rx) || y1 < Math.min(...ry) || y0 > Math.max(...ry)) return 0;
+    let tot = 0, ins = 0; const N = 12;
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+      const q = [x0 + (x1 - x0) * (i + 0.5) / N, y0 + (y1 - y0) * (j + 0.5) / N];
+      if (!G.pointInPoly(q, poly)) continue; tot++; if (G.pointInPoly(q, rect)) ins++;
+    }
+    return tot ? ins / tot : 0;
+  };
+  const placedIn = placed.map((m) => G.offsetPolygon(m.rect, m.rect.map(() => -0.5)));
+  const upCache = new WeakMap(); // se consulta muchas veces por edificio: se calcula una sola
+  const underPlaced = (poly) => {
+    if (upCache.has(poly)) return upCache.get(poly);
+    const c = G.centroid(poly);
+    const v = placedIn.some((r) => G.pointInPoly(c, r) || fracIn(poly, r) > (cfg.placedHideFraction ?? 0.4));
+    upCache.set(poly, v); return v;
+  };
 
   // fachadas de casas hechas con Meshy desde Street View (config.facadeModels): el frente se
   // apoya en el mismo tramo de la captura (chunk), entre 'from' y 'to' metros, mirando a la calle
@@ -154,6 +174,7 @@ export function createLandmarks(cfg, layout) {
   for (const m of fModels) {
     if (m.s.hideBuilding === false) continue;
     if (m.ch.building) hiddenByFacade.add(m.ch.building);
+    for (const id of m.s.hide || []) hiddenByFacade.add(id); // torres del mapa corridas detrás del frente (las mismas)
     const pts = [];
     for (let t = 0.1; t <= 0.9; t += 0.2) for (const back of [1, 3]) pts.push(G.add(G.lerp2(m.A, m.C, t), G.mul(m.out, -back)));
     for (const b of layout.buildings) if (pts.some((p) => G.pointInPoly(p, b.poly))) hiddenByFacade.add(b.id);
@@ -162,7 +183,7 @@ export function createLandmarks(cfg, layout) {
   function building(b, poly, roofs) {
     if (replaced.has(b.id)) return true; // no se dibuja: lo trae el modelo
     if (hiddenByFacade.has(b.id)) return true; // lo reemplaza una casa de facadeModels
-    if (b.source !== 'osm' && underPlaced(poly)) return true; // lo tapa un modelo ubicado por coordenadas
+    if (underPlaced(poly)) return true; // lo tapa un modelo ubicado por coordenadas
     const s = specs.get(b.id);
     if (!s) return false;
     if (s.model) {

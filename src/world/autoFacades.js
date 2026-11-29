@@ -178,6 +178,9 @@ export function createAutoFacades(cfg, layout, claimed) {
   // fondo real de cada pieza (para recortar el edificio viejo hasta ahí)
   const depthOf = (p) => (p.filler ? A.clipDepth ?? 2.5 : Math.max(A.clipDepth ?? 2.5, (A.modelDepths?.[p.m.model.split('/').slice(-2, -1)[0]] ?? 0) + 0.3));
   const rawDepth = (m) => A.modelDepths?.[m.model.split('/').slice(-2, -1)[0]] ?? (A.clipDepth ?? 2.5);
+  // para ver si un modelo se mete en la fachada de la otra calle alcanza con su frente: los modelos de
+  // Blender son cajas de 6-12 m de fondo y con el fondo entero casi nunca entraban (quedaban moldeables)
+  const crossD = (m) => Math.min(rawDepth(m), A.crossDepth ?? 1.5);
   // planta (ancho x fondo) de una pieza y choque con piezas que miran hacia otra calle (esquinas):
   // un modelo hondo en una calle no puede atravesar la fachada de la otra
   const rectOf = (pa, pc, o, D) => [pa, pc, G.sub(pc, G.mul(o, D)), G.sub(pa, G.mul(o, D))];
@@ -208,7 +211,21 @@ export function createAutoFacades(cfg, layout, claimed) {
     c.multiplyScalar(1 / mx);                      // mismo tono, sin oscurecer
     return new THREE.Color(1, 1, 1).lerp(c, s).multiplyScalar(0.97 + r() * 0.06);
   }
-  const placements = [], clips = new Map();
+  // alto que se VE de cada pieza: los modelos de escala fija tienen su alto real (aunque el lote pida más)
+  const realH = (p) => (p.filler || !p.m || p.m.stack ? p.H : (A.fixedScale !== false && p.m.height ? Math.min(p.H || 1e9, p.m.height) : p.H)) || 0;
+  // vuelta de la plaza: frentes a menos de ringBand m de la plaza. Ahí no van moldeables (todo con
+  // modelos reales, estirados si hace falta) y los huecos chicos se cierran estirando al vecino
+  const ringPoly = layout.plazaBlock?.ring;
+  const nearRing = (pt) => !!ringPoly && A.ringNoFillers !== false && G.distToPoly(pt, ringPoly) < (A.ringBand ?? 16);
+  const ringModel = (w, H, pool) => (pool || []).filter((m) => !m.corner && !m.stack && !m.pinOnly && m.width)
+    .map((m) => ({ m, s: Math.abs(Math.log(w / m.width)) * 3 + (H ? Math.abs(Math.log(H / (m.height || H))) : 0) }))
+    .sort((x, y) => x.s - y.s)[0]?.m;
+  // tramos de las fachadas de facadeModels (con línea): ocupan el frente
+  const facadeSegs = (cfg.facadeModels || []).filter((m) => m.line).map((m) => {
+    const d0 = G.norm(G.sub(m.line.c, m.line.a));
+    return [G.add(m.line.a, G.mul(d0, m.from ?? 0)), G.add(m.line.a, G.mul(d0, m.to ?? G.dist(m.line.a, m.line.c)))];
+  });
+  const placements = [], clips = new Map(), caps = new Map(); // caps: alto máximo del edificio viejo que queda detrás de sus casas nuevas
   const skipLog = []; // por qué quedó un edificio sin reemplazar (para revisar)
   const cornerDone = new Set(); // esquinas resueltas con un modelo de esquina
   const stats = { buildings: 0, skipped: 0 };
@@ -224,7 +241,9 @@ export function createAutoFacades(cfg, layout, claimed) {
   // modelos sueltos ubicados a mano (config.placedModels, p. ej. Casa de la Cultura): su planta es
   // intocable (ni casas sobre los edificios que tapa, ni rellenos delante)
   const placedRects = (cfg.placedModels || []).map((s) => {
-    const p = layout.P.toXY(s.at.lat, s.at.lon), beta = (s.facing * Math.PI) / 180;
+    // at: { lat, lon } o directamente { x, y } en metros (antes sólo lat/lon: los de x/y daban NaN y su
+    // rectángulo "chocaba" con todo, así que casi ningún modelo entraba en el mapa)
+    const p = s.at.x !== undefined ? [s.at.x, s.at.y] : layout.P.toXY(s.at.lat, s.at.lon), beta = (s.facing * Math.PI) / 180;
     const front = [Math.sin(beta), Math.cos(beta)], right = [-front[1], front[0]], [w, dd] = s.footprint;
     const fl = G.sub(p, G.mul(right, w));
     return G.ensureCCW([p, fl, G.sub(fl, G.mul(front, dd)), G.sub(p, G.mul(front, dd))]);
@@ -259,7 +278,8 @@ export function createAutoFacades(cfg, layout, claimed) {
   if (A.corners && cornerLib.length) {
     // modelos de esquina sólo para esquinas bajas (los que hay son de 1-2 pisos); las altas o las
     // que no encajan se llenan como cualquier frente (modelos + moldeables en cada calle)
-    for (const b of layout.buildings.filter((x) => near(x) && isCorner(x) && levelsOf(x) <= (A.cornerMaxLevels ?? 2))) {
+    const pinnedCorner = (b) => (A.cornerPins || []).some((p) => b.poly.some((q) => G.dist(q, p.at) < (p.r ?? 10)));
+    for (const b of layout.buildings.filter((x) => near(x) && isCorner(x) && (levelsOf(x) <= (A.cornerMaxLevels ?? 2) || pinnedCorner(x)))) {
       if (clips.has(b.id)) continue;
       if (pinOn(b)) continue; // tiene un modelo fijado (pin): va como frente común, no como esquina
       const c = cornerOf(b);
@@ -267,12 +287,15 @@ export function createAutoFacades(cfg, layout, claimed) {
       cornerDone.add(b.id);
       const wA = Math.min(Math.max(c.wPrev, 6), A.cornerMaxWidth ?? 22), wB = Math.min(Math.max(c.wNext, 6), A.cornerMaxWidth ?? 22);
       const lv = levelsOf(b), r = G.rng((b.seed || 1) * 104729 + 3);
-      const fl = [...new Set(cornerLib.map((m) => m.floors))].reduce((p, f) => (Math.abs(f - lv) < Math.abs(p - lv) ? f : p), cornerLib[0].floors);
-      const pool = cornerLib.filter((m) => m.floors === fl);
+      const fl = [...new Set(cornerLib.filter((m) => !m.pinOnly).map((m) => m.floors))].reduce((p, f) => (Math.abs(f - lv) < Math.abs(p - lv) ? f : p), cornerLib[0].floors);
+      // esquina fijada a mano (config.autoFacades.cornerPins: { model, at: [x, y] } cerca del cruce real)
+      const cpin = (A.cornerPins || []).find((p) => G.dist(p.at, c.q) < (p.r ?? 10) && cornerLib.some((m) => m.model === p.model));
+      const pool = cornerLib.filter((m) => m.floors === fl && !m.pinOnly);
       const nearC = cornerPlacements.filter((p) => G.dist(p.q, c.q) < (A.repeatRadius ?? 30) * 2);
-      const pick = pool.map((m) => ({ m, s: nearC.filter((p) => p.m.k === m.k).length * 2 + r() })).sort((x, y) => x.s - y.s)[0].m;
+      const pick = cpin ? cornerLib.find((m) => m.model === cpin.model)
+        : (pool.length ? pool : cornerLib.filter((m) => !m.pinOnly)).map((m) => ({ m, s: nearC.filter((p) => p.m.k === m.k).length * 2 + r() })).sort((x, y) => x.s - y.s)[0].m;
       const nv = pick.variants ?? A.variants ?? 1;
-      cornerPlacements.push({ m: pick, q: c.q, ePrev: c.ePrev, eNext: c.eNext, wA, wB, variant: nv > 1 ? Math.floor(r() * nv * 0.999) : 0, tint: tintOf(b, r, nv > 1 ? 0.4 : 1) });
+      cornerPlacements.push({ m: pick, q: c.q, ePrev: c.ePrev, eNext: c.eNext, wA, wB, variant: !cpin && nv > 1 ? Math.floor(r() * nv * 0.999) : 0, tint: cpin ? new THREE.Color(1, 1, 1) : tintOf(b, r, nv > 1 ? 0.4 : 1) });
       // se reemplaza el edificio entero (y los superpuestos que caen dentro del modelo)
       clips.set(b.id, 'hide');
       const inside = (p) => { const d = G.sub(p, c.q), u = G.dot(d, c.ePrev), v = G.dot(d, c.eNext); return u > 0.5 && v > 0.5 && u < wA - 0.5 && v < wB - 0.5; };
@@ -373,7 +396,7 @@ export function createAutoFacades(cfg, layout, claimed) {
       if (!pm && A.onePiece !== false && L <= (A.singleMax ?? 20)) {
         const pa0 = G.add(a, sh), others = [...placements, ...mine], nb = nearAt(L / 2);
         const single = poolF.filter((m) => L / m.width >= minS && L / m.width <= (A.singleStretch ?? 1.35))
-          .filter((m) => !crossesOther(rectOf(pa0, G.add(pa0, G.mul(d, L)), out, rawDepth(m)), out, others))
+          .filter((m) => !crossesOther(rectOf(pa0, G.add(pa0, G.mul(d, L)), out, crossD(m)), out, others))
           .map((m) => ({ m, s: Math.abs(Math.log(L / m.width)) * 3 + nb.filter((p) => p.m?.k === m.k).length * 1.5 + (m.k === last ? 2 : 0) + (m.rare ?? 0) + mismatch(m) + r() * 0.8 }))
           .sort((x, y) => x.s - y.s)[0];
         // con ficha que dice estilo/local distinto al modelo, mejor el moldeable a medida
@@ -389,7 +412,7 @@ export function createAutoFacades(cfg, layout, claimed) {
         // el primero que no se meta en la fachada de la otra calle (esquinas); si ninguno entra,
         // ese pedazo va con un moldeable (que se recorta al fondo que haya)
         const pa0 = G.add(G.add(a, G.mul(d, L - rem)), sh), others = [...placements, ...mine];
-        const m = ranked.find((mm) => { const wm = Math.min(mm.width, rem); return !crossesOther(rectOf(pa0, G.add(pa0, G.mul(d, wm)), out, rawDepth(mm)), out, others); });
+        const m = ranked.find((mm) => { const wm = Math.min(mm.width, rem); return !crossesOther(rectOf(pa0, G.add(pa0, G.mul(d, wm)), out, crossD(mm)), out, others); });
         if (!m) { const wf = Math.min(rem, 4); seq.push({ filler: true, w: wf }); rem -= wf; continue; }
         last = m.k;
         const wm = Math.min(m.width, rem); seq.push({ m, w: wm }); rem -= wm;
@@ -400,6 +423,18 @@ export function createAutoFacades(cfg, layout, claimed) {
         const S = seq.reduce((s, x) => s + x.w, 0), f = S ? (S + rem) / S : 0;
         if (seq.length && rem < (A.stretchMax ?? 1.5) && seq.every((x) => x.m && (x.w * f) / x.m.width <= maxS)) seq.forEach((x) => (x.w *= f));
         else if (A.fillers !== false) seq.splice(Math.floor(r() * (seq.length + 1)), 0, { filler: true, w: rem });
+      }
+      // vuelta de la plaza: sin moldeables. Su ancho se lo come el modelo de al lado (mejor uno no
+      // fijado); si el frente queda sin ningún modelo, va el modelo de la biblioteca que mejor entre
+      if (nearRing(G.add(G.lerp2(a, c, 0.5), sh)) && seq.some((x) => x.filler)) {
+        if (!seq.some((x) => x.m)) { const mm = ringModel(L, b.H, poolF); if (mm) seq.splice(0, seq.length, { m: mm, w: L }); }
+        for (let i = 0; i < seq.length; i++) {
+          if (!seq[i].filler) continue;
+          const nb = [seq[i - 1], seq[i + 1]].filter((x) => x && x.m);
+          const to = nb.find((x) => !x.pinned) || nb[0];
+          if (!to) continue;
+          to.w += seq[i].w; seq.splice(i, 1); i--;
+        }
       }
       // alto del moldeable: el de las casas de al lado (o el del edificio si es alto)
       const hs = seq.filter((x) => x.m?.height).map((x) => x.m.height);
@@ -463,11 +498,14 @@ export function createAutoFacades(cfg, layout, claimed) {
     placements.push(...mine);
     const addClip = (id, e) => { if (clips.get(id) === 'hide') return; if (!clips.has(id)) clips.set(id, []); clips.get(id).push(e); };
     if (vacant) clips.set(b.id, 'hide'); else for (const e of cutEdges) addClip(b.id, e);
+    // lo que queda del edificio viejo detrás de sus casas nuevas no asoma por encima de ellas (si no se ve
+    // "doble": la fachada nueva y arriba/atrás el volumen viejo con su fachada pintada)
+    if (!vacant && A.capOld !== false) caps.set(b.id, Math.max(caps.get(b.id) || 0, ...mine.map(realH)));
     // otros edificios superpuestos detrás de estas casas (OSM + planta satelital + relleno):
     // se recortan con el mismo corte, si no su pared se ve a través de la fachada nueva
     for (const p of mine) { const dp = depthOf(p); for (let t = 0.15; t <= 0.85; t += 0.35) for (const back of [0.5, 1.5, dp * 0.5, dp - 0.4]) {
       const q = G.add(G.lerp2(p.a, p.c, t), G.mul(p.out, -back));
-      for (const o of layout.buildings) if (o !== b && !claimed(o) && G.pointInPoly(q, o.poly) && clips.get(o.id) !== 'hide' && !(clips.get(o.id) || []).some((e) => e.src === p)) addClip(o.id, { a: p.a, out: p.out, src: p, depth: dp });
+      for (const o of layout.buildings) if (o !== b && !claimed(o) && G.pointInPoly(q, o.poly) && clips.get(o.id) !== 'hide' && !(clips.get(o.id) || []).some((e) => e.src === p)) { addClip(o.id, { a: p.a, out: p.out, src: p, depth: dp }); if (A.capOld !== false && back <= 3) caps.set(o.id, Math.max(caps.get(o.id) || 0, realH(p))); }
     }
     }
     stats.buildings++;
@@ -479,7 +517,11 @@ export function createAutoFacades(cfg, layout, claimed) {
     const GP = A.gaps || {};
     const gr = G.rng(9173);
     // huellas de los emblemáticos (modelos propios) y de lo que esté reemplazado por un modelo manual
-    const landmarkPolys = [...layout.buildings.filter((b) => claimed(b)).map((b) => b.poly), ...placedRects];
+    // sólo los emblemáticos de verdad frenan el relleno; los edificios ocultos por una fachada nueva
+    // (facadeModels) no se dibujan: su frente se rellena, salvo el tramo que ocupa la fachada
+    const landmarkIds = new Set((cfg.landmarks || []).flatMap((l) => [l.id, ...(l.replaces || [])]));
+    const hiddenIds = new Set(layout.buildings.filter((b) => claimed(b) && !landmarkIds.has(b.id)).map((b) => b.id));
+    const landmarkPolys = [...layout.buildings.filter((b) => claimed(b) && landmarkIds.has(b.id)).map((b) => b.poly), ...placedRects];
     for (const bk of layout.blocks) {
       if (bk.kind === 'plaza') continue;
       const lot = bk.lot, nL = lot.length, sgn = G.signedArea(lot) > 0 ? 1 : -1;
@@ -494,7 +536,9 @@ export function createAutoFacades(cfg, layout, claimed) {
         // lo ya cubierto: casas/moldeables sobre esta línea, modelos de esquina y cualquier edificio que llegue a la línea
         for (const p of placements) if (G.dot(p.out, out) > 0.9 && Math.abs(V(G.lerp2(p.a, p.c, 0.5))) < 4) iv.push([U(p.a), U(p.c)].sort((x, y) => x - y));
         for (const p of cornerPlacements) for (const [e, w] of [[p.ePrev, p.wA], [p.eNext, p.wB]]) { const q2 = G.add(p.q, G.mul(e, w)); if (Math.abs(V(p.q)) < 4 && Math.abs(V(q2)) < 4) iv.push([U(p.q), U(q2)].sort((x, y) => x - y)); }
+        for (const [p0, p1] of facadeSegs) if (Math.abs(V(p0)) < 4 && Math.abs(V(p1)) < 4) iv.push([U(p0), U(p1)].sort((x, y) => x - y));
         for (const b of layout.buildings) {
+          if (claimed(b)) continue; // los ocultos/reemplazados no ocupan el frente (ahí puede ir un pin)
           const near = b.poly.filter((p) => Math.abs(V(p)) < (GP.touch ?? 3) && U(p) > -2 && U(p) < Le + 2);
           if (near.length >= 2) iv.push([Math.min(...near.map(U)), Math.max(...near.map(U))]);
         }
@@ -531,7 +575,10 @@ export function createAutoFacades(cfg, layout, claimed) {
           for (const wk of ws) {
             const w = (Lg * wk) / sw, pa = G.add(a, G.mul(d, u)), pc = G.add(a, G.mul(d, u + w)); u += w;
             // delante de un emblemático (atrio, explanada, retiro): no se tapa
-            const deep = rectOf(G.sub(pa, G.mul(d, 2)), G.add(pc, G.mul(d, 2)), out, GP.landmarkDepth ?? 30);
+            // (en la vuelta de la plaza sin el margen de 2 m a los costados: los lotes pegados a un
+            // emblemático, como los vecinos del Hotel Dior, también se llenan)
+            const ringG = nearRing(G.lerp2(pa, pc, 0.5)), mg = ringG ? -0.3 : 2;
+            const deep = rectOf(G.sub(pa, G.mul(d, mg)), G.add(pc, G.mul(d, mg)), out, GP.landmarkDepth ?? 30);
             if (landmarkPolys.some((pl) => pl.some((p) => G.pointInPoly(p, deep)) || deep.some((p) => G.pointInPoly(p, pl)))) continue;
             // ni sobre el atrio de un emblemático (franja entre su fachada y la calle, aunque esté corrido)
             const piece = rectOf(pa, pc, out, 4);
@@ -540,7 +587,7 @@ export function createAutoFacades(cfg, layout, claimed) {
             const free = (D) => {
               const rect = rectOf(pa, pc, out, D);
               if (crossesOther(rect, out, placements)) return false;
-              return !layout.buildings.some((b) => b.poly.some((p) => G.pointInPoly(p, rect)) || rect.some((p) => G.pointInPoly(G.lerp2(p, G.lerp2(pa, pc, 0.5), 0.05), b.poly)));
+              return !layout.buildings.some((b) => !hiddenIds.has(b.id) && (b.poly.some((p) => G.pointInPoly(p, rect)) || rect.some((p) => G.pointInPoly(G.lerp2(p, G.lerp2(pa, pc, 0.5), 0.05), b.poly))));
             };
             let D = GP.maxDepth ?? 10; while (D > 2 && !free(D)) D -= 1;
             if (D <= 2) continue;
@@ -549,11 +596,57 @@ export function createAutoFacades(cfg, layout, claimed) {
             let x = gr() * Object.values(table).reduce((s, v) => s + v, 0), style = Object.keys(table)[0];
             for (const [kk, v] of Object.entries(table)) { if ((x -= v) <= 0) { style = kk; break; } }
             const wv = A.fillerPalette || [0xe8dfcf];
+            // huecos con modelos reales (no moldeables): se sortea entre los que mejor entran por ancho y
+            // alto, sin repetir el mismo cerca (config.autoFacades.gapModels: false = moldeables como antes)
+            let rm = null;
+            if (ringG || A.gapModels !== false) {
+              const tallH = H > 10.5, nearP = placements.filter((p) => p.m && G.dist(G.lerp2(p.a, p.c, 0.5), mid) < (A.repeatRadius ?? 30));
+              rm = lib.filter((mm) => !mm.pinOnly && !mm.corner && mm.width && (tallH ? (mm.stack || (mm.height || 0) > 9) : !mm.stack))
+                .map((mm) => ({ mm, s: Math.abs(Math.log(w / mm.width)) * 3 + (mm.stack ? 0 : Math.abs(Math.log(H / (mm.height || H)))) + nearP.filter((p) => p.m.k === mm.k).length * 1.5 + (mm.rare ?? 0) + gr() * 1.2 }))
+                .sort((x, y) => x.s - y.s)[0]?.mm || null;
+            }
+            if (rm) {
+              const nv = rm.variants ?? A.variants ?? 1;
+              placements.push({ m: rm, a: pa, c: pc, out, w, H: rm.stack ? H : rm.height || H, dep: Math.min(D, rawDepth(rm)), mirror: (rm.mirror ?? A.mirror ?? true) && gr() < 0.5, variant: nv > 1 ? Math.floor(gr() * nv * 0.999) : 0, tint: new THREE.Color(1, 1, 1), gap: true });
+              gapCount++; continue;
+            }
             placements.push({ filler: true, gap: true, a: pa, c: pc, out, w, H, depth: D, dep: D, seed: Math.round(mid[0] * 13 + mid[1] * 7 + u * 3), style, wall: wv[Math.floor(gr() * wv.length)] });
             gapCount++;
           }
         }
       }
+    }
+  }
+  // vuelta de la plaza: huecos chicos (callejones de 1-4 m entre casas, que en la realidad no existen)
+  // se cierran estirando la pieza de la izquierda hasta la siguiente
+  if (ringPoly && A.ringNoFillers !== false) {
+    const ring = placements.filter((p) => nearRing(G.lerp2(p.a, p.c, 0.5)));
+    const lim = A.ringCloseGap ?? 4.5;
+    // tope = cualquier otra cosa sobre la línea: casas vecinas, fachadas de facadeModels, modelos
+    // ubicados, esquinas y emblemáticos (sus vértices)
+    const lmIds = new Set((cfg.landmarks || []).flatMap((l) => [l.id, ...(l.replaces || [])]));
+    const stops = [...facadeSegs.flat(), ...placedRects.flat(),
+      ...cornerPlacements.flatMap((cp) => [cp.q, G.add(cp.q, G.mul(cp.ePrev, cp.wA)), G.add(cp.q, G.mul(cp.eNext, cp.wB))]),
+      ...layout.buildings.filter((b) => lmIds.has(b.id)).flatMap((b) => b.poly)];
+    for (const p of ring) {
+      const d = G.norm(G.sub(p.c, p.a));
+      let fwd = null, back = null;
+      for (const q of ring) {
+        if (q === p || G.dot(q.out, p.out) < 0.95) continue;
+        const v = G.sub(q.a, p.c), along = G.dot(v, d);
+        if (along > 0.05 && along < lim && Math.abs(G.dot(v, p.out)) < 1.5 && (!fwd || along < fwd)) fwd = along;
+        const vb = G.sub(p.a, q.c), ab = G.dot(vb, d);
+        if (ab > -0.3 && ab < lim + 0.5 && Math.abs(G.dot(vb, p.out)) < 1.5) back = -1; // ya hay vecino atrás: lo cierra él
+      }
+      for (const s of stops) {
+        const v = G.sub(s, p.c), along = G.dot(v, d), side = Math.abs(G.dot(v, p.out));
+        if (side < 2.5 && along > 0.05 && along < lim && (!fwd || along < fwd)) fwd = along;
+        const vb = G.sub(p.a, s), ab = G.dot(vb, d), sb = Math.abs(G.dot(vb, p.out));
+        if (back !== -1 && sb < 2.5 && ab > 0.05 && ab < lim && (!back || ab < back)) back = ab;
+      }
+      if (fwd) p.c = G.add(p.c, G.mul(d, fwd));
+      if (back && back > 0) p.a = G.sub(p.a, G.mul(d, back));
+      p.w = G.dist(p.a, p.c);
     }
   }
   console.log(`fachadas automáticas: ${stats.buildings} edificios, ${placements.length} casas (${stats.skipped} sin modelo que encaje), ${gapCount} huecos rellenados`);
@@ -862,5 +955,5 @@ export function createAutoFacades(cfg, layout, claimed) {
   }
   // edificios con frente que ni siquiera entraron (pisos de más, emblemáticos)
   for (const b of layout.buildings) if (b.fronts?.length && !near(b)) skipLog.push({ id: b.id, why: claimed(b) ? 'emblemático' : 'pisos fuera de rango (' + levelsOf(b) + ')', at: G.centroid(b.poly), lv: levelsOf(b) });
-  return { clip, build, placements, cornerPlacements, skipLog };
+  return { clip, capOf: (id) => caps.get(id) ?? null, build, placements, cornerPlacements, skipLog };
 }

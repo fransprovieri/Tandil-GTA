@@ -224,11 +224,13 @@ function setHelp() {
   help.textContent = mode === 'play'
     ? (input?.isTouch ? 'Joystick: caminar (a fondo: correr) · arrastrar: cámara · pellizco: zoom'
       : 'WASD: trotar · Shift: correr · C: caminar · mouse: mirar (clic lo captura, Esc suelta) · Q/E: girar · rueda: zoom · V: vista libre')
-    : 'Vista libre · arrastrar: girar · clic derecho: mover · rueda: zoom · doble clic: id del edificio · V: volver';
+    : 'Vista libre · WASD: moverse (Shift: rápido, Q/E: bajar/subir) · arrastrar: girar · clic derecho: mover · rueda: zoom · doble clic: id del edificio · V: volver';
 }
 function toggleView() {
   mode = mode === 'play' ? 'orbit' : 'play';
   orbit.enabled = mode === 'orbit';
+  input.freeView = mode === 'orbit';
+  renderer.domElement.style.cursor = '';
   if (mode === 'orbit') {
     document.exitPointerLock?.();
     orbit.target.copy(player.position);
@@ -310,7 +312,28 @@ function frame() {
     }
     if (mode === 'play') rig.update(dt, input, player);
   }
-  if (mode === 'orbit') orbit.update();
+  if (mode === 'orbit') {
+    // vista libre: WASD/flechas mueven la cámara por el mapa (Shift = rápido), Q/E bajan y suben
+    if (input) {
+      const k = input.keys, sp = (k.has('ShiftLeft') || k.has('ShiftRight') ? 90 : 30) * dt;
+      const fw = new THREE.Vector3().subVectors(orbit.target, camera.position).setY(0);
+      if (fw.lengthSq() > 1e-6) {
+        fw.normalize(); const rt = new THREE.Vector3(-fw.z, 0, fw.x), mv = new THREE.Vector3();
+        if (k.has('KeyW') || k.has('ArrowUp')) mv.add(fw);
+        if (k.has('KeyS') || k.has('ArrowDown')) mv.sub(fw);
+        if (k.has('KeyD') || k.has('ArrowRight')) mv.add(rt);
+        if (k.has('KeyA') || k.has('ArrowLeft')) mv.sub(rt);
+        if (k.has('KeyE')) mv.y += 1;
+        if (k.has('KeyQ')) mv.y -= 1;
+        if (mv.lengthSq() > 0) {
+          mv.normalize().multiplyScalar(sp);
+          camera.position.add(mv); orbit.target.add(mv);
+          if (orbit.target.y < 0) { camera.position.y -= orbit.target.y; orbit.target.y = 0; }
+        }
+      }
+    }
+    orbit.update();
+  }
   plazaGroup?.userData.update?.(clock.elapsedTime);
   // cielo: sigue a la cámara (está "en el infinito") y las nubes se mueven despacio
   sky.position.copy(camera.position); sky.material.uniforms.uTime.value += dt * (cfg.sky.cloudSpeed ?? 0.004);

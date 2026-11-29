@@ -15,6 +15,7 @@ export function buildStreetProps(map, layout, cfg) {
   const lamps = [], trees = [], stops = [];
   const taken = [];
   const free = (p, r) => taken.every((t) => G.dist(p, t.p) > t.r + r);
+  const plazaC = layout.plazaBlock ? G.centroid(layout.plazaBlock.ring) : [0, 0];
 
   // paradas de colectivo: punto de OSM -> vereda más cercana, mirando a la calle
   const edges = [];
@@ -50,12 +51,15 @@ export function buildStreetProps(map, layout, cfg) {
       taken.push({ p, r: 1 });
     }
     if (e.plaza && map.plazaTrace) continue; // la vereda de la plaza ya trae sus árboles reales (calco)
-    const spacing = e.plaza ? SP.treeSpacingPlaza : SP.treeSpacing;
+    // sólo las calles relevadas con árboles (config.streetProps.treeStreets), cerca de la plaza
+    const TS = SP.treeStreets, ts = TS ? TS[e.street] : null;
+    if (!e.plaza && TS && (!ts || G.dist(G.lerp2(e.a, e.c, 0.5), plazaC) > (SP.treeStreetsRadius ?? 280))) continue;
+    const spacing = ts?.spacing ?? (e.plaza ? SP.treeSpacingPlaza : SP.treeSpacing), sc = ts?.scale ?? SP.treeScale;
     for (let t = corner + spacing / 2; t < e.L - corner; t += spacing) {
-      if (rand() > (e.plaza ? 0.95 : SP.treeChance)) continue;
-      const p = G.add(G.add(e.a, G.mul(e.d, t + (rand() - 0.5) * 2)), G.mul(inward, 0.95));
+      if (rand() > (e.plaza ? 0.95 : ts ? 0.97 : SP.treeChance)) continue;
+      const p = G.add(G.add(e.a, G.mul(e.d, t + (rand() - 0.5) * (ts ? 0.8 : 2))), G.mul(inward, 0.95));
       if (!free(p, 1.6)) continue;
-      trees.push({ x: p[0], y: y0, z: -p[1], kind: 'leafy', s: SP.treeScale[0] + rand() * (SP.treeScale[1] - SP.treeScale[0]), sx: 0.85, rot: rand() * 6.28, tint: treeTint('leafy', rand, cfg), r: 1.6 });
+      trees.push({ x: p[0], y: y0, z: -p[1], kind: 'leafy', s: sc[0] + rand() * (sc[1] - sc[0]), sx: 0.85, rot: rand() * 6.28, tint: treeTint('leafy', rand, cfg), r: 1.6 });
       taken.push({ p, r: 1.6 });
     }
   }
@@ -70,11 +74,16 @@ export function buildStreetProps(map, layout, cfg) {
   // poste de luz: columna gris + brazo + luminaria (mira hacia la calle = -z local)
   const grey = new THREE.MeshStandardMaterial({ color: 0x6f747a, metalness: 0.55, roughness: 0.45 });
   const head = new THREE.MeshStandardMaterial({ color: 0xf2efe6, emissive: 0xffe7b0, emissiveIntensity: SP.lampGlow, roughness: 0.3 });
+  // columna cónica + pescante curvo (sale de la punta y se dobla hacia la calle) + luminaria tipo cobra
+  const arm = new THREE.CatmullRomCurve3([new THREE.Vector3(0, 7.0, 0), new THREE.Vector3(0, 7.75, -0.25), new THREE.Vector3(0, 8.05, -0.95), new THREE.Vector3(0, 8.1, -1.75)]);
+  const shell = new THREE.SphereGeometry(1, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2).scale(0.24, 0.13, 0.5).translate(0, 8.04, -2.05);
   inst(mergeGeometries([
-    new THREE.CylinderGeometry(0.07, 0.11, 7.5, 8).translate(0, 3.75, 0),
-    new THREE.CylinderGeometry(0.04, 0.05, 2.2, 6).rotateX(Math.PI / 2 - 0.25).translate(0, 7.6, -1.05),
+    new THREE.CylinderGeometry(0.065, 0.12, 7.1, 8).translate(0, 3.55, 0),
+    new THREE.CylinderGeometry(0.16, 0.16, 0.5, 8).translate(0, 0.25, 0),          // base
+    new THREE.TubeGeometry(arm, 12, 0.045, 6, false),
+    shell,
   ]), grey, lamps, 'postes de luz');
-  inst(new THREE.BoxGeometry(0.32, 0.12, 0.7).translate(0, 7.85, -2.15), head, lamps, 'luminarias');
+  inst(new THREE.CylinderGeometry(0.2, 0.2, 0.03, 10).scale(1, 1, 2.0).translate(0, 8.02, -2.05), head, lamps, 'luminarias');
   for (const l of lamps) colliders.push({ type: 'cyl', x: l.p[0], z: -l.p[1], r: 0.12, h: 7.5, y0 });
 
   // árboles de vereda + cantero

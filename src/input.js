@@ -12,7 +12,9 @@ export function createInput(canvas, cfg) {
     lastLookTime: -1e9,
     isTouch: matchMedia('(pointer: coarse)').matches,
     onToggleView: null,
+    freeView: false,      // vista libre (V): el mouse no se captura, lo usan los controles de órbita
   };
+  state.keys = keys;
 
   // ---------- teclado ----------
   addEventListener('keydown', (e) => {
@@ -30,7 +32,7 @@ export function createInput(canvas, cfg) {
   let dragging = false, lockFailed = false, over = false;
   document.addEventListener('pointerlockerror', () => { lockFailed = true; });
   canvas.addEventListener('click', () => {
-    if (!state.isTouch && cfg.cameraFollow.pointerLock && document.pointerLockElement !== canvas) {
+    if (!state.isTouch && !state.freeView && cfg.cameraFollow.pointerLock && document.pointerLockElement !== canvas) {
       try { const p = canvas.requestPointerLock?.(); p?.catch?.(() => { lockFailed = true; }); } catch { lockFailed = true; }
     }
   });
@@ -39,7 +41,7 @@ export function createInput(canvas, cfg) {
   // sin captura: el cursor se esconde mientras se juega y, si llega cerca del borde, la cámara
   // sigue girando sola (así nunca se "traba" contra el costado de la pantalla)
   let edgeX = 0, edgeY = 0;
-  const freeMode = () => cfg.cameraFollow.freeLook !== false && over && !state.isTouch && document.pointerLockElement !== canvas && (lockFailed || cfg.cameraFollow.freeLook === true);
+  const freeMode = () => !state.freeView && cfg.cameraFollow.freeLook !== false && over && !state.isTouch && document.pointerLockElement !== canvas && (lockFailed || cfg.cameraFollow.freeLook === true);
   addEventListener('mousemove', (e) => {
     const r = canvas.getBoundingClientRect(), m = cfg.cameraFollow.edgeMargin ?? 0.1;
     const fx = (e.clientX - r.left) / r.width, fy = (e.clientY - r.top) / r.height;
@@ -50,7 +52,7 @@ export function createInput(canvas, cfg) {
   canvas.addEventListener('mousedown', (e) => { if (e.button === 0) dragging = true; });
   addEventListener('mouseup', () => (dragging = false));
   addEventListener('mousemove', (e) => {
-    const free = cfg.cameraFollow.freeLook !== false && over && !state.isTouch && (lockFailed || cfg.cameraFollow.freeLook === true);
+    const free = !state.freeView && cfg.cameraFollow.freeLook !== false && over && !state.isTouch && (lockFailed || cfg.cameraFollow.freeLook === true);
     if (document.pointerLockElement === canvas || dragging || free) {
       state.lookDX += e.movementX; state.lookDY += e.movementY;
       state.lastLookTime = performance.now();

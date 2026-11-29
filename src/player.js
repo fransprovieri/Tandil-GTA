@@ -15,6 +15,20 @@ export async function createPlayer(phys, cfg, scene) {
   const holder = new THREE.Group(); // posición = pies del personaje
   holder.add(model);
   scene.add(holder);
+  // sombra redonda bajo los pies (estilo San Andreas): la del sol sale muy tenue con las sombras difusas
+  const BS = PL.blobShadow;
+  if (BS?.enabled !== false) {
+    // degradé radial calculado en el shader (sin textura): negro en el centro, se desvanece hacia el borde
+    const blob = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({
+      uniforms: { uOpacity: { value: BS?.opacity ?? 0.5 }, uHard: { value: BS?.hard ?? 0.2 } },
+      vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: 'uniform float uOpacity; uniform float uHard; varying vec2 vUv; void main(){ float d = length(vUv - 0.5) * 2.0; float a = (1.0 - smoothstep(uHard, 1.0, d)) * uOpacity; gl_FragColor = vec4(0.0, 0.0, 0.0, a); }',
+      transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -10, polygonOffsetUnits: -40,
+    }));
+    blob.scale.set(BS?.size ?? 1.5, 1, (BS?.size ?? 1.5) * (BS?.stretch ?? 0.85));
+    blob.position.y = 0.07; blob.renderOrder = 2; blob.name = 'sombra personaje'; // un poco arriba: los pisos de la plaza van adelantados (polygonOffset)
+    holder.add(blob);
+  }
   // normalizar altura
   model.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(model, true);

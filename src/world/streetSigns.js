@@ -28,7 +28,24 @@ export function buildStreetSigns(map, layout, numbers, cfg) {
       corners.push({ b, V: ring[i], A, B, d1: G.norm(G.sub(ring[i], ring[ip])), d2: G.norm(G.sub(ring[(i + 1) % n], ring[i])) });
     }
   }
-  let list = corners;
+  const pc = layout.plazaBlock ? G.centroid(layout.plazaBlock.ring) : [0, 0];
+  let list = corners.filter((c) => G.dist(c.V, pc) <= (C.radius ?? 1e9));
+  // un solo cartel por cruce: en la esquina de donde vienen los autos (aguas arriba de las dos calles;
+  // si una es doble mano manda la otra). Las 4 esquinas de un cruce = mismo par de nombres y a < 30 m
+  if (C.onePerCrossing !== false) {
+    const groups = [];
+    for (const c of list) {
+      const key = [c.A, c.B].sort().join('|');
+      const g = groups.find((x) => x.key === key && G.dist(x.items[0].V, c.V) < 30);
+      if (g) g.items.push(c); else groups.push({ key, items: [c] });
+    }
+    list = groups.map((g) => {
+      const X = g.items.reduce((s, c) => G.add(s, G.mul(c.V, 1 / g.items.length)), [0, 0]);
+      const dA = trafficDir(g.items[0].A, X), dB = trafficDir(g.items[0].B, X);
+      const score = (c) => { const v = G.sub(c.V, X); return (dA ? G.dot(v, dA) : 0) + (dB ? G.dot(v, dB) : 0); };
+      return g.items.slice().sort((x, y) => score(x) - score(y))[0];
+    });
+  }
   if (C.testOnly) {
     const want = new Set(C.testCorner);
     const match = corners.filter((c) => want.has(c.A) && want.has(c.B));
