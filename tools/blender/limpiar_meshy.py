@@ -9,7 +9,8 @@ IDS = globals().get("LIMPIAR_IDS") or ["casa-a1", "casa-a2", "casa-a3", "casa-a5
 ANGLE = math.radians(globals().get("LIMPIAR_ANGULO", 4.0))
 res = {}
 for mid in IDS:
-    d = os.path.join(ROOT, mid); src = os.path.join(d, "model.glb"); orig = os.path.join(d, "model_meshy.glb")
+    d = os.path.join(ROOT, mid); src = os.path.join(d, "model.glb")
+    orig = os.path.join(r"F:\Tandil GTA\data\meshy_raw", mid + "_model_meshy.glb")   # original de Meshy (fuera de public)
     if not os.path.exists(orig): shutil.copy2(src, orig)
     for o in list(bpy.data.objects): bpy.data.objects.remove(o, do_unlink=True)
     bpy.ops.import_scene.gltf(filepath=orig)
