@@ -113,24 +113,35 @@ PARQUE = [(-267.5, -524.3), (-125.6, -524.3), (-125.6, -673.3), (-267.5, -673.3)
 PIEZAS = [
     dict(id="centro", nombre="Centro y Plaza Independencia", poly=[(U_IN[0], V_IN[0]), (U_IN[-1], V_IN[0]), (U_IN[-1], V_IN[-1]), (U_IN[0], V_IN[-1])]),
     dict(id="parque", nombre="Plaza Moreno, Parque y Dique", poly=PARQUE),
-    dict(id="calvario", nombre="Monte Calvario", r=[-1720, -1240, 430, 900]),
-    dict(id="estacion", nombre="Estación de tren", r=[640, 1110, 1580, 1960]),
+    # contornos marcados en las capturas (por calles reales, m reales u, v); cada uno con la grilla de su barrio
+    dict(id="calvario", nombre="Monte Calvario", local=True, nota="cerro con el vía crucis; Payró, Paraguay, Mons. de Andrea",
+         poly=[(-1490, 813), (-1129, 813), (-1129, 365), (-1559, 365), (-1790, 435), (-1780, 600), (-1620, 665), (-1490, 665)]),
+    dict(id="estacion", nombre="Estación de tren", local=True, nota="playa de vías entre Av. del Valle y Machado, de Alem a Moreno",
+         poly=[(407, 1685), (1580, 1685), (1580, 1836), (407, 1836)]),
+    dict(id="cerrito", nombre="Parque El Cerrito", local=True, nota="cerro del Libertador; Av. Avellaneda, Fugl, Santamarina, J. Hernández",
+         poly=[(706, -1258), (1429, -1258), (1429, -672), (706, -672)]),
+    dict(id="origen", nombre="Parque del Origen", local=True, nota="anfiteatro en la loma; desde Larrea y Martín Fierro",
+         poly=[(1139, -1545), (1572, -1545), (1572, -1645), (1665, -1700), (1770, -1790), (1890, -2190), (1530, -2260), (1430, -2200), (1283, -1835), (1139, -1835)]),
+    dict(id="hospital", nombre="Hospital Ramón Santamarina", local=True, nota="hospital y Plaza José Santamarina; Arana, Pellegrini, 9 de Julio, Av. Colón",
+         poly=[(266, 1251), (712, 1251), (712, 1540), (266, 1540)]),
 ]
 defs = []
 for p in PIEZAS:
-    if "r" in p:   # pieza de otro barrio: sus calles definen su propia grilla; arranca donde caería en la del centro
-        u0_, u1_, v0_, v1_ = p["r"]
+    if p.get("local"):   # otro barrio: sus calles definen su propia grilla; arranca donde caería en la del centro
+        us_, vs_ = [q[0] for q in p["poly"]], [q[1] for q in p["poly"]]
+        u0_, u1_, v0_, v1_ = min(us_), max(us_), min(vs_), max(vs_)
         ULl = lines("u", u0_ - 300, u1_ + 300, v0_ - 300, v1_ + 300, []); VLl = lines("v", v0_ - 300, v1_ + 300, u0_ - 300, u1_ + 300, [])
         iL = int(np.argmin(np.abs(np.asarray(ULl) - u0_))); jL = int(np.argmin(np.abs(np.asarray(VLl) - v0_)))
         gc, gr = int(round(float(to_cell(UL, i0, np.array(ULl[iL]))))), int(round(float(to_cell(VL, j0, np.array(VLl[jL])))))
-        nx_, ny_ = max(1, round(float(to_cell(ULl, iL, np.array(u1_))))), max(1, round(float(to_cell(VLl, jL, np.array(v1_)))))
-        mu = (ULl, iL - gc); mv = (VLl, jL - gr)   # celda global = índice local - (iL - gc)
-        p["poly"] = [(float(from_cell(*mu, np.array(c))), float(from_cell(*mv, np.array(r_)))) for c, r_ in ((gc, gr), (gc + nx_, gr), (gc + nx_, gr + ny_), (gc, gr + ny_))]
+        mu = (ULl, iL - gc); mv = (VLl, jL - gr)
+        sn = lambda arr, t: (lambda c: c if abs(c - t) < 35 else t)(min(arr, key=lambda a: abs(a - t)))   # vértices a la calle más cercana
+        p["poly"] = [(sn(ULl, a), sn(VLl, b)) for a, b in p["poly"]]
     else:
         mu, mv = (UL, i0), (VL, j0)
     us, vs = [a for a, b in p["poly"]], [b for a, b in p["poly"]]
     cu = to_cell(*mu, np.array(us)); cv = to_cell(*mv, np.array(vs))
-    c0, c1 = int(np.floor(cu.min() + 1e-6)), int(np.ceil(cu.max() - 1e-6)); r0, r1 = int(np.floor(cv.min() + 1e-6)), int(np.ceil(cv.max() - 1e-6))
+    tol = 0.12 if p.get("local") else 1e-6   # (el centro y el parque quedan como estaban: ya hay diseños guardados con ellos)
+    c0, c1 = int(np.floor(cu.min() + tol)), int(np.ceil(cu.max() - tol)); r0, r1 = int(np.floor(cv.min() + tol)), int(np.ceil(cv.max() - tol))
     ru0, ru1 = float(from_cell(*mu, np.array(c0))) - 40, float(from_cell(*mu, np.array(c1))) + 40
     rv0, rv1 = float(from_cell(*mv, np.array(r0))) - 40, float(from_cell(*mv, np.array(r1))) + 40
     real = render_real(ru0, ru1, rv0, rv1)
@@ -144,7 +155,8 @@ for p in PIEZAS:
     ImageDraw.Draw(mask).polygon([((a - c0) * PX, (r1 - b) * PX) for a, b in zip(cu, cv)], fill=255)
     out = Image.fromarray(im).convert("RGBA"); out.putalpha(mask)
     out.save(os.path.join(OUT, p["id"] + ".png"), optimize=True)
-    defs.append(dict(id=p["id"], nombre=p["nombre"], celda=[c0, r0], ancho=c1 - c0, alto=r1 - r0,
+    defs.append(dict(id=p["id"], nombre=p["nombre"], nota=p.get("nota", ""), celda=[c0, r0], ancho=c1 - c0, alto=r1 - r0,
+                     real_m=[round(max(us) - min(us)), round(max(vs) - min(vs))],
                      contorno=[[round(float(a) - c0, 3), round(float(b) - r0, 3)] for a, b in zip(cu, cv)], img=p["id"] + ".png"))
     print(p["id"], "celdas", c1 - c0, "x", r1 - r0, "desde", (c0, r0))
 json.dump(dict(paso=round(0.8 * P, 1), px=PX, piezas=defs, nota="celdas: x a lo largo de Pinto, y a lo largo de Chacabuco; celda (0,0) = manzana de la Plaza Independencia"),
