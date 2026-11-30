@@ -9,6 +9,9 @@ let PASO = 116.8;                                   // m por celda
 const W_CALLE = 10, TIPOS = { avenida: { w: 22, c: '#ecebe7' }, calle: { w: 10, c: '#ecebe7' } };   // calles dibujadas: blanco grisáceo
 // colores: grilla vacía gris (líneas gris oscuro); manzana de ciudad beige; plaza / parque verde
 const COL = { base: '#3d3b38', vacia: '#8f8c87', vereda: '#e1ddd5', manzana: '#f0e3c6', plaza: '#79a456', borde: '#b9b6af' };
+// zonas de las manzanas (qué tipo de edificios lleva cada una): centro denso, barrio de casas bajas, afueras sueltas
+const ZONAS = { centro: { c: '#dfae7c', n: 'Centro (2–6 pisos)' }, barrio: { c: '#f0e3c6', n: 'Barrio (casas bajas)' }, afueras: { c: '#d3dda8', n: 'Afueras (casas sueltas, verde)' } };
+const zonaOf = (k) => S.zonas?.[k] || 'barrio';
 const AREA = { x0: -18, x1: 16, y0: -22, y1: 17 };   // zona de la grilla (celdas)
 const RUN = 8.2;
 
@@ -86,7 +89,7 @@ function draw() {
       const k = `${i},${j}`, kind = plazas.has(k) ? 'plaza' : mzs.has(k) ? 'manzana' : 'vacia', vw = Math.max(1, (2.5 / PASO) * view.z);
       if (kind === 'vacia') { lx.fillStyle = COL.vacia; lx.fillRect(x0, y0, x1 - x0, y1 - y0); continue; }
       lx.fillStyle = COL.vereda; lx.fillRect(x0, y0, x1 - x0, y1 - y0);   // vereda: gris muy clarito
-      lx.fillStyle = COL[kind]; lx.fillRect(x0 + vw, y0 + vw, x1 - x0 - 2 * vw, y1 - y0 - 2 * vw);
+      lx.fillStyle = kind === 'manzana' ? ZONAS[zonaOf(k)].c : COL[kind]; lx.fillRect(x0 + vw, y0 + vw, x1 - x0 - 2 * vw, y1 - y0 - 2 * vw);
     }
   // tramos de calle sacados: el hueco se rellena con el color de lo que une (y la esquina si el cruce queda cerrado)
   const kindOf = (i, j) => (plazas.has(`${i},${j}`) ? 'plaza' : mzs.has(`${i},${j}`) ? 'manzana' : 'vacia');
@@ -158,7 +161,7 @@ function status() {
     const f = (q) => { const m = Math.hypot(q[0] - plaza[0], q[1] - plaza[1]) * PASO; return `${Math.round(m)} m (${Math.round(m / RUN)} s corriendo)`; };
     t += `Plaza Independencia → Plaza Moreno: ${f(mor)} · → dique: ${f(dique)}.`;
   }
-  t += { mover: ' Arrastrá una pieza: se imanta a las manzanas.', avenida: ' Tocá esquinas para trazar la avenida; tocá la última otra vez para terminar.', calle: ' Tocá esquinas para trazar la calle; tocá la última otra vez para terminar.', manzana: ' Tocá o arrastrá sobre los cuadrados para volverlos manzanas de ciudad (sobre una que ya es, la borra). Dos dedos: mover el mapa.', plaza: ' Tocá o arrastrá para volver cuadrados plaza o parque (sobre una que ya es, la borra). Dos dedos: mover el mapa.', borrar: ' Tocá una calle: se borra de a una cuadra (las dibujadas y también las de la grilla, que unen dos manzanas; tocá otra vez para reponerla).' }[tool];
+  t += { mover: ' Arrastrá una pieza: se imanta a las manzanas.', avenida: ' Tocá esquinas para trazar la avenida; tocá la última otra vez para terminar.', calle: ' Tocá esquinas para trazar la calle; tocá la última otra vez para terminar.', manzana: ' Tocá o arrastrá sobre los cuadrados para volverlos manzanas de ciudad (sobre una que ya es, la borra). Dos dedos: mover el mapa.', plaza: ' Tocá o arrastrá para volver cuadrados plaza o parque (sobre una que ya es, la borra). Dos dedos: mover el mapa.', zona: ` Pintá manzanas con la zona elegida: ${Object.values(ZONAS).map((z) => z.n).join(' · ')}. "Zonas automáticas" las propone solas.`, borrar: ' Tocá una calle: se borra de a una cuadra (las dibujadas y también las de la grilla, que unen dos manzanas; tocá otra vez para reponerla).' }[tool];
   info.textContent = t;
 }
 
@@ -194,7 +197,7 @@ function tap(x, y) {
     if (last && last[0] === q[0] && last[1] === q[1]) { finishDraft(); return; }
     draft.pts.push(q); syncFinish(); draw(); return;
   }
-  if (tool === 'manzana' || tool === 'plaza') { snapshot(); paintCell(x, y, null); changed(); return; }
+  if (tool === 'manzana' || tool === 'plaza' || tool === 'zona') { snapshot(); paintCell(x, y, null); changed(); return; }
   if (tool === 'borrar') {
     // 1) calle o avenida dibujada: se borra sólo el tramo de una cuadra que tocaste (la calle queda partida en dos)
     const tol = 12 / view.z;
@@ -225,6 +228,13 @@ function tap(x, y) {
 const gcd = (a, b) => (b ? gcd(b, a % b) : a);
 // pintar celdas: manzana de ciudad o plaza; si la primera ya era de ese tipo, el trazo borra
 function paintCell(x, y, mode) {
+  if (tool === 'zona') {   // sólo sobre manzanas de ciudad; si ya tenía esa zona, vuelve a barrio
+    const k = `${Math.floor(x)},${Math.floor(y)}`, z = document.getElementById('zonaSel').value;
+    if (!S.manzanas.includes(k)) return mode || 'pintar';
+    if (mode === null) mode = zonaOf(k) === z && z !== 'barrio' ? 'borrar' : 'pintar';
+    S.zonas ||= {}; if (mode === 'pintar' && z !== 'barrio') S.zonas[k] = z; else delete S.zonas[k];
+    return mode;
+  }
   const k = `${Math.floor(x)},${Math.floor(y)}`, key = tool === 'plaza' ? 'plazas' : 'manzanas', other = tool === 'plaza' ? 'manzanas' : 'plazas';
   if (mode === null) mode = S[key].includes(k) ? 'borrar' : 'pintar';
   S[key] = S[key].filter((z) => z !== k); S[other] = S[other].filter((z) => z !== k);
@@ -246,7 +256,7 @@ cv.addEventListener('pointerdown', (e) => {
   if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; act = { kind: 'pinch', d: Math.hypot(a[0] - b[0], a[1] - b[1]), z: view.z, mid: wd((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) }; return; }
   const [x, y] = wd(sx, sy);
   act = { kind: 'pan', sx, sy, cx: view.cx, cy: view.cy, moved: false };
-  if ((tool === 'manzana' || tool === 'plaza') && e.button === 0) { snapshot(); act = { kind: 'paint', mode: paintCell(x, y, null), last: `${Math.floor(x)},${Math.floor(y)}` }; draw(); return; }
+  if ((tool === 'manzana' || tool === 'plaza' || tool === 'zona') && e.button === 0) { snapshot(); act = { kind: 'paint', mode: paintCell(x, y, null), last: `${Math.floor(x)},${Math.floor(y)}` }; draw(); return; }
   if (tool === 'mover') {
     const id = hitPiece(x, y);
     if (id) { snapshot(); sel = id; S.order = [...ordered().map((d) => d.id).filter((k) => k !== id), id]; const p = S.pieces[id]; act = { kind: 'piece', id, gx: x - p.x, gy: y - p.y, from: { ...p }, sx, sy, moved: false }; draw(); }
@@ -308,6 +318,30 @@ addEventListener('keydown', (e) => {
 // ---------------------------------------------------------------- barra
 document.querySelectorAll('[data-tool]').forEach((b) => b.addEventListener('click', () => setTool(b.dataset.tool)));
 document.getElementById('finish').addEventListener('click', finishDraft);
+document.getElementById('zonaSel').addEventListener('change', () => setTool('zona'));
+// zonas automáticas: dentro de las avenidas del centro (el centro y una cuadra alrededor) = centro; las 2 filas del
+// borde de la ciudad = afueras; el resto = barrio
+document.getElementById('autoZonas').addEventListener('click', () => {
+  const mz = new Set(S.manzanas), lleno = new Set([...S.manzanas, ...S.plazas]);
+  for (const d of defs) for (const k of cellsOf(d.id)) lleno.add(k);
+  const dist = new Map(), q = [];
+  for (const k of mz) {   // distancia (en manzanas) al borde de la ciudad
+    const [i, j] = k.split(',').map(Number);
+    if ([[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => !lleno.has(`${i + a},${j + b}`))) { dist.set(k, 1); q.push(k); }
+  }
+  while (q.length) {
+    const k = q.shift(), [i, j] = k.split(',').map(Number), dk = dist.get(k);
+    for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const n = `${i + a},${j + b}`; if (mz.has(n) && !dist.has(n)) { dist.set(n, dk + 1); q.push(n); } }
+  }
+  const c = S.pieces.centro, dc = def('centro');
+  snapshot(); S.zonas = {};
+  for (const k of mz) {
+    const [i, j] = k.split(',').map(Number);
+    if (dc && i >= c.x - 1 && i < c.x + dc.ancho + 1 && j >= c.y - 1 && j < c.y + dc.alto + 1) S.zonas[k] = 'centro';
+    else if ((dist.get(k) || 99) <= 2) S.zonas[k] = 'afueras';
+  }
+  changed(); toast('Zonas propuestas: retocalas pintando');
+});
 document.getElementById('undo').addEventListener('click', undo);
 document.getElementById('fit').addEventListener('click', fit);
 document.getElementById('copy').addEventListener('click', async () => {
@@ -339,7 +373,7 @@ async function init() {
     const p = S.pieces[d.id];
     if ((p.v || 1) < (d.version || 1)) { if (d.celdaAntes) { p.x += d.celda[0] - d.celdaAntes[0]; p.y += d.celda[1] - d.celdaAntes[1]; } p.v = d.version; }
   }
-  S.plazas ||= []; S.manzanas ||= []; S.cerradas ||= []; S.roads ||= []; S.order ||= defs.map((d) => d.id);
+  S.plazas ||= []; S.manzanas ||= []; S.cerradas ||= []; S.zonas ||= {}; S.roads ||= []; S.order ||= defs.map((d) => d.id);
   for (const d of defs) if (!S.order.includes(d.id)) S.order.unshift(d.id);   // piezas nuevas: abajo de las que ya moviste
   resize(); fit();
   window.__cons = { get S() { return S; }, view, draw, tap, setTool, finishDraft, cellsOf };
