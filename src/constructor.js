@@ -8,7 +8,7 @@ const KEY = 'tandil-constructor-v1', DEV = /^(localhost|127\.0\.0\.1)$/.test(loc
 let PASO = 116.8;                                   // m por celda
 const W_CALLE = 10, TIPOS = { avenida: { w: 22, c: '#ecebe7' }, calle: { w: 10, c: '#ecebe7' } };   // calles dibujadas: blanco grisáceo
 // colores: grilla vacía gris (líneas gris oscuro); manzana de ciudad beige; plaza / parque verde
-const COL = { base: '#3d3b38', vacia: '#8f8c87', vereda: '#e1ddd5', manzana: '#f0e3c6', plaza: '#79a456', borde: '#b9b6af' };
+const COL = { base: '#3d3b38', vacia: '#8f8c87', vereda: '#e1ddd5', manzana: '#f0e3c6', plaza: '#79a456', campo: '#b9a95e', sierra: '#8b7d66', borde: '#b9b6af' };
 // zonas de las manzanas (qué tipo de edificios lleva cada una): centro denso, barrio de casas bajas, afueras sueltas
 const ZONAS = { centro: { c: '#dfae7c', n: 'Centro (2–6 pisos)' }, barrio: { c: '#f0e3c6', n: 'Barrio (casas bajas)' }, afueras: { c: '#d3dda8', n: 'Afueras (casas sueltas, verde)' } };
 const zonaOf = (k) => S.zonas?.[k] || 'barrio';
@@ -18,7 +18,12 @@ const RUN = 8.2;
 let defs = [], imgs = {}, S = null, undoStack = [], tool = 'mover', sel = null, draft = null;
 let view = { cx: -1, cy: -6, z: 30 }, dpr = 1;
 
-const fresh = () => ({ version: 1, pieces: Object.fromEntries(defs.map((d) => [d.id, { x: d.celda[0], y: d.celda[1] }])), order: defs.map((d) => d.id), roads: [], plazas: [], manzanas: [], cerradas: [] });
+const fresh = () => ({ version: 1, pieces: Object.fromEntries(defs.map((d) => [d.id, { x: d.celda[0], y: d.celda[1] }])), order: defs.map((d) => d.id), roads: [], plazas: [], manzanas: [], campos: [], sierras: [], cerradas: [] });
+// calles de las piezas (la vuelta al lago y sus conexiones): se dibujan como avenidas y se mueven con la pieza
+const pieceRoads = () => defs.flatMap((d) => (d.caminos || []).map((run) => ({ type: 'avenida', fija: true, pts: run.map(([a, b]) => [a + S.pieces[d.id].x, b + S.pieces[d.id].y]) })));
+const allRoads = () => [...pieceRoads(), ...S.roads];
+// tipos de celda que se pintan: qué lista del diseño guarda cada uno
+const CELDAS = { manzana: 'manzanas', plaza: 'plazas', campo: 'campos', sierra: 'sierras' };
 // piezas en orden de dibujo: la última que se movió queda arriba (tapa a las de abajo donde se pisan)
 const ordered = () => (S.order || defs.map((d) => d.id)).map(def).filter(Boolean);
 
@@ -54,7 +59,7 @@ function blockFree(i, j, outs) {
     const x = i + m + ((a + 0.5) / 6) * (1 - 2 * m), y = j + m + ((b + 0.5) / 6) * (1 - 2 * m); n++;
     let cut = false;
     for (const o of outs) if (inPoly(x, y, o) || polyDist(x, y, o) < m) { cut = true; break; }
-    if (!cut) for (const r of S.roads) {
+    if (!cut) for (const r of allRoads()) {
       const hw = (TIPOS[r.type]?.w ?? 10) / 2 / PASO + m;
       for (let k = 0; k + 1 < r.pts.length; k++) if (segDist(x, y, r.pts[k], r.pts[k + 1]) < hw) { cut = true; break; }
       if (cut) break;
@@ -78,21 +83,32 @@ function draw() {
   // manzanas en una capa aparte: se dibujan todas y después se recortan piezas y calles nuevas
   if (layer.width !== cv.width || layer.height !== cv.height) { layer.width = cv.width; layer.height = cv.height; }
   lx.setTransform(dpr, 0, 0, dpr, 0, 0); lx.clearRect(0, 0, W, H);
-  const m = HALF(), plazas = new Set(S.plazas), mzs = new Set(S.manzanas);
+  const m = HALF(), plazas = new Set(S.plazas), mzs = new Set(S.manzanas), campos = new Set(S.campos), sierras = new Set(S.sierras);
   const [vx0, vy1] = wd(0, 0), [vx1, vy0] = wd(W, H);
   for (let i = Math.max(AREA.x0, Math.floor(vx0)); i < Math.min(AREA.x1, Math.ceil(vx1)); i++)
     for (let j = Math.max(AREA.y0, Math.floor(vy0)); j < Math.min(AREA.y1, Math.ceil(vy1)); j++) {
       const near = outs.some((o) => o.some(([x, y]) => Math.abs(x - i - 0.5) < 8 && Math.abs(y - j - 0.5) < 15));
-      if (near || S.roads.length) { const f = blockFree(i, j, outs); if (f < 0.22) continue; }
+      if (near || allRoads().length) { const f = blockFree(i, j, outs); if (f < 0.22) continue; }
       // la calle se dibuja con un mínimo de pantalla para que siempre se lea; vereda gris y manzana clara y lisa
       const mv = Math.max(m, 2.5 / view.z), [x0, y0] = sc(i + mv, j + 1 - mv), [x1, y1] = sc(i + 1 - mv, j + mv);
-      const k = `${i},${j}`, kind = plazas.has(k) ? 'plaza' : mzs.has(k) ? 'manzana' : 'vacia', vw = Math.max(1, (2.5 / PASO) * view.z);
+      const k = `${i},${j}`, kind = plazas.has(k) ? 'plaza' : mzs.has(k) ? 'manzana' : campos.has(k) ? 'campo' : sierras.has(k) ? 'sierra' : 'vacia', vw = Math.max(1, (2.5 / PASO) * view.z);
+      if (kind === 'campo') { // campo: surcos de cultivo (dirección según la celda)
+        lx.fillStyle = (i * 7 + j * 3) % 3 === 0 ? '#c7b46a' : (i + j) % 2 ? '#a7b45c' : '#b9a95e'; lx.fillRect(x0, y0, x1 - x0, y1 - y0);
+        lx.fillStyle = 'rgba(80,70,30,0.22)'; const n = 7;
+        for (let s = 1; s < n; s++) { if ((i + j) % 2) lx.fillRect(x0 + ((x1 - x0) * s) / n, y0, 1.2, y1 - y0); else lx.fillRect(x0, y0 + ((y1 - y0) * s) / n, x1 - x0, 1.2); }
+        continue;
+      }
+      if (kind === 'sierra') { // sierra: roca y pasto seco
+        lx.fillStyle = '#8b7d66'; lx.fillRect(x0, y0, x1 - x0, y1 - y0);
+        lx.fillStyle = 'rgba(60,50,40,0.35)'; for (let s = 0; s < 5; s++) { const h = ((i * 13 + j * 7 + s * 5) % 10) / 10, g = ((i * 5 + j * 11 + s * 3) % 10) / 10; lx.fillRect(x0 + h * (x1 - x0) * 0.8, y0 + g * (y1 - y0) * 0.8, (x1 - x0) * 0.2, (y1 - y0) * 0.12); }
+        continue;
+      }
       if (kind === 'vacia') { lx.fillStyle = COL.vacia; lx.fillRect(x0, y0, x1 - x0, y1 - y0); continue; }
       lx.fillStyle = COL.vereda; lx.fillRect(x0, y0, x1 - x0, y1 - y0);   // vereda: gris muy clarito
       lx.fillStyle = kind === 'manzana' ? ZONAS[zonaOf(k)].c : COL[kind]; lx.fillRect(x0 + vw, y0 + vw, x1 - x0 - 2 * vw, y1 - y0 - 2 * vw);
     }
   // tramos de calle sacados: el hueco se rellena con el color de lo que une (y la esquina si el cruce queda cerrado)
-  const kindOf = (i, j) => (plazas.has(`${i},${j}`) ? 'plaza' : mzs.has(`${i},${j}`) ? 'manzana' : 'vacia');
+  const kindOf = (i, j) => (plazas.has(`${i},${j}`) ? 'plaza' : mzs.has(`${i},${j}`) ? 'manzana' : campos.has(`${i},${j}`) ? 'campo' : sierras.has(`${i},${j}`) ? 'sierra' : 'vacia');
   const mv = Math.max(m, 2.5 / view.z), cer = new Set(S.cerradas);
   for (const k of cer) {
     const [t, a, b] = k.split(','), i = Number(a), j = Number(b);
@@ -107,7 +123,7 @@ function draw() {
   }
   lx.globalCompositeOperation = 'destination-out';
   for (const o of outs) { path(lx, o, true); lx.fill(); lx.lineWidth = W_CALLE * view.z / PASO; lx.stroke(); }
-  for (const r of S.roads) { path(lx, r.pts, false); lx.lineCap = lx.lineJoin = 'round'; lx.lineWidth = ((TIPOS[r.type]?.w ?? 10) + W_CALLE) * view.z / PASO; lx.stroke(); }
+  for (const r of allRoads()) { path(lx, r.pts, false); lx.lineCap = lx.lineJoin = 'round'; lx.lineWidth = ((TIPOS[r.type]?.w ?? 10) + W_CALLE) * view.z / PASO; lx.stroke(); }
   lx.globalCompositeOperation = 'source-over';
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(layer, 0, 0); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   // piezas (la de arriba tapa a la de abajo donde se pisan)
@@ -117,7 +133,7 @@ function draw() {
     path(ctx, outline(d.id), true); ctx.lineWidth = d.id === sel ? 3 : 1.5; ctx.strokeStyle = d.id === sel ? '#2f5fd0' : 'rgba(30,30,30,0.7)'; ctx.stroke();
   }
   // calles y avenidas nuevas
-  for (const r of S.roads) drawRoad(r, false);
+  for (const r of allRoads()) drawRoad(r, false);
   if (draft) drawRoad(draft, true);
   // nombres
   ctx.font = '600 14px system-ui'; ctx.textAlign = 'center';
@@ -161,7 +177,7 @@ function status() {
     const f = (q) => { const m = Math.hypot(q[0] - plaza[0], q[1] - plaza[1]) * PASO; return `${Math.round(m)} m (${Math.round(m / RUN)} s corriendo)`; };
     t += `Plaza Independencia → Plaza Moreno: ${f(mor)} · → dique: ${f(dique)}.`;
   }
-  t += { mover: ' Arrastrá una pieza: se imanta a las manzanas.', avenida: ' Tocá esquinas para trazar la avenida; tocá la última otra vez para terminar.', calle: ' Tocá esquinas para trazar la calle; tocá la última otra vez para terminar.', manzana: ' Tocá o arrastrá sobre los cuadrados para volverlos manzanas de ciudad (sobre una que ya es, la borra). Dos dedos: mover el mapa.', plaza: ' Tocá o arrastrá para volver cuadrados plaza o parque (sobre una que ya es, la borra). Dos dedos: mover el mapa.', zona: ` Pintá manzanas con la zona elegida: ${Object.values(ZONAS).map((z) => z.n).join(' · ')}. "Zonas automáticas" las propone solas.`, borrar: ' Tocá una calle: se borra de a una cuadra (las dibujadas y también las de la grilla, que unen dos manzanas; tocá otra vez para reponerla).' }[tool];
+  t += { mover: ' Arrastrá una pieza: se imanta a las manzanas.', avenida: ' Tocá esquinas para trazar la avenida; tocá la última otra vez para terminar.', calle: ' Tocá esquinas para trazar la calle; tocá la última otra vez para terminar.', manzana: ' Tocá o arrastrá sobre los cuadrados para volverlos manzanas de ciudad (sobre una que ya es, la borra). Dos dedos: mover el mapa.', plaza: ' Tocá o arrastrá para volver cuadrados plaza o parque (sobre una que ya es, la borra). Dos dedos: mover el mapa.', campo: ' Tocá o arrastrá para poner campo (cultivos) alrededor de la ciudad.', sierra: ' Tocá o arrastrá para marcar dónde van las sierras (después llevan el relieve real).', zona: ` Pintá manzanas con la zona elegida: ${Object.values(ZONAS).map((z) => z.n).join(' · ')}. "Zonas automáticas" las propone solas.`, borrar: ' Tocá una calle: se borra de a una cuadra (las dibujadas y también las de la grilla, que unen dos manzanas; tocá otra vez para reponerla).' }[tool];
   info.textContent = t;
 }
 
@@ -197,7 +213,7 @@ function tap(x, y) {
     if (last && last[0] === q[0] && last[1] === q[1]) { finishDraft(); return; }
     draft.pts.push(q); syncFinish(); draw(); return;
   }
-  if (tool === 'manzana' || tool === 'plaza' || tool === 'zona') { snapshot(); paintCell(x, y, null); changed(); return; }
+  if (CELDAS[tool] || tool === 'zona') { snapshot(); paintCell(x, y, null); changed(); return; }
   if (tool === 'borrar') {
     // 1) calle o avenida dibujada: se borra sólo el tramo de una cuadra que tocaste (la calle queda partida en dos)
     const tol = 12 / view.z;
@@ -235,9 +251,9 @@ function paintCell(x, y, mode) {
     S.zonas ||= {}; if (mode === 'pintar' && z !== 'barrio') S.zonas[k] = z; else delete S.zonas[k];
     return mode;
   }
-  const k = `${Math.floor(x)},${Math.floor(y)}`, key = tool === 'plaza' ? 'plazas' : 'manzanas', other = tool === 'plaza' ? 'manzanas' : 'plazas';
+  const k = `${Math.floor(x)},${Math.floor(y)}`, key = CELDAS[tool];
   if (mode === null) mode = S[key].includes(k) ? 'borrar' : 'pintar';
-  S[key] = S[key].filter((z) => z !== k); S[other] = S[other].filter((z) => z !== k);
+  for (const l of Object.values(CELDAS)) S[l] = S[l].filter((z) => z !== k);
   if (mode === 'pintar') S[key].push(k);
   return mode;
 }
@@ -256,7 +272,7 @@ cv.addEventListener('pointerdown', (e) => {
   if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; act = { kind: 'pinch', d: Math.hypot(a[0] - b[0], a[1] - b[1]), z: view.z, mid: wd((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) }; return; }
   const [x, y] = wd(sx, sy);
   act = { kind: 'pan', sx, sy, cx: view.cx, cy: view.cy, moved: false };
-  if ((tool === 'manzana' || tool === 'plaza' || tool === 'zona') && e.button === 0) { snapshot(); act = { kind: 'paint', mode: paintCell(x, y, null), last: `${Math.floor(x)},${Math.floor(y)}` }; draw(); return; }
+  if ((CELDAS[tool] || tool === 'zona') && e.button === 0) { snapshot(); act = { kind: 'paint', mode: paintCell(x, y, null), last: `${Math.floor(x)},${Math.floor(y)}` }; draw(); return; }
   if (tool === 'mover') {
     const id = hitPiece(x, y);
     if (id) { snapshot(); sel = id; S.order = [...ordered().map((d) => d.id).filter((k) => k !== id), id]; const p = S.pieces[id]; act = { kind: 'piece', id, gx: x - p.x, gy: y - p.y, from: { ...p }, sx, sy, moved: false }; draw(); }
@@ -373,7 +389,7 @@ async function init() {
     const p = S.pieces[d.id];
     if ((p.v || 1) < (d.version || 1)) { if (d.celdaAntes) { p.x += d.celda[0] - d.celdaAntes[0]; p.y += d.celda[1] - d.celdaAntes[1]; } p.v = d.version; }
   }
-  S.plazas ||= []; S.manzanas ||= []; S.cerradas ||= []; S.zonas ||= {}; S.roads ||= []; S.order ||= defs.map((d) => d.id);
+  S.plazas ||= []; S.manzanas ||= []; S.campos ||= []; S.sierras ||= []; S.cerradas ||= []; S.zonas ||= {}; S.roads ||= []; S.order ||= defs.map((d) => d.id);
   for (const d of defs) if (!S.order.includes(d.id)) S.order.unshift(d.id);   // piezas nuevas: abajo de las que ya moviste
   resize(); fit();
   window.__cons = { get S() { return S; }, view, draw, tap, setTool, finishDraft, cellsOf };

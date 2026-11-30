@@ -110,9 +110,29 @@ def render_real(u0, u1, v0, v1):
 PARQUE = [(-267.5, -524.3), (-125.6, -524.3), (-125.6, -673.3), (-267.5, -673.3), (-267.5, -1600), (114, -1651), (-28, -1889),
           (-205, -2424), (-636, -2406), (-522, -2179), (-453, -2034), (-590, -1695), (-694, -1287), (-774, -1225), (-843, -1162),
           (-843, -980), (-575, -975), (-500, -900), (-430, -673.3), (-267.5, -673.3)]
+# caminos que se marcan bien en el mapa y se mueven con la pieza: la vuelta al lago y las conexiones (m reales u, v)
+CAMINOS_PARQUE = [
+    ("Avenida Alvear", lambda u, v: v < -1380), ("Avenida Saavedra Lamas", None), ("Avenida Doctor Osvaldo Zarini", None),
+    ("Avenida Don Bosco", lambda u, v: v > -2700), ("Larrea", lambda u, v: u < 125), ("Azcuénaga", lambda u, v: v < -1530),
+    ("Avenida López de Osornio", None), ("Paso de los Andes", None), ("Dorrego", lambda u, v: v > -1700), ("Suecia", None),
+]
+def caminos(lista):
+    out = []
+    for nombre, ok in lista:
+        for e in rasgos["calles"]:
+            if e["nombre"] != nombre: continue
+            run = []
+            for q in e["pts"]:
+                a, b = uv(q)
+                if ok is None or ok(a, b): run.append((a, b))
+                else:
+                    if len(run) >= 2: out.append(run)
+                    run = []
+            if len(run) >= 2: out.append(run)
+    return out
 PIEZAS = [
     dict(id="centro", nombre="Centro y Plaza Independencia", poly=[(U_IN[0], V_IN[0]), (U_IN[-1], V_IN[0]), (U_IN[-1], V_IN[-1]), (U_IN[0], V_IN[-1])]),
-    dict(id="parque", nombre="Plaza Moreno, Parque y Dique", poly=PARQUE),
+    dict(id="parque", nombre="Plaza Moreno, Parque y Dique", poly=PARQUE, caminos=caminos(CAMINOS_PARQUE)),
     # contornos marcados en las capturas (por calles reales, m reales u, v); cada uno con la grilla de su barrio
     dict(id="calvario", nombre="Monte Calvario", local=True, nota="cerro con el vía crucis; Payró, Paraguay, Mons. de Andrea",
          poly=[(-1490, 813), (-1129, 813), (-1129, 365), (-1559, 365), (-1790, 435), (-1780, 600), (-1620, 665), (-1490, 665)]),
@@ -159,6 +179,7 @@ for p in PIEZAS:
     defs.append(dict(id=p["id"], nombre=p["nombre"], nota=p.get("nota", ""), celda=[c0, r0], ancho=c1 - c0, alto=r1 - r0,
                      version=p.get("version", 1), celdaAntes=p.get("antes"),
                      real_m=[round(max(us) - min(us)), round(max(vs) - min(vs))],
+                     caminos=[[[round(float(to_cell(*mu, np.array(a))) - c0, 3), round(float(to_cell(*mv, np.array(b))) - r0, 3)] for a, b in run] for run in p.get("caminos", [])],
                      contorno=[[round(float(a) - c0, 3), round(float(b) - r0, 3)] for a, b in zip(cu, cv)], img=p["id"] + ".png"))
     print(p["id"], "celdas", c1 - c0, "x", r1 - r0, "desde", (c0, r0))
 json.dump(dict(paso=round(0.8 * P, 1), px=PX, piezas=defs, nota="celdas: x a lo largo de Pinto, y a lo largo de Chacabuco; celda (0,0) = manzana de la Plaza Independencia"),
