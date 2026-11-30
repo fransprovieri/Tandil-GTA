@@ -4,6 +4,7 @@
 // Se arma por bloques (chunks) de `chunk` celdas: cerca con todo el detalle, lejos con menos puntos, y sólo los
 // bloques cercanos al personaje tienen colisión. Coordenadas: x este, z = -norte (como el resto del juego);
 // la altura 0 es la de la Plaza Independencia (offset + exageración en config.terrain).
+// Con config.terrain.warp el mapa se achica alrededor de la plaza (ver 'ACHIQUE' abajo).
 import * as THREE from 'three';
 import * as G from '../lib/geo.js';
 
@@ -18,12 +19,34 @@ export function createTerrain(data, cfg, scene, phys) {
   const T = cfg.terrain, { meta, q } = data;
   const { nx, ny, cell, x0, y0 } = meta;
   const ex = T.exaggeration ?? 1, base = meta.plaza;
-  // altura en metros del juego en un punto de la grilla y en cualquier punto (bilineal)
-  const hAt = (i, j) => { i = Math.max(0, Math.min(nx - 1, i)); j = Math.max(0, Math.min(ny - 1, j)); return ((q[j * nx + i] / 10 + meta.min) - base) * ex; };
-  const height = (x, y) => {
+  // altura REAL (m sobre la plaza) en un punto real (bilineal sobre la grilla de datos)
+  const rq = (i, j) => { i = Math.max(0, Math.min(nx - 1, i)); j = Math.max(0, Math.min(ny - 1, j)); return (q[j * nx + i] / 10 + meta.min) - base; };
+  const realH = (x, y) => {
     const fx = (x - x0) / cell, fy = (y - y0) / cell, i = Math.floor(fx), j = Math.floor(fy), u = fx - i, v = fy - j;
-    return hAt(i, j) * (1 - u) * (1 - v) + hAt(i + 1, j) * u * (1 - v) + hAt(i, j + 1) * (1 - u) * v + hAt(i + 1, j + 1) * u * v;
+    return rq(i, j) * (1 - u) * (1 - v) + rq(i + 1, j) * u * (1 - v) + rq(i, j + 1) * (1 - u) * v + rq(i + 1, j + 1) * u * v;
   };
+  // ACHIQUE (config.terrain.warp): el centro (hasta centerRadius m de la plaza) queda a escala real y plano; afuera
+  // las distancias a la plaza se multiplican por `scale` (todo se acerca, en la misma dirección) y la altura por
+  // `heightScale`. Los objetos (calles, modelos) conservan su tamaño: sólo se mueve su posición.
+  const W = T.warp || { centerRadius: 1e9, scale: 1, heightScale: 1, blend: 1 };
+  const R0 = W.centerRadius, S = W.scale, SV = W.heightScale ?? 1, BL = W.blend ?? 150;
+  const toGame = (x, y) => { const r = Math.hypot(x, y); if (r <= R0 || r === 0) return [x, y]; const k = (R0 + (r - R0) * S) / r; return [x * k, y * k]; };
+  const toReal = (x, y) => { const r = Math.hypot(x, y); if (r <= R0 || r === 0) return [x, y]; const k = (R0 + (r - R0) / S) / r; return [x * k, y * k]; };
+  // altura del juego en un punto del juego: el centro plano (altura 0, como el mapa de la plaza) y afuera la real
+  // achicada, con una franja de transición de `blend` m
+  const height = (gx, gy) => {
+    const [x, y] = toReal(gx, gy), r = Math.hypot(gx, gy);
+    const f = R0 > 1e8 ? 1 : THREE.MathUtils.smoothstep(r, R0 - 20, R0 - 20 + BL);
+    return realH(x, y) * SV * ex * f;
+  };
+  // grilla del juego: el recuadro real pasado al juego
+  let gx0 = Infinity, gy0 = Infinity, gx1 = -Infinity, gy1 = -Infinity;
+  const xr1 = x0 + (nx - 1) * cell, yr1 = y0 + (ny - 1) * cell;
+  for (let t = 0; t <= 200; t++) for (const [x, y] of [[x0 + (xr1 - x0) * t / 200, y0], [x0 + (xr1 - x0) * t / 200, yr1], [x0, y0 + (yr1 - y0) * t / 200], [xr1, y0 + (yr1 - y0) * t / 200]]) {
+    const [a, b] = toGame(x, y); gx0 = Math.min(gx0, a); gy0 = Math.min(gy0, b); gx1 = Math.max(gx1, a); gy1 = Math.max(gy1, b);
+  }
+  const gnx = Math.ceil((gx1 - gx0) / cell) + 1, gny = Math.ceil((gy1 - gy0) / cell) + 1;
+  const hAt = (i, j) => height(gx0 + i * cell, gy0 + j * cell);
 
   const group = new THREE.Group(); group.name = 'terreno'; scene.add(group);
   // material: textura de pasto en metros, teñida por color de vértice (pasto, tierra, roca según la pendiente)
@@ -36,7 +59,7 @@ export function createTerrain(data, cfg, scene, phys) {
   const C = T.colors;
   const cGrass = new THREE.Color(C.grass), cDry = new THREE.Color(C.dry), cRock = new THREE.Color(C.rock), cDirt = new THREE.Color(C.dirt);
 
-  const CH = T.chunk ?? 32, ncx = Math.ceil((nx - 1) / CH), ncy = Math.ceil((ny - 1) / CH);
+  const CH = T.chunk ?? 32, ncx = Math.ceil((gnx - 1) / CH), ncy = Math.ceil((gny - 1) / CH);
   const chunks = new Map(); // key -> { mesh, step, collider }
   const tmp = new THREE.Color();
 
@@ -45,9 +68,9 @@ export function createTerrain(data, cfg, scene, phys) {
     const N = n + 1, pos = [], col = [], idx = [];
     const rnd = (a, b) => { const s = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453; return s - Math.floor(s); };
     for (let b = 0; b < N; b++) for (let a = 0; a < N; a++) {
-      const i = Math.min(i0 + a * step, nx - 1), j = Math.min(j0 + b * step, ny - 1);
+      const i = Math.min(i0 + a * step, gnx - 1), j = Math.min(j0 + b * step, gny - 1);
       const h = hAt(i, j);
-      pos.push(x0 + i * cell, h, -(y0 + j * cell));
+      pos.push(gx0 + i * cell, h, -(gy0 + j * cell));
       // pendiente con vecinos a 1 celda: roca en lo empinado, tierra seca en lo alto, pasto en el resto
       const dx = (hAt(i + 1, j) - hAt(i - 1, j)) / (2 * cell), dy = (hAt(i, j + 1) - hAt(i, j - 1)) / (2 * cell);
       const slope = Math.hypot(dx, dy);
@@ -95,8 +118,9 @@ export function createTerrain(data, cfg, scene, phys) {
   if (R) {
     // agua: polígono plano a la altura más baja de su borde (+ un poquito)
     const water = new THREE.MeshStandardMaterial({ color: T.waterColor ?? 0x3f7f9a, roughness: 0.15, metalness: 0.1, transparent: true, opacity: 0.92 });
-    for (const a of R.agua) {
-      if (a.pts.length < 4) continue;
+    for (const a0 of R.agua) {
+      if (a0.pts.length < 4) continue;
+      const a = { ...a0, pts: a0.pts.map((p) => toGame(p[0], p[1])) };
       const lvl = Math.min(...a.pts.map((p) => height(p[0], p[1]))) + 0.3;
       const shape = new THREE.Shape(a.pts.map((p) => new THREE.Vector2(p[0], p[1])));
       const g = new THREE.ShapeGeometry(shape); g.rotateX(-Math.PI / 2);
@@ -104,14 +128,15 @@ export function createTerrain(data, cfg, scene, phys) {
     }
     // calles y caminos: cintas apoyadas en el relieve (cada ~3 m), guardadas por bloque: se dibujan sólo en
     // los bloques cercanos (config.terrain.roadDist) y se arman/borran junto con ellos
-    for (const s of R.calles) {
+    for (const s0 of R.calles) {
+      const s = { ...s0, pts: s0.pts.map((p) => toGame(p[0], p[1])) };
       const w = s.ancho / 2, kind = s.ancho >= 4 ? 0 : 1;
       for (let k = 0; k + 1 < s.pts.length; k++) {
         const a = s.pts[k], b = s.pts[k + 1], L = G.dist(a, b); if (L < 0.1) continue;
         const d = G.norm(G.sub(b, a)), nn = G.left(d), m = Math.max(1, Math.ceil(L / 3));
         for (let t = 0; t < m; t++) {
           const p0 = G.lerp2(a, b, t / m), p1 = G.lerp2(a, b, (t + 1) / m), mid = G.lerp2(p0, p1, 0.5);
-          const key = Math.floor((mid[0] - x0) / cell / CH) + ',' + Math.floor((mid[1] - y0) / cell / CH);
+          const key = Math.floor((mid[0] - gx0) / cell / CH) + ',' + Math.floor((mid[1] - gy0) / cell / CH);
           let rq = roadQuads.get(key); if (!rq) roadQuads.set(key, (rq = [[], []]));
           rq[kind].push([G.add(p0, G.mul(nn, -w)), G.add(p1, G.mul(nn, -w)), G.add(p1, G.mul(nn, w)), G.add(p0, G.mul(nn, w))]);
         }
@@ -135,9 +160,9 @@ export function createTerrain(data, cfg, scene, phys) {
   function update(px, pz) {
     const want = new Map();
     const R2 = T.lod[T.lod.length - 1][0];
-    const cx = Math.floor((px - x0) / cell / CH), cy = Math.floor((-pz - y0) / cell / CH), rr = Math.ceil(R2 / (CH * cell)) + 1;
+    const cx = Math.floor((px - gx0) / cell / CH), cy = Math.floor((-pz - gy0) / cell / CH), rr = Math.ceil(R2 / (CH * cell)) + 1;
     for (let cj = Math.max(0, cy - rr); cj <= Math.min(ncy - 1, cy + rr); cj++) for (let ci = Math.max(0, cx - rr); ci <= Math.min(ncx - 1, cx + rr); ci++) {
-      const mx = x0 + (ci + 0.5) * CH * cell, my = y0 + (cj + 0.5) * CH * cell;
+      const mx = gx0 + (ci + 0.5) * CH * cell, my = gy0 + (cj + 0.5) * CH * cell;
       const d = Math.max(0, Math.hypot(mx - px, my + pz) - CH * cell * 0.7);
       const st = stepFor(d); if (st) want.set(ci + ',' + cj, { ci, cj, st, d });
     }
@@ -166,5 +191,5 @@ export function createTerrain(data, cfg, scene, phys) {
     return chunks.size;
   }
 
-  return { group, height, update, chunks, meta };
+  return { group, height, update, chunks, meta, toGame, toReal, realH, bounds: [gx0, gy0, gx1, gy1] };
 }

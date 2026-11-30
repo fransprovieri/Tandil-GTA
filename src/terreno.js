@@ -38,6 +38,34 @@ scene.add(sun, sun.target);
 const help = document.getElementById('help'), info = document.getElementById('info'), fpsEl = document.getElementById('fps');
 let terrain, player, rig, input, phys, mode = 'play', places = [];
 
+// dirección: ?s=0.45 (achique) &h=0.7 (altura) &centro=330 (radio a escala real; 0 = achicar todo, también el centro)
+{
+  const u = new URLSearchParams(location.search), W = (cfg.terrain.warp = { ...cfg.terrain.warp });
+  if (u.has('s')) W.scale = Number(u.get('s'));
+  if (u.has('h')) W.heightScale = Number(u.get('h'));
+  if (u.has('centro')) W.centerRadius = Number(u.get('centro'));
+  if (u.get('real') === '1') { W.scale = 1; W.heightScale = 1; }
+}
+
+// cubos del centro (edificios del mapa de la plaza con su alto medido), pasados por el mismo achique
+async function centerCubes(terrain) {
+  const map = await (await fetch('data/map.json')).json();
+  const hs = await fetch('data/heights.json').then((r) => r.json()).catch(() => ({}));
+  const geos = [];
+  for (const b of map.buildings) {
+    const pts = b.poly.map((p) => terrain.toGame(p[0], p[1]));
+    const lv = Number(b.tags?.['building:levels']) || 0;
+    const H = hs[b.id]?.H || (lv ? lv * 3 + 1 : 7.5);
+    const shape = new THREE.Shape(pts.map((p) => new THREE.Vector2(p[0], p[1])));
+    const g = new THREE.ExtrudeGeometry(shape, { depth: H, bevelEnabled: false }); g.rotateX(-Math.PI / 2);
+    const c = pts.reduce((a, p) => [a[0] + p[0] / pts.length, a[1] + p[1] / pts.length], [0, 0]);
+    g.translate(0, terrain.height(c[0], c[1]), 0); geos.push(g);
+  }
+  const { mergeGeometries } = await import('three/examples/jsm/utils/BufferGeometryUtils.js');
+  const m = new THREE.Mesh(mergeGeometries(geos.map((g) => g.toNonIndexed())), new THREE.MeshStandardMaterial({ color: 0xe6dccb, roughness: 0.9 }));
+  m.castShadow = m.receiveShadow = true; m.name = 'cubos centro'; scene.add(m);
+}
+
 async function init() {
   const data = await loadTerrain();
   phys = await createPhysics();
@@ -45,8 +73,10 @@ async function init() {
   terrain = createTerrain(data, cfg, scene, phys);
   // lugares para teletransportarse (de los puntos de OSM)
   const want = ['Plaza Moreno', 'Portada del Parque Independencia', 'Castillo Morisco', 'Dique Ingeniero Pedro Picandet Dubost', 'Monte Calvario', 'Réplica de la Piedra Movediza'];
-  places = want.map((n) => data.rasgos?.puntos.find((p) => p.nombre === n)).filter(Boolean);
-  const start = places[0]?.p || [0, 0];
+  places = want.map((n) => data.rasgos?.puntos.find((p) => p.nombre === n)).filter(Boolean).map((p) => ({ ...p, p: terrain.toGame(p.p[0], p.p[1]) }));
+  places.unshift({ nombre: 'Plaza Independencia', p: [0, -20] });
+  await centerCubes(terrain);
+  const start = places[1]?.p || [0, 0];
   terrain.update(start[0], -start[1]);
   for (let i = 0; i < 12; i++) terrain.update(start[0], -start[1]);      // los bloques del arranque, con choque
   cfg.player.spawn = [start[0], terrain.height(start[0], start[1]) + 1.5, -start[1]];
@@ -55,20 +85,34 @@ async function init() {
   input.onToggleView = toggleView;
   rig = createCameraRig(camera, phys, cfg);
   phys.world.step(); player.sync();
-  help.textContent = 'WASD / joystick: caminar · Shift: correr · mouse: mirar · V: vista libre · 1–' + places.length + ': ' + places.map((p, i) => `${i + 1} ${p.nombre.replace('Dique Ingeniero Pedro Picandet Dubost', 'Dique').replace('Portada del Parque Independencia', 'Portada').replace('Réplica de la Piedra ', '')}`).join(' · ');
-  window.__terreno = { scene, camera, renderer, terrain, player, phys, places, go };
+  const W = cfg.terrain.warp;
+  help.textContent = `achique x${W.scale} · altura x${W.heightScale} · centro real ${W.centerRadius} m — WASD / joystick: caminar · Shift: correr · V: vista libre · M: mapa · ` + places.map((p, i) => `${i + 1} ${p.nombre.replace('Dique Ingeniero Pedro Picandet Dubost', 'Dique').replace('Portada del Parque Independencia', 'Portada').replace('Réplica de la Piedra ', '')}`).join(' · ');
+  window.__terreno = { scene, camera, renderer, terrain, player, phys, places, go, mapView, orbit };
 }
 function go(i) {
   const p = places[i]; if (!p) return;
   for (let k = 0; k < 16; k++) terrain.update(p.p[0], -p.p[1]);
   player.teleport(p.p[0], terrain.height(p.p[0], p.p[1]) + 1.5, -p.p[1]);
 }
-addEventListener('keydown', (e) => { const n = Number(e.key); if (n >= 1 && n <= 9) go(n - 1); });
+addEventListener('keydown', (e) => { const n = Number(e.key); if (n >= 1 && n <= 9) go(n - 1); if (e.code === 'KeyM') mapView(); });
+// vista de mapa: todo el terreno desde arriba (en diagonal), con todo cargado en bajo detalle
+const normalLod = { lod: cfg.terrain.lod, roadDist: cfg.terrain.roadDist, builds: cfg.terrain.buildsPerFrame };
+let mapOn = false;
+function mapView(h = 1900, ang = 0.75) {
+  if (mode === 'play') toggleView();
+  mapOn = true;
+  const b = terrain.bounds, cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2;
+  Object.assign(cfg.terrain, { lod: [[9000, 4]], roadDist: 9000, buildsPerFrame: 400 });
+  for (let i = 0; i < 6; i++) terrain.update(cx, -cy);
+  orbit.target.set(cx, 0, -cy); camera.position.set(cx, h, -cy + h * ang); orbit.update();
+  scene.fog.near = 3000; scene.fog.far = 12000;
+}
+function mapOff() { if (!mapOn) return; mapOn = false; Object.assign(cfg.terrain, { lod: normalLod.lod, roadDist: normalLod.roadDist, buildsPerFrame: normalLod.builds }); scene.fog.near = 300; scene.fog.far = 1700; }
 function toggleView() {
   mode = mode === 'play' ? 'orbit' : 'play';
   orbit.enabled = mode === 'orbit'; input.freeView = mode === 'orbit';
   if (mode === 'orbit') { document.exitPointerLock?.(); orbit.target.copy(player.position); camera.position.copy(player.position).add(new THREE.Vector3(-150, 160, 200)); }
-  else rig.reset();
+  else { mapOff(); rig.reset(); }
 }
 addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 
@@ -81,7 +125,7 @@ function frame() {
     if (mode === 'play') rig.update(dt, input, player); else orbit.update();
     upT += dt;
     const c = mode === 'play' ? player.position : orbit.target;
-    if (upT > 0.25) { upT = 0; terrain.update(c.x, c.z); }
+    if (upT > 0.25) { upT = 0; if (!mapOn) terrain.update(c.x, c.z); }
     sun.target.position.set(Math.round(c.x / 4) * 4, c.y, Math.round(c.z / 4) * 4);
     sun.position.copy(sun.target.position).addScaledVector(sunDir, 300);
     fpsAcc += dt; fpsN++;
