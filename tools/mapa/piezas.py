@@ -14,14 +14,14 @@ GA = 0.443; CA, SA = math.cos(GA), math.sin(GA)
 
 # [u0, u1, v0, v1] en m reales
 PIEZAS = [
-    dict(id="centro", nombre="Centro y Plaza Independencia", r=[-330, 330, -310, 310], nota="ya está armada en el juego"),
-    dict(id="moreno", nombre="Plaza Moreno", r=[-330, -60, -730, -460], nota="la manzana de la plaza y las de alrededor"),
-    dict(id="parque", nombre="Parque Independencia y Lago", r=[-880, 60, -2400, -650], nota="Portada, Castillo, cerro, dique y lago"),
+    dict(id="centro", nombre="Centro y Plaza Independencia", r=[-411.6, 406.9, -379.2, 367.8], nota="ya está armada en el juego (recortada por calles)"),
+    dict(id="moreno", nombre="Plaza Moreno", r=[-267.5, -125.6, -673.3, -524.3], nota="la manzana de la plaza", limpia=True),
+    dict(id="parque", nombre="Parque Independencia y Lago", r=[-880, 60, -2400, -650], nota="Portada, Castillo, cerro, dique y lago", limpia=True, avenidas=True),
     dict(id="calvario", nombre="Monte Calvario", r=[-1720, -1240, 430, 900], nota="cerro con el vía crucis y la cruz"),
     dict(id="movediza", nombre="La Movediza", r=[-1960, -1380, 2940, 3520], nota="cerro con la réplica y el parque lítico"),
-    dict(id="estacion", nombre="Estación de tren", r=[640, 1110, 1580, 1960], nota="edificio de la estación y las vías"),
-    dict(id="cerrito", nombre="Parque El Cerrito", r=[740, 1310, -1260, -680], nota="cerro con parque"),
-    dict(id="origen", nombre="Parque El Origen", r=[1240, 1770, -2010, -1500], nota="parque en las lomas al sureste"),
+    dict(id="estacion", nombre="Estación de tren", r=[640, 1110, 1580, 1960], nota="edificio de la estación y las vías", limpia=True, edificios=True),
+    dict(id="cerrito", nombre="Parque El Cerrito", r=[757, 1293, -1247, -690], nota="cerro con parque", limpia=True),
+    dict(id="origen", nombre="Parque El Origen", r=[1280, 1725, -1963, -1544], nota="parque en las lomas al sureste", limpia=True),
     dict(id="cavas", nombre="Las Cavas (Dos Huecos)", r=[-20, 420, -3420, -2960], nota="canteras viejas con agua"),
 ]
 # zona: "ciudad" va entre el relleno de cuadras; "afuera" va en el campo / las sierras, unida por un camino
@@ -47,6 +47,13 @@ def altura(u, v):
     a, b = fi - i, fj - j
     return H[j, i] * (1 - a) * (1 - b) + H[j, i + 1] * a * (1 - b) + H[j + 1, i] * (1 - a) * b + H[j + 1, i + 1] * a * b
 
+def dentro(pt, poly):
+    x, y = pt; c = False
+    for i in range(len(poly)):
+        (x1, y1), (x2, y2) = poly[i], poly[i - 1]
+        if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1: c = not c
+    return c
+
 def render(p, res=1.0):
     u0, u1, v0, v1 = p["r"]; W, Hh = int((u1 - u0) / res), int((v1 - v0) / res)
     U, V = np.meshgrid(u0 + (np.arange(W) + 0.5) * res, v1 - (np.arange(Hh) + 0.5) * res)
@@ -62,10 +69,17 @@ def render(p, res=1.0):
     for e in rasgos["parques"]: d.polygon([P(uv(q)) for q in e["pts"]], fill=(90, 150, 70, 60))
     for e in rasgos["bosques"]: d.polygon([P(uv(q)) for q in e["pts"]], fill=(40, 100, 40, 90))
     for e in rasgos["agua"]: d.polygon([P(uv(q)) for q in e["pts"]], fill=(60, 120, 170, 255))
+    # pieza "limpia": sólo lo especial; las calles comunes y las casas las pone la grilla del mapa
+    limpia = p.get("limpia")
+    COMUNES = {"residential", "unclassified", "living_street"}
+    MAYORES = {"primary", "secondary", "tertiary", "trunk"}
     for e in sorted(rasgos["calles"], key=lambda e: e["ancho"]):
+        if limpia and (e["tipo"] in COMUNES or (e["tipo"] in MAYORES and not p.get("avenidas"))): continue
         w = max(1, int(e["ancho"] / res)); col = (235, 225, 200, 255) if e["ancho"] <= 2 else (70, 66, 62, 255)
         d.line([P(uv(q)) for q in e["pts"]], fill=col, width=w if e["ancho"] > 2 else max(1, int(1.5 / res)))
+    parks = [[uv(q) for q in e["pts"]] for e in rasgos["parques"]]
     for pts in edificios:
+        if limpia and not p.get("edificios") and not any(dentro(pts[0], pk) for pk in parks): continue
         q = [P(a) for a in pts]
         if all(-50 < a < W + 50 and -50 < b < Hh + 50 for a, b in q[:1]): d.polygon(q, fill=(225, 214, 196, 255), outline=(120, 110, 100, 255))
     for e in rasgos["diques"]: d.line([P(uv(q)) for q in e["pts"]], fill=(180, 60, 60, 255), width=max(2, int(4 / res)))

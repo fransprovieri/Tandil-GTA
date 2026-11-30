@@ -6,33 +6,34 @@
    "id": "centro",
    "nombre": "Centro y Plaza Independencia",
    "r": [
-    -330,
-    330,
-    -310,
-    310
+    -411.6,
+    406.9,
+    -379.2,
+    367.8
    ],
-   "nota": "ya está armada en el juego",
+   "nota": "ya está armada en el juego (recortada por calles)",
    "zona": "ciudad",
-   "ancho": 660,
-   "alto": 620,
-   "alturaMin": 191,
+   "ancho": 818.5,
+   "alto": 747.0,
+   "alturaMin": 186,
    "alturaMax": 211
   },
   {
    "id": "moreno",
    "nombre": "Plaza Moreno",
    "r": [
-    -330,
-    -60,
-    -730,
-    -460
+    -267.5,
+    -125.6,
+    -673.3,
+    -524.3
    ],
-   "nota": "la manzana de la plaza y las de alrededor",
+   "nota": "la manzana de la plaza",
+   "limpia": true,
    "zona": "ciudad",
-   "ancho": 270,
-   "alto": 270,
-   "alturaMin": 193,
-   "alturaMax": 209
+   "ancho": 141.9,
+   "alto": 149.0,
+   "alturaMin": 197,
+   "alturaMax": 202
   },
   {
    "id": "parque",
@@ -44,6 +45,8 @@
     -650
    ],
    "nota": "Portada, Castillo, cerro, dique y lago",
+   "limpia": true,
+   "avenidas": true,
    "zona": "ciudad",
    "ancho": 940,
    "alto": 1750,
@@ -92,6 +95,8 @@
     1960
    ],
    "nota": "edificio de la estación y las vías",
+   "limpia": true,
+   "edificios": true,
    "zona": "ciudad",
    "ancho": 470,
    "alto": 380,
@@ -102,15 +107,16 @@
    "id": "cerrito",
    "nombre": "Parque El Cerrito",
    "r": [
-    740,
-    1310,
-    -1260,
-    -680
+    757,
+    1293,
+    -1247,
+    -690
    ],
    "nota": "cerro con parque",
+   "limpia": true,
    "zona": "ciudad",
-   "ancho": 570,
-   "alto": 580,
+   "ancho": 536,
+   "alto": 557,
    "alturaMin": 185,
    "alturaMax": 220
   },
@@ -118,16 +124,17 @@
    "id": "origen",
    "nombre": "Parque El Origen",
    "r": [
-    1240,
-    1770,
-    -2010,
-    -1500
+    1280,
+    1725,
+    -1963,
+    -1544
    ],
    "nota": "parque en las lomas al sureste",
+   "limpia": true,
    "zona": "ciudad",
-   "ancho": 530,
-   "alto": 510,
-   "alturaMin": 200,
+   "ancho": 445,
+   "alto": 419,
+   "alturaMin": 201,
    "alturaMax": 235
   },
   {
