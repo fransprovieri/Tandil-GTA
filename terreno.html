@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>Terreno — Parque y Lago del Fuerte</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #b9d8e8; font-family: system-ui, sans-serif; }
+      #app { position: fixed; inset: 0; }
+      canvas { touch-action: none; display: block; }
+      .hud { position: fixed; color: #fff; text-shadow: 0 1px 3px #000c; font-size: 13px; pointer-events: none; }
+      #help { left: 10px; top: 10px; max-width: 70vw; }
+      #info { left: 10px; bottom: 10px; }
+      #fps { right: 10px; top: 10px; }
+      #touch { display: none; position: fixed; inset: 0; pointer-events: none; }
+      #stick-base { display: none; position: absolute; width: 110px; height: 110px; border-radius: 50%;
+        background: rgba(255,255,255,0.12); border: 2px solid rgba(255,255,255,0.45); }
+      #stick-base.home { opacity: 0.55; }
+      #stick-knob { position: absolute; left: 30px; top: 30px; width: 50px; height: 50px; border-radius: 50%; background: rgba(255,255,255,0.55); }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="help" class="hud">Cargando el terreno…</div>
+    <div id="info" class="hud"></div>
+    <div id="fps" class="hud"></div>
+    <div id="touch"><div id="stick-base"><div id="stick-knob"></div></div></div>
+    <script type="module" src="/src/terreno.js"></script>
+  </body>
+</html>

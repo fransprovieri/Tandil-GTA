@@ -1,0 +1,170 @@
+// Terreno con relieve real (fase de prueba: Parque Independencia y Lago del Fuerte).
+// Datos: public/data/terreno/altura.bin (uint16, decímetros sobre el mínimo, grilla cada `cell` m, fila 0 = sur) +
+// altura.json, y rasgos.json (agua, calles y caminos de OSM) — tools/terreno/fetch_terreno.py y build_rasgos.py.
+// Se arma por bloques (chunks) de `chunk` celdas: cerca con todo el detalle, lejos con menos puntos, y sólo los
+// bloques cercanos al personaje tienen colisión. Coordenadas: x este, z = -norte (como el resto del juego);
+// la altura 0 es la de la Plaza Independencia (offset + exageración en config.terrain).
+import * as THREE from 'three';
+import * as G from '../lib/geo.js';
+
+export async function loadTerrain(base = 'data/terreno/') {
+  const meta = await (await fetch(base + 'altura.json')).json();
+  const buf = await (await fetch(base + 'altura.bin')).arrayBuffer();
+  const rasgos = await fetch(base + 'rasgos.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  return { meta, q: new Uint16Array(buf), rasgos };
+}
+
+export function createTerrain(data, cfg, scene, phys) {
+  const T = cfg.terrain, { meta, q } = data;
+  const { nx, ny, cell, x0, y0 } = meta;
+  const ex = T.exaggeration ?? 1, base = meta.plaza;
+  // altura en metros del juego en un punto de la grilla y en cualquier punto (bilineal)
+  const hAt = (i, j) => { i = Math.max(0, Math.min(nx - 1, i)); j = Math.max(0, Math.min(ny - 1, j)); return ((q[j * nx + i] / 10 + meta.min) - base) * ex; };
+  const height = (x, y) => {
+    const fx = (x - x0) / cell, fy = (y - y0) / cell, i = Math.floor(fx), j = Math.floor(fy), u = fx - i, v = fy - j;
+    return hAt(i, j) * (1 - u) * (1 - v) + hAt(i + 1, j) * u * (1 - v) + hAt(i, j + 1) * (1 - u) * v + hAt(i + 1, j + 1) * u * v;
+  };
+
+  const group = new THREE.Group(); group.name = 'terreno'; scene.add(group);
+  // material: textura de pasto en metros, teñida por color de vértice (pasto, tierra, roca según la pendiente)
+  const tex = new THREE.TextureLoader().load('textures/grass/color.jpg');
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+  const mat = new THREE.MeshStandardMaterial({ map: tex, vertexColors: true, roughness: 1, metalness: 0 });
+  mat.onBeforeCompile = (sh) => { // UV = posición del mundo / tamaño de la textura (sin depender de la geometría)
+    sh.vertexShader = sh.vertexShader.replace('#include <uv_vertex>', '#include <uv_vertex>\n#ifdef USE_MAP\n vMapUv = (modelMatrix * vec4(position, 1.0)).xz / ' + (T.textureSize ?? 6).toFixed(1) + ';\n#endif');
+  };
+  const C = T.colors;
+  const cGrass = new THREE.Color(C.grass), cDry = new THREE.Color(C.dry), cRock = new THREE.Color(C.rock), cDirt = new THREE.Color(C.dirt);
+
+  const CH = T.chunk ?? 32, ncx = Math.ceil((nx - 1) / CH), ncy = Math.ceil((ny - 1) / CH);
+  const chunks = new Map(); // key -> { mesh, step, collider }
+  const tmp = new THREE.Color();
+
+  function buildChunk(ci, cj, step) {
+    const i0 = ci * CH, j0 = cj * CH, n = Math.ceil(CH / step);
+    const N = n + 1, pos = [], col = [], idx = [];
+    const rnd = (a, b) => { const s = Math.sin(a * 12.9898 + b * 78.233) * 43758.5453; return s - Math.floor(s); };
+    for (let b = 0; b < N; b++) for (let a = 0; a < N; a++) {
+      const i = Math.min(i0 + a * step, nx - 1), j = Math.min(j0 + b * step, ny - 1);
+      const h = hAt(i, j);
+      pos.push(x0 + i * cell, h, -(y0 + j * cell));
+      // pendiente con vecinos a 1 celda: roca en lo empinado, tierra seca en lo alto, pasto en el resto
+      const dx = (hAt(i + 1, j) - hAt(i - 1, j)) / (2 * cell), dy = (hAt(i, j + 1) - hAt(i, j - 1)) / (2 * cell);
+      const slope = Math.hypot(dx, dy);
+      const hk = THREE.MathUtils.clamp((h - (T.dryFrom ?? 40)) / 60, 0, 1);
+      tmp.copy(cGrass).lerp(cDry, hk * 0.7 + rnd(i, j) * 0.15);
+      tmp.lerp(cRock, THREE.MathUtils.smoothstep(slope, T.rockSlope ?? 0.45, (T.rockSlope ?? 0.45) + 0.35));
+      col.push(tmp.r, tmp.g, tmp.b);
+    }
+    for (let b = 0; b < n; b++) for (let a = 0; a < n; a++) {
+      const p = b * N + a; idx.push(p, p + 1, p + N, p + 1, p + N + 1, p + N);
+    }
+    // faldón alrededor (baja 3 m): tapa las grietas entre bloques con distinto detalle
+    const skirt = (list) => {
+      for (let k = 0; k + 1 < list.length; k++) {
+        const A = list[k], B = list[k + 1], s = pos.length / 3;
+        pos.push(pos[A * 3], pos[A * 3 + 1] - 3, pos[A * 3 + 2], pos[B * 3], pos[B * 3 + 1] - 3, pos[B * 3 + 2]);
+        col.push(col[A * 3], col[A * 3 + 1], col[A * 3 + 2], col[B * 3], col[B * 3 + 1], col[B * 3 + 2]);
+        idx.push(A, s, B, B, s, s + 1);
+      }
+    };
+    const row = (b) => Array.from({ length: N }, (_, a) => b * N + a), colm = (a) => Array.from({ length: N }, (_, b) => b * N + a);
+    skirt(row(0)); skirt(row(n).reverse()); skirt(colm(0).reverse()); skirt(colm(n));
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    g.setIndex(idx); g.computeVertexNormals();
+    return g;
+  }
+
+  function stepFor(d) { for (const [dist, st] of T.lod) if (d < dist) return st; return null; }
+
+  // colisión: trimesh de los bloques cercanos con todo el detalle
+  const { RAPIER, world } = phys;
+  const body = world.createRigidBody(RAPIER.RigidBodyDesc.fixed());
+  function addCollider(c, ci, cj) {
+    const g = c.step === 1 ? c.mesh.geometry : buildChunk(ci, cj, 1);
+    const p = g.attributes.position.array, ix = g.index.array;
+    c.collider = world.createCollider(RAPIER.ColliderDesc.trimesh(new Float32Array(p), new Uint32Array(ix)), body);
+    if (g !== c.mesh.geometry) g.dispose();
+  }
+
+  // ---- agua y caminos (de rasgos.json) ----
+  const R = data.rasgos, roadQuads = new Map();
+  const roadMats = [T.roadColor ?? 0x5c5a58, T.pathColor ?? 0xb59a74].map((color) => new THREE.MeshStandardMaterial({ color, roughness: 1, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }));
+  if (R) {
+    // agua: polígono plano a la altura más baja de su borde (+ un poquito)
+    const water = new THREE.MeshStandardMaterial({ color: T.waterColor ?? 0x3f7f9a, roughness: 0.15, metalness: 0.1, transparent: true, opacity: 0.92 });
+    for (const a of R.agua) {
+      if (a.pts.length < 4) continue;
+      const lvl = Math.min(...a.pts.map((p) => height(p[0], p[1]))) + 0.3;
+      const shape = new THREE.Shape(a.pts.map((p) => new THREE.Vector2(p[0], p[1])));
+      const g = new THREE.ShapeGeometry(shape); g.rotateX(-Math.PI / 2);
+      const m = new THREE.Mesh(g, water); m.position.y = lvl; m.name = 'agua ' + a.nombre; group.add(m);
+    }
+    // calles y caminos: cintas apoyadas en el relieve (cada ~3 m), guardadas por bloque: se dibujan sólo en
+    // los bloques cercanos (config.terrain.roadDist) y se arman/borran junto con ellos
+    for (const s of R.calles) {
+      const w = s.ancho / 2, kind = s.ancho >= 4 ? 0 : 1;
+      for (let k = 0; k + 1 < s.pts.length; k++) {
+        const a = s.pts[k], b = s.pts[k + 1], L = G.dist(a, b); if (L < 0.1) continue;
+        const d = G.norm(G.sub(b, a)), nn = G.left(d), m = Math.max(1, Math.ceil(L / 3));
+        for (let t = 0; t < m; t++) {
+          const p0 = G.lerp2(a, b, t / m), p1 = G.lerp2(a, b, (t + 1) / m), mid = G.lerp2(p0, p1, 0.5);
+          const key = Math.floor((mid[0] - x0) / cell / CH) + ',' + Math.floor((mid[1] - y0) / cell / CH);
+          let rq = roadQuads.get(key); if (!rq) roadQuads.set(key, (rq = [[], []]));
+          rq[kind].push([G.add(p0, G.mul(nn, -w)), G.add(p1, G.mul(nn, -w)), G.add(p1, G.mul(nn, w)), G.add(p0, G.mul(nn, w))]);
+        }
+      }
+    }
+  }
+  function buildRoads(key) {
+    const rq = roadQuads.get(key); if (!rq) return null;
+    const g = new THREE.Group();
+    rq.forEach((list, kind) => {
+      if (!list.length) return;
+      const arr = [];
+      for (const q4 of list) for (const tri of [[0, 1, 2], [0, 2, 3]]) for (const v of tri) { const p = q4[v]; arr.push(p[0], height(p[0], p[1]) + 0.12, -p[1]); }
+      const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3)); geo.computeVertexNormals();
+      const m = new THREE.Mesh(geo, roadMats[kind]); m.receiveShadow = true; g.add(m);
+    });
+    return g;
+  }
+
+  // ---- carga por distancia ----
+  function update(px, pz) {
+    const want = new Map();
+    const R2 = T.lod[T.lod.length - 1][0];
+    const cx = Math.floor((px - x0) / cell / CH), cy = Math.floor((-pz - y0) / cell / CH), rr = Math.ceil(R2 / (CH * cell)) + 1;
+    for (let cj = Math.max(0, cy - rr); cj <= Math.min(ncy - 1, cy + rr); cj++) for (let ci = Math.max(0, cx - rr); ci <= Math.min(ncx - 1, cx + rr); ci++) {
+      const mx = x0 + (ci + 0.5) * CH * cell, my = y0 + (cj + 0.5) * CH * cell;
+      const d = Math.max(0, Math.hypot(mx - px, my + pz) - CH * cell * 0.7);
+      const st = stepFor(d); if (st) want.set(ci + ',' + cj, { ci, cj, st, d });
+    }
+    const dropRoads = (c) => { if (c.roads) { group.remove(c.roads); c.roads.traverse((o) => o.geometry?.dispose()); c.roads = null; } };
+    for (const [k, c] of chunks) if (!want.has(k)) { group.remove(c.mesh); c.mesh.geometry.dispose(); dropRoads(c); if (c.collider) world.removeCollider(c.collider, false); chunks.delete(k); }
+    let built = 0;
+    for (const [k, w] of [...want].sort((a, b) => a[1].d - b[1].d)) {
+      let c = chunks.get(k);
+      if (!c || c.step !== w.st) {
+        // de a poco para no trabar el cuadro: presupuesto en "bloques de detalle completo" (uno lejano, con
+        // 1/64 de los puntos, cuesta casi nada)
+        const cost = 1 / (w.st * w.st);
+        if (built + cost > (T.buildsPerFrame ?? 4) && built > 0) continue;
+        built += cost;
+        const g = buildChunk(w.ci, w.cj, w.st);
+        if (c) { c.mesh.geometry.dispose(); c.mesh.geometry = g; c.step = w.st; }
+        else { const mesh = new THREE.Mesh(g, mat); mesh.receiveShadow = true; mesh.castShadow = false; mesh.name = 'bloque ' + k; group.add(mesh); c = { mesh, step: w.st, collider: null }; chunks.set(k, c); }
+      }
+      const roadsNear = w.d < (T.roadDist ?? 450);
+      if (roadsNear && !c.roads && built < (T.buildsPerFrame ?? 4) + 2) { c.roads = buildRoads(k); if (c.roads) group.add(c.roads); built++; }
+      else if (!roadsNear && c.roads) dropRoads(c);
+      const near = w.d < (T.colliderDist ?? 140);
+      if (near && !c.collider) addCollider(c, w.ci, w.cj);
+      else if (!near && c.collider) { world.removeCollider(c.collider, false); c.collider = null; }
+    }
+    return chunks.size;
+  }
+
+  return { group, height, update, chunks, meta };
+}

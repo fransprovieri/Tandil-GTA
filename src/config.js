@@ -847,6 +847,25 @@ const cfg = {
   },
 
   // ---------------------------------------------------------------------------
+  // TERRENO CON RELIEVE (prueba: terreno.html — Parque Independencia, Lago del Fuerte, Calvario, Movediza)
+  // datos: tools/terreno/fetch_terreno.py (altura) y build_rasgos.py (agua, calles, caminos)
+  // ---------------------------------------------------------------------------
+  terrain: {
+    exaggeration: 1.0,        // multiplica la altura (1 = real; 1.3 = lomas más marcadas)
+    chunk: 32,                // celdas por bloque (32 x 4 m = 128 m)
+    // detalle por distancia: [hasta cuántos m, cada cuántas celdas un punto]; más allá del último no se dibuja
+    lod: [[220, 1], [480, 2], [900, 4], [1600, 8]],
+    colliderDist: 140,        // bloques con choque (m alrededor del personaje)
+    roadDist: 450,            // hasta dónde se dibujan calles y senderos (m)
+    buildsPerFrame: 4,        // bloques que se arman por actualización (más = carga más rápido, más tirones)
+    textureSize: 6,           // m que cubre una repetición de la textura de pasto
+    dryFrom: 40,              // desde cuántos m sobre la plaza el pasto se vuelve más seco
+    rockSlope: 0.45,          // pendiente desde la que asoma la roca
+    colors: { grass: 0x9fb06a, dry: 0xc2b27c, rock: 0x8d8a82, dirt: 0xa0805c },
+    waterColor: 0x3f7f9a, roadColor: 0x5c5a58, pathColor: 0xb59a74,
+  },
+
+  // ---------------------------------------------------------------------------
   // TEXTURAS (tamaño en metros que cubre una repetición)
   // ---------------------------------------------------------------------------
   textures: {
