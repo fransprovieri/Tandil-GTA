@@ -212,7 +212,7 @@ export function buildPlaza(map, layout, cfg, mats) {
     }).catch((e) => console.warn('plaza: no se pudo cargar el obelisco', e?.message || e));
   }
   // ---- estatuas de Blender en su lugar real (config.plaza.statueModels): chocan con su propia geometría ----
-  for (const st of PZ.statueModels || []) {
+  for (const st of PZ.statueModelsEnabled === false ? [] : PZ.statueModels || []) {
     loadModel(st.model).then(({ object }) => {
       const holder = new THREE.Group(); holder.name = 'estatua ' + st.model.split('/').pop();
       holder.position.set(st.at[0], y0, -st.at[1]);

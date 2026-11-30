@@ -184,6 +184,7 @@ const cfg = {
     // metros del mapa (x este, y norte; doble clic en vista libre muestra coordenadas) y radio en m
     noBuild: [
       { at: [22, -95], r: 7 }, // esquina de la explanada de la Municipalidad
+      { at: [51.3, -108.6], r: 6 }, { at: [67.4, -142.4], r: 7 }, // costado de la iglesia sobre Fuerte Independencia (el modelo está corrido 6,3 m y el mapa veía un hueco)
     ],
     // huecos del frente (lotes sin edificio en el mapa): se llenan con moldeables del alto de los
     // vecinos, en partes de ~pieceWidth m, tan hondos como se pueda (hasta maxDepth) sin pisar nada
@@ -489,14 +490,22 @@ const cfg = {
     },
     statues: false,           // estatuas dentro de la plaza (apagadas: se ubican después)
     // estatuas hechas en Blender (tools/blender/estatuas.py) en su lugar real: at = m del mapa, face = hacia dónde
-    // mira (vector en el mapa). Leones y perros en la esquina de Chacabuco frente a la Federación Patronal
-    // (se ve en la foto del perro parado). Las mujeres (mujer_cantaro, mujer_brazo, mujer_flores) están hechas
-    // pero sin ubicar todavía.
+    // mira (vector en el mapa). Según el plano del usuario: 4 perros en las dos esquinas de Chacabuco y 4 leones en
+    // las dos de Rodríguez, de a dos a los costados del sendero diagonal (~15 m de la esquina); los perros parados
+    // en Chacabuco y Pinto (enfrente se ve la Federación Patronal), los sentados en Chacabuco y Belgrano.
+    // Luchadores: 14 m del centro hacia Rodríguez. Las mujeres (mujer_cantaro, mujer_brazo, mujer_flores) están
+    // hechas pero sin ubicar todavía.
+    statueModelsEnabled: false,   // apagadas por ahora (los modelos hechos por código no se parecen; quedan los lugares)
     statueModels: [
-      { model: 'models/blender/estatuas/leon_echado.glb', at: [-125.6, 11.65], face: [0.434, -0.901] },
-      { model: 'models/blender/estatuas/leon_parado.glb', at: [-117.54, 15.67], face: [0.434, -0.901] },
-      { model: 'models/blender/estatuas/perro_sentado.glb', at: [-125.53, -1.16], face: [-0.895, -0.446] },
-      { model: 'models/blender/estatuas/perro_parado.glb', at: [-124.23, -3.86], face: [-0.895, -0.446] },
+      { model: 'models/blender/estatuas/perro_parado.glb', at: [-119.77, 13.12], face: [-0.992, 0.123] },
+      { model: 'models/blender/estatuas/perro_parado.glb', at: [-121.0, 3.19], face: [-0.992, 0.123] },
+      { model: 'models/blender/estatuas/perro_sentado.glb', at: [-66.6, -107.86], face: [-0.519, -0.855] },
+      { model: 'models/blender/estatuas/perro_sentado.glb', at: [-59.41, -112.22], face: [-0.519, -0.855] },
+      { model: 'models/blender/estatuas/leon_echado.glb', at: [67.67, 97.36], face: [0.507, 0.862] },
+      { model: 'models/blender/estatuas/leon_parado.glb', at: [59.05, 102.43], face: [0.507, 0.862] },
+      { model: 'models/blender/estatuas/leon_echado.glb', at: [120.85, -27.04], face: [0.99, -0.138] },
+      { model: 'models/blender/estatuas/leon_parado.glb', at: [122.01, -18.72], face: [0.99, -0.138] },
+      { model: 'models/blender/estatuas/luchadores.glb', at: [10.18, -5.56], face: [-0.895, -0.446] },
     ],
     // vereda de la plaza: desde el cordón, franja de tierra (con arbolitos en la realidad)
     // y después la vereda ancha de losas de hormigón, igual que los caminos
