@@ -1,0 +1,134 @@
+# Piezas para el constructor del mapa (constructor.html): la ciudad real pasada a una grilla de manzanas CUADRADAS.
+# Cada manzana real (entre dos calles reales consecutivas, por eje de la cuadrícula) se lleva a una celda cuadrada:
+# un estiramiento por eje de pocos % por manzana, así todas las calles quedan sobre las líneas de la grilla y las
+# piezas calzan solas al moverlas de a celdas enteras. Las diagonales (Arturo Illia, Alvear) siguen casi derechas.
+# Sale public/data/constructor/piezas.json + <id>.jpg (imagen de la pieza en espacio de celdas).
+# Uso: python -I "F:\Tandil GTA\tools\mapa\constructor_piezas.py"
+import json, math, os
+import numpy as np
+from PIL import Image, ImageDraw
+
+ROOT = r"F:\Tandil GTA"
+OUT = os.path.join(ROOT, "public", "data", "constructor"); os.makedirs(OUT, exist_ok=True)
+GA = 0.443; CA, SA = math.cos(GA), math.sin(GA)
+P = 146.0                 # ritmo real de las cuadras
+PX = 128                  # píxeles por celda en las imágenes
+
+rasgos = json.load(open(os.path.join(ROOT, "public", "data", "terreno", "rasgos.json"), encoding="utf-8"))
+osm = json.load(open(os.path.join(ROOT, "data", "terreno", "osm-raw.json"), encoding="utf-8"))["elements"]
+mapj = json.load(open(os.path.join(ROOT, "public", "data", "map.json"), encoding="utf-8")); o = mapj["origin"]
+meta = json.load(open(os.path.join(ROOT, "public", "data", "terreno", "altura.json")))
+H = np.fromfile(os.path.join(ROOT, "public", "data", "terreno", "altura.bin"), np.uint16).reshape(meta["ny"], meta["nx"]).astype(np.float32) / 10 + meta["min"]
+R = 6378137.0
+def xy(p): return ((p["lon"] - o["lon"]) * math.pi / 180 * R * math.cos(o["lat"] * math.pi / 180), (p["lat"] - o["lat"]) * math.pi / 180 * R)
+def uv(p): return (p[0] * CA + p[1] * SA, -p[0] * SA + p[1] * CA)
+
+# ---------------------------------------------------------------- calles reales de la cuadrícula, por eje
+segs = []
+for e in rasgos["calles"]:
+    if e["ancho"] < 6: continue
+    Q = [uv(q) for q in e["pts"]]
+    for a, b in zip(Q, Q[1:]):
+        du, dv = b[0] - a[0], b[1] - a[1]; Ln = math.hypot(du, dv)
+        if Ln >= 25: segs.append(((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, du / Ln, dv / Ln, Ln))
+def lines(axis, lo, hi, olo, ohi, force):
+    pts = [((m[0] if axis == "u" else m[1]), m[4]) for m in segs
+           if (abs(m[2]) < 0.1 if axis == "u" else abs(m[3]) < 0.1) and olo <= (m[1] if axis == "u" else m[0]) <= ohi]
+    pts.sort(); cl = []
+    for x, w in pts:
+        if cl and x - cl[-1][-1][0] < 25: cl[-1].append((x, w))
+        else: cl.append([(x, w)])
+    cand = [(sum(x * w for x, w in c) / sum(w for x, w in c), sum(w for x, w in c)) for c in cl]
+    cand = [c for c in cand if c[1] > 150 and lo <= c[0] <= hi]
+    keep = sorted(force)
+    for x, w in sorted(cand, key=lambda c: -c[1]):     # las más largas primero; nada a menos de 110 m de otra
+        if all(abs(x - k) >= 110 for k in keep): keep.append(x)
+    keep.sort()
+    out = [keep[0]]
+    for x in keep[1:]:                                   # huecos sin calle (parque, lago): calles virtuales cada P
+        gap = x - out[-1]; n = max(1, round(gap / P))
+        for k in range(1, n): out.append(out[-1] + gap / n * 1)
+        out.append(x)
+    # extender a los dos lados
+    while out[0] > lo - 2 * P: out.insert(0, out[0] - P)
+    while out[-1] < hi + 2 * P: out.append(out[-1] + P)
+    return out
+U_IN = [-411.6, -267.5, -125.6, -8.9, 121.7, 264.7, 406.9]          # calles del centro (las del juego)
+V_IN = [-379.2, -236.9, -89.6, 78.4, 224.5, 367.8]
+UL = lines("u", -950, 600, -2500, 500, U_IN)
+VL = lines("v", -2500, 450, -950, 600, V_IN + [-673.3, -524.3])
+# la celda 0 de cada eje es la manzana de la Plaza Independencia
+i0 = max(i for i, x in enumerate(UL) if x <= 0); j0 = max(j for j, y in enumerate(VL) if y <= 0)
+def to_cell(arr, z, x):  # real -> celda (float, lineal dentro de cada manzana)
+    k = np.clip(np.searchsorted(arr, x) - 1, 0, len(arr) - 2)
+    a, b = np.asarray(arr)[k], np.asarray(arr)[k + 1]
+    return k - z + (x - a) / (b - a)
+def from_cell(arr, z, c):
+    k = np.clip(np.floor(c + z).astype(int), 0, len(arr) - 2)
+    a, b = np.asarray(arr)[k], np.asarray(arr)[k + 1]
+    return a + (c + z - k) * (b - a)
+
+# ---------------------------------------------------------------- render real (1 m/px) de una zona
+edificios = [[uv(xy(q)) for q in e["geometry"]] for e in osm if e.get("tags", {}).get("building") and "geometry" in e]
+edificios += [[uv(q) for q in b["poly"]] for b in mapj["buildings"]]
+def altura(u, v):
+    x, y = u * CA - v * SA, u * SA + v * CA
+    fi, fj = (x - meta["x0"]) / meta["cell"], (y - meta["y0"]) / meta["cell"]
+    i, j = np.clip(fi.astype(int), 0, meta["nx"] - 2), np.clip(fj.astype(int), 0, meta["ny"] - 2)
+    a, b = fi - i, fj - j
+    return H[j, i] * (1 - a) * (1 - b) + H[j, i + 1] * a * (1 - b) + H[j + 1, i] * (1 - a) * b + H[j + 1, i + 1] * a * b
+def render_real(u0, u1, v0, v1):
+    W, Hh = int(u1 - u0), int(v1 - v0)
+    U, V = np.meshgrid(u0 + np.arange(W) + 0.5, v1 - np.arange(Hh) - 0.5)
+    h = altura(U, V)
+    dx, dy = np.gradient(h, axis=1), np.gradient(-h, axis=0)
+    sh = np.clip(0.8 + (-dx * 0.6 + dy * 0.6) * 0.9, 0.45, 1.15)
+    t = np.clip((h - 170) / 120, 0, 1)
+    base = np.stack([0.50 + 0.30 * t, 0.62 + 0.12 * t, 0.36 + 0.22 * t], -1) * sh[..., None]
+    img = Image.fromarray((np.clip(base, 0, 1) * 255).astype(np.uint8)); d = ImageDraw.Draw(img, "RGBA")
+    Pp = lambda q: (q[0] - u0, v1 - q[1])
+    for e in rasgos["parques"]: d.polygon([Pp(uv(q)) for q in e["pts"]], fill=(90, 150, 70, 70))
+    for e in rasgos["bosques"]: d.polygon([Pp(uv(q)) for q in e["pts"]], fill=(40, 100, 40, 100))
+    for e in rasgos["agua"]: d.polygon([Pp(uv(q)) for q in e["pts"]], fill=(60, 120, 170, 255))
+    for e in sorted(rasgos["calles"], key=lambda e: e["ancho"]):
+        big = e["ancho"] > 2
+        d.line([Pp(uv(q)) for q in e["pts"]], fill=(78, 74, 68, 255) if big else (235, 225, 200, 255), width=int(e["ancho"] * 1.5) if big else 2)
+    for pts in edificios:
+        q = [Pp(a) for a in pts]
+        if -60 < q[0][0] < W + 60 and -60 < q[0][1] < Hh + 60: d.polygon(q, fill=(226, 214, 196, 255), outline=(120, 110, 100, 255))
+    for e in rasgos["diques"]: d.line([Pp(uv(q)) for q in e["pts"]], fill=(175, 60, 55, 255), width=5)
+    return np.asarray(img)
+
+# ---------------------------------------------------------------- piezas
+# contorno en m reales (u, v): lo marcado en la referencia (Plaza Moreno + Av. Arturo Illia + parque + castillo + dique + lago)
+PARQUE = [(-267.5, -524.3), (-125.6, -524.3), (-125.6, -673.3), (-267.5, -673.3), (-267.5, -1600), (114, -1651), (-28, -1889),
+          (-205, -2424), (-636, -2406), (-522, -2179), (-453, -2034), (-590, -1695), (-694, -1287), (-774, -1225), (-843, -1162),
+          (-843, -980), (-575, -975), (-500, -900), (-430, -673.3), (-267.5, -673.3)]
+PIEZAS = [
+    dict(id="centro", nombre="Centro y Plaza Independencia", poly=[(U_IN[0], V_IN[0]), (U_IN[-1], V_IN[0]), (U_IN[-1], V_IN[-1]), (U_IN[0], V_IN[-1])]),
+    dict(id="parque", nombre="Plaza Moreno, Parque y Dique", poly=PARQUE),
+]
+defs = []
+for p in PIEZAS:
+    us, vs = [a for a, b in p["poly"]], [b for a, b in p["poly"]]
+    cu = to_cell(UL, i0, np.array(us)); cv = to_cell(VL, j0, np.array(vs))
+    c0, c1 = int(np.floor(cu.min() + 1e-6)), int(np.ceil(cu.max() - 1e-6)); r0, r1 = int(np.floor(cv.min() + 1e-6)), int(np.ceil(cv.max() - 1e-6))
+    ru0, ru1 = float(from_cell(UL, i0, np.array(c0))) - 40, float(from_cell(UL, i0, np.array(c1))) + 40
+    rv0, rv1 = float(from_cell(VL, j0, np.array(r0))) - 40, float(from_cell(VL, j0, np.array(r1))) + 40
+    real = render_real(ru0, ru1, rv0, rv1)
+    W, Hh = (c1 - c0) * PX, (r1 - r0) * PX
+    gx = c0 + (np.arange(W) + 0.5) / PX; gy = r1 - (np.arange(Hh) + 0.5) / PX
+    U = from_cell(UL, i0, gx); V = from_cell(VL, j0, gy)
+    xi = np.clip((U - ru0).astype(int), 0, real.shape[1] - 1); yi = np.clip((rv1 - V).astype(int), 0, real.shape[0] - 1)
+    im = real[yi[:, None], xi[None, :]]
+    # fuera del contorno: transparente
+    mask = Image.new("L", (W, Hh), 0)
+    ImageDraw.Draw(mask).polygon([((a - c0) * PX, (r1 - b) * PX) for a, b in zip(cu, cv)], fill=255)
+    out = Image.fromarray(im).convert("RGBA"); out.putalpha(mask)
+    out.save(os.path.join(OUT, p["id"] + ".png"), optimize=True)
+    defs.append(dict(id=p["id"], nombre=p["nombre"], celda=[c0, r0], ancho=c1 - c0, alto=r1 - r0,
+                     contorno=[[round(float(a) - c0, 3), round(float(b) - r0, 3)] for a, b in zip(cu, cv)], img=p["id"] + ".png"))
+    print(p["id"], "celdas", c1 - c0, "x", r1 - r0, "desde", (c0, r0))
+json.dump(dict(paso=round(0.8 * P, 1), px=PX, piezas=defs, nota="celdas: x a lo largo de Pinto, y a lo largo de Chacabuco; celda (0,0) = manzana de la Plaza Independencia"),
+          open(os.path.join(OUT, "piezas.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+print("lineas u", [round(x) for x in UL]); print("lineas v", [round(y) for y in VL])

@@ -1,0 +1,290 @@
+// Constructor de Tandil (constructor.html): la ciudad como grilla de manzanas cuadradas (cada celda = una manzana
+// con su calle, 116,8 m en el juego). Las piezas (pedazos de Tandil real pasados a la grilla) se arrastran y quedan
+// imantadas a las celdas; las manzanas de debajo desaparecen y las que quedan cortadas por el borde de la pieza o por
+// una avenida se recortan (triangulitos). Las calles y avenidas se dibujan de esquina a esquina.
+// Unidades: celdas. x a lo largo de Pinto, y a lo largo de Chacabuco (arriba). La celda (0,0) es la de la plaza.
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d'), info = document.getElementById('info');
+const KEY = 'tandil-constructor-v1', DEV = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+let PASO = 116.8;                                   // m por celda
+const W_CALLE = 10, TIPOS = { avenida: { w: 22, c: '#3f3b37' }, calle: { w: 10, c: '#55514b' } };
+const AREA = { x0: -14, x1: 14, y0: -22, y1: 10 };   // zona de la grilla (celdas)
+const RUN = 8.2;
+
+let defs = [], imgs = {}, S = null, undoStack = [], tool = 'mover', sel = null, draft = null;
+let view = { cx: -1, cy: -6, z: 30 }, dpr = 1;
+
+const fresh = () => ({ version: 1, pieces: Object.fromEntries(defs.map((d) => [d.id, { x: d.celda[0], y: d.celda[1] }])), roads: [], plazas: [] });
+
+// ---------------------------------------------------------------- geometría
+const sc = (x, y) => [(x - view.cx) * view.z + cv.width / dpr / 2, cv.height / dpr / 2 - (y - view.cy) * view.z];
+const wd = (sx, sy) => [(sx - cv.width / dpr / 2) / view.z + view.cx, (cv.height / dpr / 2 - sy) / view.z + view.cy];
+const def = (id) => defs.find((d) => d.id === id);
+const outline = (id) => { const d = def(id), p = S.pieces[id]; return d.contorno.map(([a, b]) => [a + p.x, b + p.y]); };
+function inPoly(x, y, pts) {
+  let c = false;
+  for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
+    const [xi, yi] = pts[i], [xj, yj] = pts[j];
+    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) c = !c;
+  }
+  return c;
+}
+function segDist(x, y, a, b) {
+  const dx = b[0] - a[0], dy = b[1] - a[1], l = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / l));
+  return Math.hypot(x - a[0] - t * dx, y - a[1] - t * dy);
+}
+const polyDist = (x, y, pts) => Math.min(...pts.map((p, i) => segDist(x, y, p, pts[(i + 1) % pts.length])));
+// celdas que ocupa una pieza (centro de la celda adentro del contorno)
+function cellsOf(id) {
+  const d = def(id), p = S.pieces[id], o = outline(id), out = [];
+  for (let i = 0; i < d.ancho; i++) for (let j = 0; j < d.alto; j++) if (inPoly(p.x + i + 0.5, p.y + j + 0.5, o)) out.push(`${p.x + i},${p.y + j}`);
+  return out;
+}
+// manzana (i, j): qué parte queda libre (muestras) — para sacar las que quedan casi tapadas
+const HALF = () => W_CALLE / 2 / PASO;
+function blockFree(i, j, outs) {
+  const m = HALF(); let free = 0, n = 0;
+  for (let a = 0; a < 6; a++) for (let b = 0; b < 6; b++) {
+    const x = i + m + ((a + 0.5) / 6) * (1 - 2 * m), y = j + m + ((b + 0.5) / 6) * (1 - 2 * m); n++;
+    let cut = false;
+    for (const o of outs) if (inPoly(x, y, o) || polyDist(x, y, o) < m) { cut = true; break; }
+    if (!cut) for (const r of S.roads) {
+      const hw = (TIPOS[r.type]?.w ?? 10) / 2 / PASO + m;
+      for (let k = 0; k + 1 < r.pts.length; k++) if (segDist(x, y, r.pts[k], r.pts[k + 1]) < hw) { cut = true; break; }
+      if (cut) break;
+    }
+    if (!cut) free++;
+  }
+  return free / n;
+}
+
+// ---------------------------------------------------------------- dibujo
+const layer = document.createElement('canvas'), lx = layer.getContext('2d');
+function draw() {
+  if (!S) return;
+  const W = cv.width / dpr, H = cv.height / dpr;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.fillStyle = '#7e8a5e'; ctx.fillRect(0, 0, W, H);                 // campo
+  // zona de la grilla: asfalto (todas las calles) y encima las manzanas
+  const [ax, ay] = sc(AREA.x0, AREA.y1), [bx, by] = sc(AREA.x1, AREA.y0);
+  ctx.fillStyle = '#5c5852'; ctx.fillRect(ax, ay, bx - ax, by - ay);
+  const outs = defs.map((d) => outline(d.id));
+  // manzanas en una capa aparte: se dibujan todas y después se recortan piezas y calles nuevas
+  if (layer.width !== cv.width || layer.height !== cv.height) { layer.width = cv.width; layer.height = cv.height; }
+  lx.setTransform(dpr, 0, 0, dpr, 0, 0); lx.clearRect(0, 0, W, H);
+  const m = HALF(), plazas = new Set(S.plazas);
+  const [vx0, vy1] = wd(0, 0), [vx1, vy0] = wd(W, H);
+  for (let i = Math.max(AREA.x0, Math.floor(vx0)); i < Math.min(AREA.x1, Math.ceil(vx1)); i++)
+    for (let j = Math.max(AREA.y0, Math.floor(vy0)); j < Math.min(AREA.y1, Math.ceil(vy1)); j++) {
+      const near = outs.some((o) => o.some(([x, y]) => Math.abs(x - i - 0.5) < 8 && Math.abs(y - j - 0.5) < 15));
+      if (near || S.roads.length) { const f = blockFree(i, j, outs); if (f < 0.22) continue; }
+      const [x0, y0] = sc(i + m, j + 1 - m), [x1, y1] = sc(i + 1 - m, j + m);
+      lx.fillStyle = plazas.has(`${i},${j}`) ? '#7fa25e' : '#e4d6bb'; lx.fillRect(x0, y0, x1 - x0, y1 - y0);
+      if (!plazas.has(`${i},${j}`) && view.z > 22) { // casitas sugeridas
+        lx.fillStyle = 'rgba(160,140,110,0.35)'; const k = (x1 - x0) * 0.18;
+        lx.fillRect(x0 + 2, y0 + 2, x1 - x0 - 4, k); lx.fillRect(x0 + 2, y1 - k - 2, x1 - x0 - 4, k);
+        lx.fillRect(x0 + 2, y0 + 2, k, y1 - y0 - 4); lx.fillRect(x1 - k - 2, y0 + 2, k, y1 - y0 - 4);
+      }
+    }
+  lx.globalCompositeOperation = 'destination-out';
+  for (const o of outs) { path(lx, o, true); lx.fill(); lx.lineWidth = W_CALLE * view.z / PASO; lx.stroke(); }
+  for (const r of S.roads) { path(lx, r.pts, false); lx.lineCap = lx.lineJoin = 'round'; lx.lineWidth = ((TIPOS[r.type]?.w ?? 10) + W_CALLE) * view.z / PASO; lx.stroke(); }
+  lx.globalCompositeOperation = 'source-over';
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(layer, 0, 0); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  // piezas
+  for (const d of defs) {
+    const p = S.pieces[d.id], im = imgs[d.id], [x0, y0] = sc(p.x, p.y + d.alto), [x1, y1] = sc(p.x + d.ancho, p.y);
+    if (im?.complete) ctx.drawImage(im, x0, y0, x1 - x0, y1 - y0);
+    path(ctx, outline(d.id), true); ctx.lineWidth = d.id === sel ? 3 : 1.5; ctx.strokeStyle = d.id === sel ? '#2f5fd0' : 'rgba(30,30,30,0.7)'; ctx.stroke();
+  }
+  // calles y avenidas nuevas
+  for (const r of S.roads) drawRoad(r, false);
+  if (draft) drawRoad(draft, true);
+  // nombres
+  ctx.font = '600 14px system-ui'; ctx.textAlign = 'center';
+  for (const d of defs) {
+    const p = S.pieces[d.id], c = d.contorno.reduce((a, q) => [a[0] + q[0] / d.contorno.length, a[1] + q[1] / d.contorno.length], [0, 0]);
+    const [x, y] = sc(p.x + c[0], p.y + c[1]);
+    ctx.lineWidth = 4; ctx.strokeStyle = '#fff'; ctx.strokeText(d.nombre, x, y); ctx.fillStyle = '#111'; ctx.fillText(d.nombre, x, y);
+  }
+  // puntos de esquina mientras se dibuja
+  if (tool === 'avenida' || tool === 'calle') {
+    ctx.fillStyle = 'rgba(255,255,255,0.55)';
+    for (let i = Math.max(AREA.x0, Math.floor(vx0)); i <= Math.min(AREA.x1, Math.ceil(vx1)); i++)
+      for (let j = Math.max(AREA.y0, Math.floor(vy0)); j <= Math.min(AREA.y1, Math.ceil(vy1)); j++) { const [x, y] = sc(i, j); ctx.fillRect(x - 1.5, y - 1.5, 3, 3); }
+  }
+  // escala
+  const nice = [100, 200, 500, 1000].find((v) => (v / PASO) * view.z > 70) || 1000;
+  ctx.fillStyle = '#111'; ctx.fillRect(W - 20 - (nice / PASO) * view.z, H - 20, (nice / PASO) * view.z, 5);
+  ctx.textAlign = 'right'; ctx.font = '12px system-ui'; ctx.fillText(nice >= 1000 ? '1 km' : `${nice} m`, W - 20, H - 26);
+  status();
+}
+function path(c, pts, close) {
+  c.beginPath(); pts.forEach((q, i) => { const [a, b] = sc(q[0], q[1]); i ? c.lineTo(a, b) : c.moveTo(a, b); }); if (close) c.closePath();
+}
+function drawRoad(r, isDraft) {
+  if (!r.pts.length) return;
+  const T = TIPOS[r.type] || TIPOS.calle;
+  ctx.lineCap = ctx.lineJoin = 'round';
+  path(ctx, r.pts, false); ctx.strokeStyle = isDraft ? 'rgba(47,95,208,0.9)' : T.c; ctx.lineWidth = Math.max(3, (T.w * view.z) / PASO); ctx.stroke();
+  if (r.type === 'avenida' && !isDraft) { ctx.setLineDash([8, 8]); ctx.strokeStyle = 'rgba(255,230,150,0.8)'; ctx.lineWidth = 1.5; path(ctx, r.pts, false); ctx.stroke(); ctx.setLineDash([]); }
+  if (isDraft) for (const q of r.pts) { const [a, b] = sc(...q); ctx.fillStyle = '#2f5fd0'; ctx.beginPath(); ctx.arc(a, b, 5, 0, Math.PI * 2); ctx.fill(); }
+}
+function status() {
+  const c = S.pieces.centro, p = S.pieces.parque, dc = def('centro'), dp = def('parque');
+  let t = `Cada cuadrado es una manzana con su calle (${PASO.toFixed(0)} m). `;
+  if (dc && dp) {
+    // de la Plaza Independencia (celda 0,0 del centro real = su centro) a la Plaza Moreno y al dique
+    const plaza = [c.x - dc.celda[0] + 0.5, c.y - dc.celda[1] + 0.5];
+    const mor = [p.x - dp.celda[0] - 1.5, p.y - dp.celda[1] - 3.5], dique = [p.x - dp.celda[0] - 0.5, p.y - dp.celda[1] - 10.5];
+    const f = (q) => { const m = Math.hypot(q[0] - plaza[0], q[1] - plaza[1]) * PASO; return `${Math.round(m)} m (${Math.round(m / RUN)} s corriendo)`; };
+    t += `Plaza Independencia → Plaza Moreno: ${f(mor)} · → dique: ${f(dique)}.`;
+  }
+  t += { mover: ' Arrastrá una pieza: se imanta a las manzanas.', avenida: ' Tocá esquinas para trazar la avenida; tocá la última otra vez para terminar.', calle: ' Tocá esquinas para trazar la calle; tocá la última otra vez para terminar.', manzana: ' Tocá una manzana para volverla plaza (y otra vez para volverla manzana).', borrar: ' Tocá una calle o avenida nueva para borrarla.' }[tool];
+  info.textContent = t;
+}
+
+// ---------------------------------------------------------------- guardar / deshacer
+let saveT = 0;
+function changed() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* sin almacenamiento */ }
+  if (DEV) { clearTimeout(saveT); saveT = setTimeout(() => fetch('/api/constructor', { method: 'POST', body: JSON.stringify(S) }).catch(() => {}), 600); }
+  draw();
+}
+const snapshot = () => { undoStack.push(JSON.stringify(S)); if (undoStack.length > 100) undoStack.shift(); };
+function undo() {
+  if (draft?.pts.length) { draft.pts.pop(); if (!draft.pts.length) draft = null; syncFinish(); draw(); return; }
+  const s = undoStack.pop(); if (s) { S = JSON.parse(s); changed(); }
+}
+function toast(t) { const m = document.getElementById('msg'); m.textContent = t; m.style.display = 'block'; clearTimeout(m._t); m._t = setTimeout(() => (m.style.display = 'none'), 1800); }
+
+// ---------------------------------------------------------------- herramientas
+function setTool(t) {
+  if (draft) finishDraft();
+  tool = t; document.querySelectorAll('[data-tool]').forEach((b) => b.classList.toggle('on', b.dataset.tool === t)); sel = null; syncFinish(); draw();
+}
+function syncFinish() { document.getElementById('finish').disabled = !draft || draft.pts.length < 2; }
+function finishDraft() {
+  if (draft && draft.pts.length >= 2) { snapshot(); S.roads.push(draft); }
+  draft = null; syncFinish(); changed();
+}
+function tap(x, y) {
+  if (tool === 'avenida' || tool === 'calle') {
+    const q = [Math.round(x), Math.round(y)];               // imán: esquina más cercana
+    if (!draft) draft = { type: tool, pts: [] };
+    const last = draft.pts[draft.pts.length - 1];
+    if (last && last[0] === q[0] && last[1] === q[1]) { finishDraft(); return; }
+    draft.pts.push(q); syncFinish(); draw(); return;
+  }
+  if (tool === 'manzana') {
+    const k = `${Math.floor(x)},${Math.floor(y)}`; snapshot();
+    S.plazas = S.plazas.includes(k) ? S.plazas.filter((z) => z !== k) : [...S.plazas, k]; changed(); return;
+  }
+  if (tool === 'borrar') {
+    const tol = 12 / view.z;
+    for (let i = S.roads.length - 1; i >= 0; i--) {
+      const r = S.roads[i], hw = (TIPOS[r.type]?.w ?? 10) / 2 / PASO;
+      for (let k = 0; k + 1 < r.pts.length; k++) if (segDist(x, y, r.pts[k], r.pts[k + 1]) < tol + hw) { snapshot(); S.roads.splice(i, 1); changed(); toast('Borrada'); return; }
+    }
+    toast('Tocá una calle o avenida que hayas dibujado');
+  }
+}
+const hitPiece = (x, y) => [...defs].reverse().find((d) => inPoly(x, y, outline(d.id)))?.id;
+function overlaps(id) {
+  const mine = new Set(cellsOf(id));
+  return defs.some((d) => d.id !== id && cellsOf(d.id).some((k) => mine.has(k)));
+}
+
+// ---------------------------------------------------------------- puntero
+const ptrs = new Map(); let act = null;
+cv.addEventListener('pointerdown', (e) => {
+  try { cv.setPointerCapture(e.pointerId); } catch { /* nada */ }
+  const r = cv.getBoundingClientRect(), sx = e.clientX - r.left, sy = e.clientY - r.top;
+  ptrs.set(e.pointerId, [sx, sy]);
+  if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; act = { kind: 'pinch', d: Math.hypot(a[0] - b[0], a[1] - b[1]), z: view.z, mid: wd((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) }; return; }
+  const [x, y] = wd(sx, sy);
+  act = { kind: 'pan', sx, sy, cx: view.cx, cy: view.cy, moved: false };
+  if (tool === 'mover') {
+    const id = hitPiece(x, y);
+    if (id) { snapshot(); sel = id; const p = S.pieces[id]; act = { kind: 'piece', id, gx: x - p.x, gy: y - p.y, from: { ...p }, sx, sy, moved: false }; draw(); }
+  }
+});
+cv.addEventListener('pointermove', (e) => {
+  if (!ptrs.has(e.pointerId)) return;
+  const r = cv.getBoundingClientRect(), sx = e.clientX - r.left, sy = e.clientY - r.top;
+  ptrs.set(e.pointerId, [sx, sy]);
+  if (!act) return;
+  if (act.kind === 'pinch' && ptrs.size === 2) {
+    const [a, b] = [...ptrs.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    view.z = Math.max(4, Math.min(160, (act.z * d) / act.d));
+    const m = wd((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); view.cx += act.mid[0] - m[0]; view.cy += act.mid[1] - m[1]; draw(); return;
+  }
+  const [x, y] = wd(sx, sy);
+  if (act.kind === 'pan') {
+    if (Math.hypot(sx - act.sx, sy - act.sy) > 6) act.moved = true;
+    if (act.moved) { view.cx = act.cx - (sx - act.sx) / view.z; view.cy = act.cy + (sy - act.sy) / view.z; draw(); }
+  } else if (act.kind === 'piece') {
+    if (Math.hypot(sx - act.sx, sy - act.sy) > 4) act.moved = true;
+    const p = S.pieces[act.id], nx = Math.round(x - act.gx), ny = Math.round(y - act.gy);   // imán: de a manzanas enteras
+    if (nx !== p.x || ny !== p.y) { p.x = nx; p.y = ny; draw(); }
+  }
+});
+function up(e) {
+  if (!ptrs.has(e.pointerId)) return;
+  const pos = ptrs.get(e.pointerId); ptrs.delete(e.pointerId);
+  if (!act) return;
+  if (act.kind === 'pinch') { act = null; return; }
+  if (act.kind === 'pan' && !act.moved) { const [x, y] = wd(pos[0], pos[1]); if (tool === 'mover') { sel = null; draw(); } else tap(x, y); }
+  if (act.kind === 'piece') {
+    if (!act.moved) undoStack.pop();
+    else if (overlaps(act.id)) { Object.assign(S.pieces[act.id], act.from); undoStack.pop(); toast('Ahí no entra: se pisa con otra pieza'); }
+    changed();
+  }
+  act = null;
+}
+cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+cv.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  const r = cv.getBoundingClientRect(), sx = e.clientX - r.left, sy = e.clientY - r.top, b = wd(sx, sy);
+  view.z = Math.max(4, Math.min(160, view.z * Math.exp(-e.deltaY * 0.0015)));
+  const a = wd(sx, sy); view.cx += b[0] - a[0]; view.cy += b[1] - a[1]; draw();
+}, { passive: false });
+addEventListener('keydown', (e) => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 'z') { e.preventDefault(); undo(); }
+  else if (e.key === 'Enter') finishDraft();
+  else if (e.key === 'Escape') { draft = null; syncFinish(); draw(); }
+});
+
+// ---------------------------------------------------------------- barra
+document.querySelectorAll('[data-tool]').forEach((b) => b.addEventListener('click', () => setTool(b.dataset.tool)));
+document.getElementById('finish').addEventListener('click', finishDraft);
+document.getElementById('undo').addEventListener('click', undo);
+document.getElementById('fit').addEventListener('click', fit);
+document.getElementById('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(JSON.stringify(S)); toast('Diseño copiado: pegalo en el chat'); }
+  catch { prompt('Copiá este texto:', JSON.stringify(S)); }
+});
+document.getElementById('reset').addEventListener('click', () => {
+  if (!confirm('¿Empezar de nuevo? (podés deshacer)')) return; snapshot(); S = fresh(); changed(); fit();
+});
+function fit() {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const d of defs) for (const [x, y] of outline(d.id)) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); }
+  const W = cv.width / dpr, H = cv.height / dpr;
+  view.cx = (x0 + x1) / 2; view.cy = (y0 + y1) / 2; view.z = Math.min(W / (x1 - x0 + 4), H / (y1 - y0 + 3)); draw();
+}
+function resize() { dpr = Math.min(devicePixelRatio || 1, 2); const r = cv.getBoundingClientRect(); cv.width = r.width * dpr; cv.height = r.height * dpr; draw(); }
+addEventListener('resize', resize);
+
+async function init() {
+  const j = await (await fetch('data/constructor/piezas.json')).json();
+  defs = j.piezas; PASO = j.paso;
+  for (const d of defs) { const im = new Image(); im.onload = draw; im.src = `data/constructor/${d.img}`; imgs[d.id] = im; }
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { /* nada */ }
+  S = saved?.pieces ? saved : fresh();
+  const base = fresh(); for (const d of defs) if (!S.pieces[d.id]) S.pieces[d.id] = base.pieces[d.id];
+  S.plazas ||= []; S.roads ||= [];
+  resize(); fit();
+  window.__cons = { get S() { return S; }, view, draw, tap, setTool, finishDraft, cellsOf };
+}
+init().catch((e) => { info.textContent = 'Error: ' + e.message; console.error(e); });
