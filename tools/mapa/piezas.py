@@ -21,7 +21,12 @@ PIEZAS = [
     dict(id="movediza", nombre="La Movediza", r=[-1960, -1380, 2940, 3520], nota="cerro con la réplica y el parque lítico"),
     dict(id="estacion", nombre="Estación de tren", r=[640, 1110, 1580, 1960], nota="edificio de la estación y las vías"),
     dict(id="cerrito", nombre="Parque El Cerrito", r=[740, 1310, -1260, -680], nota="cerro con parque"),
+    dict(id="origen", nombre="Parque El Origen", r=[1240, 1770, -2010, -1500], nota="parque en las lomas al sureste"),
+    dict(id="cavas", nombre="Las Cavas (Dos Huecos)", r=[-20, 420, -3420, -2960], nota="canteras viejas con agua"),
 ]
+# zona: "ciudad" va entre el relleno de cuadras; "afuera" va en el campo / las sierras, unida por un camino
+AFUERA = {"movediza", "cavas", "calvario"}
+for p in PIEZAS: p["zona"] = "afuera" if p["id"] in AFUERA else "ciudad"
 
 meta = json.load(open(os.path.join(ROOT, "public", "data", "terreno", "altura.json")))
 H = np.fromfile(os.path.join(ROOT, "public", "data", "terreno", "altura.bin"), np.uint16).reshape(meta["ny"], meta["nx"]).astype(np.float32) / 10 + meta["min"]
@@ -99,7 +104,7 @@ for k, r in enumerate(rows):
         n = PIEZAS.index(p) + 1
         d.text((x, y), f"{n}. {p['nombre']}", fill=(20, 20, 20), font=F)
         d.text((x, y + 32), f"{p['r'][1]-p['r'][0]} x {p['r'][3]-p['r'][2]} m · desnivel {round(b-a)} m", fill=(70, 70, 70), font=Fs)
-        d.text((x, y + 56), p["nota"], fill=(110, 110, 110), font=Fs)
+        d.text((x, y + 56), ("AFUERA · " if p["zona"] == "afuera" else "") + p["nota"], fill=(150, 80, 40) if p["zona"] == "afuera" else (110, 110, 110), font=Fs)
         sheet.paste(im, (x, y + lab)); d.rectangle([x, y + lab, x + im.width - 1, y + lab + im.height - 1], outline=(40, 40, 40), width=2)
         x += colw((p, im)) + pad
     y += rh[k]

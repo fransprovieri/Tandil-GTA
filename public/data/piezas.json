@@ -12,6 +12,7 @@
     310
    ],
    "nota": "ya está armada en el juego",
+   "zona": "ciudad",
    "ancho": 660,
    "alto": 620,
    "alturaMin": 191,
@@ -27,6 +28,7 @@
     -460
    ],
    "nota": "la manzana de la plaza y las de alrededor",
+   "zona": "ciudad",
    "ancho": 270,
    "alto": 270,
    "alturaMin": 193,
@@ -42,6 +44,7 @@
     -650
    ],
    "nota": "Portada, Castillo, cerro, dique y lago",
+   "zona": "ciudad",
    "ancho": 940,
    "alto": 1750,
    "alturaMin": 144,
@@ -57,6 +60,7 @@
     900
    ],
    "nota": "cerro con el vía crucis y la cruz",
+   "zona": "afuera",
    "ancho": 480,
    "alto": 470,
    "alturaMin": 204,
@@ -72,6 +76,7 @@
     3520
    ],
    "nota": "cerro con la réplica y el parque lítico",
+   "zona": "afuera",
    "ancho": 580,
    "alto": 580,
    "alturaMin": 223,
@@ -87,6 +92,7 @@
     1960
    ],
    "nota": "edificio de la estación y las vías",
+   "zona": "ciudad",
    "ancho": 470,
    "alto": 380,
    "alturaMin": 175,
@@ -102,10 +108,43 @@
     -680
    ],
    "nota": "cerro con parque",
+   "zona": "ciudad",
    "ancho": 570,
    "alto": 580,
    "alturaMin": 185,
    "alturaMax": 220
+  },
+  {
+   "id": "origen",
+   "nombre": "Parque El Origen",
+   "r": [
+    1240,
+    1770,
+    -2010,
+    -1500
+   ],
+   "nota": "parque en las lomas al sureste",
+   "zona": "ciudad",
+   "ancho": 530,
+   "alto": 510,
+   "alturaMin": 200,
+   "alturaMax": 235
+  },
+  {
+   "id": "cavas",
+   "nombre": "Las Cavas (Dos Huecos)",
+   "r": [
+    -20,
+    420,
+    -3420,
+    -2960
+   ],
+   "nota": "canteras viejas con agua",
+   "zona": "afuera",
+   "ancho": 440,
+   "alto": 460,
+   "alturaMin": 216,
+   "alturaMax": 290
   }
  ]
 }
