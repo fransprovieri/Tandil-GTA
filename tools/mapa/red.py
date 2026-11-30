@@ -187,11 +187,20 @@ for P in faces:
             t = tipo_en(x, y); votos[t] = votos.get(t, 0) + 1
             if sum(votos.values()) >= 9: break
     t = max(votos, key=votos.get) if votos else ("tierra", None)
-    caras.append(dict(tipo=t[0], zona=t[1], pts=[[round(a, 4), round(b, 4)] for a, b in P]))
+    # un punto de adentro de la manzana: el editor lo usa como "marca" del tipo (sobrevive a los cambios de calles)
+    pin = None
+    for _ in range(200):
+        x, y = random.uniform(min(xs), max(xs)), random.uniform(min(ys), max(ys))
+        if inpoly(x, y, P) and tipo_en(x, y) == t: pin = [round(x, 4), round(y, 4)]; break
+    caras.append(dict(tipo=t[0], zona=t[1], pts=[[round(a, 4), round(b, 4)] for a, b in P], marca=pin))
 
 os.makedirs(os.path.join(ROOT, "public", "data", "red"), exist_ok=True)
 json.dump(dict(paso=PASO, nota="unidades: manzanas (celdas) del constructor", esquinas=[[round(a, 4), round(b, 4)] for a, b in nodes],
-               tramos=[[u, v, w, c] for (u, v), (w, c) in edges.items()], manzanas=caras),
+               tramos=[[u, v, w, c] for (u, v), (w, c) in edges.items()], manzanas=caras,
+               deco=dict(agua=[G(k, a) for k in off for a in vec[k]["agua"]], edificios=[G(k, e) for k in off for e in vec[k]["edificios"]],
+                         senderos=[G(k, x["pts"]) for k in off for x in vec[k]["senderos"]], vias=[G(k, g) for k in off for g in vec[k]["vias"]],
+                         diques=[G(k, g) for k in off for g in vec[k]["diques"]],
+                         nombres=[dict(t=defs[k]["nombre"], p=[sum(p[0] for p in o) / len(o), sum(p[1] for p in o) / len(o)]) for k, o in outlines.items()])),
           open(os.path.join(ROOT, "public", "data", "red", "red.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 
 # ---------------------------------------------------------------- 4) dibujo estilo mapa de GTA

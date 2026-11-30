@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>Mapa de Tandil</title>
+    <style>
+      :root { --panel: #fffdf8; --ink: #222; --line: #d8d2c4; --acc: #2f5fd0; }
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #cde2a0; color: var(--ink); font: 14px/1.35 system-ui, -apple-system, sans-serif; }
+      #wrap { position: fixed; inset: 0; display: flex; flex-direction: column; }
+      #bar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px; background: var(--panel); border-bottom: 1px solid var(--line); }
+      #bar .sep { width: 1px; height: 26px; background: var(--line); margin: 0 3px; }
+      button, select { font: inherit; padding: 8px 12px; border: 1px solid var(--line); background: #fff; border-radius: 9px; color: var(--ink); cursor: pointer; touch-action: manipulation; }
+      button.on { background: var(--acc); color: #fff; border-color: var(--acc); }
+      button:disabled { opacity: 0.4; }
+      #stage { flex: 1; position: relative; min-height: 0; }
+      #cv { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
+      #info { position: absolute; left: 10px; bottom: 10px; background: #fffdf8ee; border-radius: 10px; padding: 8px 12px; max-width: min(560px, 80vw); font-size: 13px; color: #333; pointer-events: none; }
+      #msg { position: fixed; left: 50%; top: 70px; transform: translateX(-50%); background: #222e; color: #fff; padding: 8px 14px; border-radius: 8px; display: none; }
+    </style>
+  </head>
+  <body>
+    <div id="wrap">
+      <div id="bar">
+        <button data-tool="mover" class="on">✋ Mover / curvar</button>
+        <button data-tool="calle">✏️ Calle nueva</button>
+        <select id="anchoSel"><option value="6">Camino (6 m)</option><option value="10" selected>Calle (10 m)</option><option value="22">Avenida (22 m)</option></select>
+        <button data-tool="ancho">↔ Cambiar ancho</button>
+        <button data-tool="borrar">🗑 Borrar tramo</button>
+        <span class="sep"></span>
+        <button data-tool="tipo">🎨 Tipo de manzana</button>
+        <select id="tipoSel">
+          <option value="manzana:centro">Manzana · centro</option><option value="manzana:barrio" selected>Manzana · barrio</option>
+          <option value="manzana:afueras">Manzana · afueras</option><option value="parque">Parque / plaza</option>
+          <option value="agua">Agua</option><option value="campo">Campo</option><option value="sierra">Sierra</option><option value="tierra">Pasto</option>
+        </select>
+        <button id="finish" disabled>Terminar</button>
+        <span class="sep"></span>
+        <button id="undo">↶ Deshacer</button>
+        <button id="fit">⤢ Ver todo</button>
+        <button id="copy">Copiar</button>
+        <button id="reset">Volver al original</button>
+      </div>
+      <div id="stage"><canvas id="cv"></canvas><div id="info"></div></div>
+    </div>
+    <div id="msg"></div>
+    <script type="module" src="/src/red.js"></script>
+  </body>
+</html>
