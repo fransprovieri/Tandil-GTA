@@ -45,7 +45,8 @@ let terrain, player, rig, input, phys, mode = 'play', places = [];
   if (u.has('h')) W.heightScale = Number(u.get('h'));
   if (u.has('centro')) W.centerRadius = Number(u.get('centro'));
   if (u.has('cs')) W.centerScale = Number(u.get('cs'));
-  if (u.get('real') === '1') { W.axes = null; W.scale = 1; W.heightScale = 1; W.centerScale = 1; }
+  if (u.get('real') === '1') { W.uniform = 1; W.cuts = {}; W.heightScale = 1; }
+  if (u.has('k')) W.uniform = Number(u.get('k'));
   if (u.has('sur')) W.axes = { ...W.axes, vNeg: [[300, 0.8], [600, Number(u.get('sur'))], [1e9, 0.5]] };
 }
 
@@ -88,7 +89,7 @@ async function init() {
   rig = createCameraRig(camera, phys, cfg);
   phys.world.step(); player.sync();
   const W = cfg.terrain.warp;
-  help.textContent = `achique por lados · sur x${W.axes?.vNeg?.[1]?.[1] ?? '-'} hasta Plaza Moreno · altura x${W.heightScale} — WASD / joystick: caminar · Shift: correr · V: vista libre · M: mapa · ` + places.map((p, i) => `${i + 1} ${p.nombre.replace('Dique Ingeniero Pedro Picandet Dubost', 'Dique').replace('Portada del Parque Independencia', 'Portada').replace('Réplica de la Piedra ', '')}`).join(' · ');
+  help.textContent = `escala x${W.uniform} con cortes · altura x${W.heightScale} — WASD / joystick: caminar · Shift: correr · V: vista libre · M: mapa · ` + places.map((p, i) => `${i + 1} ${p.nombre.replace('Dique Ingeniero Pedro Picandet Dubost', 'Dique').replace('Portada del Parque Independencia', 'Portada').replace('Réplica de la Piedra ', '')}`).join(' · ');
   window.__terreno = { scene, camera, renderer, terrain, player, phys, places, go, mapView, orbit };
 }
 function go(i) {

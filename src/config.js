@@ -852,14 +852,13 @@ const cfg = {
   // ---------------------------------------------------------------------------
   terrain: {
     exaggeration: 1.0,        // multiplica la altura (1 = real; 1.3 = lomas más marcadas)
-    // achique del mapa por lados (por los ejes de la cuadrícula: las calles quedan derechas). axes: para cada lado
-    // (u = a lo largo de Pinto, v = a lo largo de Chacabuco; Neg = hacia el parque/sur y el Calvario/oeste) tramos
-    // [hasta cuántos m reales desde la plaza, factor]; el último vale para todo lo que sigue. El centro (centerHalf x
-    // centerHalfV m reales, la zona del mapa) queda plano. Altura x heightScale. Los objetos no cambian de tamaño.
-    // Sur: el centro al 80 %, las 3 cuadras hasta la Plaza Moreno muy apretadas (x0,2) y el parque y el lago x0,5.
-    warp: { centerHalf: 320, centerHalfV: 300, heightScale: 0.7, blend: 200,
-      axes: { uPos: [[320, 0.8], [1e9, 0.45]], uNeg: [[320, 0.8], [1e9, 0.45]], vPos: [[300, 0.8], [1e9, 0.45]],
-        vNeg: [[300, 0.8], [600, 0.2], [1e9, 0.5]] } },
+    // achique del mapa: todo x uniform (las manzanas quedan cuadradas, como en el juego a escala real pero más chicas)
+    // y franjas enteras de ciudad repetida que se SACAN (cuts), como doblar el mapa, para acercar los lugares sin
+    // deformar las cuadras. cuts por lado de la cuadrícula (u = a lo largo de Pinto, v = de Chacabuco; Neg = sur/oeste):
+    // [desde, hasta] en m reales desde la plaza. El centro (centerHalf x centerHalfV m reales) queda plano.
+    // Sur: 2 cuadras entre el centro y la Plaza Moreno · Oeste: 5 cuadras hacia el Calvario · Norte: 9 hacia la estación.
+    warp: { uniform: 0.7, heightScale: 0.85, cutScale: 0.04, centerHalf: 320, centerHalfV: 300, blend: 200,
+      cuts: { vNeg: [[330, 530]], uNeg: [[400, 900]], vPos: [[400, 1300]] } },
     chunk: 32,                // celdas por bloque (32 x 4 m = 128 m)
     // detalle por distancia: [hasta cuántos m, cada cuántas celdas un punto]; más allá del último no se dibuja
     lod: [[220, 1], [480, 2], [900, 4], [1600, 8]],

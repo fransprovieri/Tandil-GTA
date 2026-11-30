@@ -37,9 +37,21 @@ export function createTerrain(data, cfg, scene, phys) {
   // Chacabuco; Pos/Neg = hacia cada lado de la plaza) una lista de tramos [hasta cuántos m reales, factor]. El último
   // tramo vale hasta el infinito. Así cada lado se achica distinto (p. ej. las 3 cuadras entre el centro y la Plaza
   // Moreno muy apretadas) y toda calle de la cuadrícula sigue derecha.
+  // Modo "escala pareja + cortes" (W.uniform): todo x uniform (las manzanas siguen cuadradas) y franjas enteras de
+  // ciudad que se sacan (W.cuts: { uPos/uNeg/vPos/vNeg: [[desde, hasta] m reales] }), como doblar el mapa. Cada corte
+  // queda como una franja finita (cutScale) para que el relieve empalme sin escalón.
   const SC = W.centerScale ?? 1, S = W.scale ?? 1;
+  const fromCuts = (list) => {
+    const out = [], K = W.uniform, CK = W.cutScale ?? 0.04;
+    let at = 0;
+    for (const [c0, c1] of [...(list || [])].sort((x, y) => x[0] - y[0])) { if (c0 > at) out.push([c0, K]); out.push([c1, CK]); at = c1; }
+    out.push([1e9, K]); return out;
+  };
   const def = [[W.centerHalf ?? 320, SC], [1e9, S]];
-  const prof = { uPos: W.axes?.uPos || def, uNeg: W.axes?.uNeg || def, vPos: W.axes?.vPos || def, vNeg: W.axes?.vNeg || def };
+  const prof = W.uniform ? { uPos: fromCuts(W.cuts?.uPos), uNeg: fromCuts(W.cuts?.uNeg), vPos: fromCuts(W.cuts?.vPos), vNeg: fromCuts(W.cuts?.vNeg) }
+    : { uPos: W.axes?.uPos || def, uNeg: W.axes?.uNeg || def, vPos: W.axes?.vPos || def, vNeg: W.axes?.vNeg || def };
+  // ¿un punto real (u o v) cae dentro de un corte de ese eje?
+  const inCut = (t, pos, neg) => (t >= 0 ? (W.cuts?.[pos] || []).some(([a, b]) => t > a && t < b) : (W.cuts?.[neg] || []).some(([a, b]) => -t > a && -t < b));
   const F = (r, pr) => { let g = 0, prev = 0; for (const [to, k] of pr) { if (r <= to) return g + (r - prev) * k; g += (to - prev) * k; prev = to; } return g; };
   const Finv = (g, pr) => { let acc = 0, prev = 0; for (const [to, k] of pr) { const seg = (to - prev) * k; if (g <= acc + seg) return prev + (g - acc) / k; acc += seg; prev = to; } return prev; };
   const ga = data.gridAngle || 0, ca = Math.cos(ga), sa = Math.sin(ga);
@@ -50,13 +62,45 @@ export function createTerrain(data, cfg, scene, phys) {
   // centro plano: rectángulo de la zona del mapa (centerHalf x centerHalfV reales) pasado al juego
   const CU = W.centerHalf ?? 320, CV = W.centerHalfV ?? 300;
   const flatBox = [fu(-CU), fu(CU), fv(-CV), fv(CV)];
+  // corte que contiene la coordenada real t: [borde cercano, borde lejano (con signo), t suave 0..1] o null
+  const cutOf = (t, pos, neg) => {
+    if (!W.uniform || !W.cuts) return null;
+    const s = t >= 0 ? 1 : -1, a = Math.abs(t);
+    for (const [c0, c1] of W.cuts[s > 0 ? pos : neg] || []) if (a > c0 && a < c1) return [s * c0, s * c1, THREE.MathUtils.smoothstep(a, c0, c1)];
+    return null;
+  };
   // altura del juego en un punto del juego: el centro plano (altura 0, como el mapa de la plaza) y afuera la real
   // achicada, con una franja de transición de `blend` m
   const height = (gx, gy) => {
-    const [x, y] = toReal(gx, gy), U = gx * ca + gy * sa, V = -gx * sa + gy * ca;
+    const U = gx * ca + gy * sa, V = -gx * sa + gy * ca;
     const d = Math.max(flatBox[0] - U, U - flatBox[1], flatBox[2] - V, V - flatBox[3]);   // m fuera del rectángulo del centro
     const f = THREE.MathUtils.smoothstep(d, -20, -20 + BL);
-    return realH(x, y) * SV * ex * f;
+    if (f <= 0) return 0;
+    // dentro de un corte el relieve real (cientos de m apretados en pocos) haría lomos: se pasa suave de un borde al otro
+    const u = fui(U), v = fvi(V), cu = cutOf(u, 'uPos', 'uNeg'), cv = cutOf(v, 'vPos', 'vNeg');
+    const hr = (a, b) => realH(a * ca - b * sa, a * sa + b * ca);
+    let h;
+    if (!cu && !cv) h = hr(u, v);
+    else if (cu && !cv) h = hr(cu[0], v) * (1 - cu[2]) + hr(cu[1], v) * cu[2];
+    else if (!cu && cv) h = hr(u, cv[0]) * (1 - cv[2]) + hr(u, cv[1]) * cv[2];
+    else h = (hr(cu[0], cv[0]) * (1 - cu[2]) + hr(cu[1], cv[0]) * cu[2]) * (1 - cv[2]) + (hr(cu[0], cv[1]) * (1 - cu[2]) + hr(cu[1], cv[1]) * cu[2]) * cv[2];
+    // el desnivel que había en la franja sacada quedaría como escalón: se reparte en `cutBlend` m a cada lado
+    const CB = W.cutBlend ?? 120;
+    const corr = (G, t, pos, neg, fwd, inside, hAt) => {
+      if (!W.uniform || !W.cuts) return 0;
+      const s = G >= 0 ? 1 : -1, list = W.cuts[s > 0 ? pos : neg] || [], aG = Math.abs(G);
+      let c = 0;
+      for (const [c0, c1] of list) {
+        const g0 = Math.abs(fwd(s * c0)), g1 = Math.abs(fwd(s * c1)), d = aG - (g0 + g1) / 2;
+        if (Math.abs(d) > CB + (g1 - g0)) continue;
+        const D = hAt(s * c1) - hAt(s * c0), S = THREE.MathUtils.smoothstep(d, -CB, CB);
+        const t0 = aG <= g0 ? 0 : aG >= g1 ? 1 : (inside && inside[0] === s * c0 ? inside[2] : 0);
+        c += D * (S - t0);
+      }
+      return c;
+    };
+    h += corr(U, u, 'uPos', 'uNeg', fu, cu, (a) => hr(a, v)) + corr(V, v, 'vPos', 'vNeg', fv, cv, (b) => hr(u, b));
+    return h * SV * ex * f;
   };
   // grilla del juego: el recuadro real pasado al juego
   let gx0 = Infinity, gy0 = Infinity, gx1 = -Infinity, gy1 = -Infinity;
@@ -152,6 +196,12 @@ export function createTerrain(data, cfg, scene, phys) {
       const w = s.ancho / 2, kind = s.ancho >= 4 ? 0 : 1;
       for (let k = 0; k + 1 < s.pts.length; k++) {
         const a = s.pts[k], b = s.pts[k + 1], L = G.dist(a, b); if (L < 0.1) continue;
+        if (W.uniform && W.cuts) { // tramo dentro de una franja sacada y paralelo a ella: la calle desaparece con la franja
+          const r0 = s0.pts[k], r1 = s0.pts[k + 1], u0 = r0[0] * ca + r0[1] * sa, u1 = r1[0] * ca + r1[1] * sa, v0 = -r0[0] * sa + r0[1] * ca, v1 = -r1[0] * sa + r1[1] * ca;
+          const Lr = Math.hypot(u1 - u0, v1 - v0) || 1;
+          if (inCut(v0, 'vPos', 'vNeg') && inCut(v1, 'vPos', 'vNeg') && Math.abs(v1 - v0) < 0.5 * Lr) continue;
+          if (inCut(u0, 'uPos', 'uNeg') && inCut(u1, 'uPos', 'uNeg') && Math.abs(u1 - u0) < 0.5 * Lr) continue;
+        }
         const d = G.norm(G.sub(b, a)), nn = G.left(d), m = Math.max(1, Math.ceil(L / 3));
         for (let t = 0; t < m; t++) {
           const p0 = G.lerp2(a, b, t / m), p1 = G.lerp2(a, b, (t + 1) / m), mid = G.lerp2(p0, p1, 0.5);
