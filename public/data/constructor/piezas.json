@@ -12,6 +12,8 @@
    ],
    "ancho": 6,
    "alto": 5,
+   "version": 1,
+   "celdaAntes": null,
    "real_m": [
     818,
     747
@@ -46,6 +48,8 @@
    ],
    "ancho": 7,
    "alto": 14,
+   "version": 1,
+   "celdaAntes": null,
    "real_m": [
     957,
     1900
@@ -144,6 +148,8 @@
    ],
    "ancho": 5,
    "alto": 3,
+   "version": 1,
+   "celdaAntes": null,
    "real_m": [
     661,
     451
@@ -194,6 +200,8 @@
    ],
    "ancho": 8,
    "alto": 1,
+   "version": 1,
+   "celdaAntes": null,
    "real_m": [
     1172,
     154
@@ -221,16 +229,21 @@
   {
    "id": "cerrito",
    "nombre": "Parque El Cerrito",
-   "nota": "cerro del Libertador; Av. Avellaneda, Fugl, Santamarina, J. Hernández",
+   "nota": "núcleo del cerro del Libertador (3x3)",
    "celda": [
+    6,
+    -8
+   ],
+   "ancho": 3,
+   "alto": 3,
+   "version": 2,
+   "celdaAntes": [
     5,
     -8
    ],
-   "ancho": 5,
-   "alto": 4,
    "real_m": [
-    726,
-    584
+    424,
+    433
    ],
    "contorno": [
     [
@@ -238,16 +251,16 @@
      0.0
     ],
     [
-     5.0,
+     3.0,
      0.0
     ],
     [
-     5.0,
-     4.0
+     3.0,
+     3.0
     ],
     [
      0.0,
-     4.0
+     3.0
     ]
    ],
    "img": "cerrito.png"
@@ -255,52 +268,33 @@
   {
    "id": "origen",
    "nombre": "Parque del Origen",
-   "nota": "anfiteatro en la loma; desde Larrea y Martín Fierro",
+   "nota": "núcleo: anfiteatro y loma (3x3)",
    "celda": [
+    9,
+    -13
+   ],
+   "ancho": 3,
+   "alto": 3,
+   "version": 2,
+   "celdaAntes": [
     8,
     -15
    ],
-   "ancho": 5,
-   "alto": 5,
    "real_m": [
-    730,
-    730
+    433,
+    437
    ],
    "contorno": [
     [
      0.0,
-     5.0
-    ],
-    [
-     3.0,
-     5.0
-    ],
-    [
-     3.0,
-     4.317
-    ],
-    [
-     3.635,
-     4.0
-    ],
-    [
-     4.344,
-     3.323
-    ],
-    [
-     5.0,
-     0.583
-    ],
-    [
-     2.701,
      0.0
     ],
     [
-     2.0,
-     0.515
+     3.0,
+     0.0
     ],
     [
-     1.0,
+     3.0,
      3.0
     ],
     [
@@ -320,6 +314,8 @@
    ],
    "ancho": 3,
    "alto": 2,
+   "version": 1,
+   "celdaAntes": null,
    "real_m": [
     442,
     289

@@ -118,10 +118,11 @@ PIEZAS = [
          poly=[(-1490, 813), (-1129, 813), (-1129, 365), (-1559, 365), (-1790, 435), (-1780, 600), (-1620, 665), (-1490, 665)]),
     dict(id="estacion", nombre="Estación de tren", local=True, nota="playa de vías entre Av. del Valle y Machado, de Alem a Moreno",
          poly=[(407, 1685), (1580, 1685), (1580, 1836), (407, 1836)]),
-    dict(id="cerrito", nombre="Parque El Cerrito", local=True, nota="cerro del Libertador; Av. Avellaneda, Fugl, Santamarina, J. Hernández",
-         poly=[(706, -1258), (1429, -1258), (1429, -672), (706, -672)]),
-    dict(id="origen", nombre="Parque del Origen", local=True, nota="anfiteatro en la loma; desde Larrea y Martín Fierro",
-         poly=[(1139, -1545), (1572, -1545), (1572, -1645), (1665, -1700), (1770, -1790), (1890, -2190), (1530, -2260), (1430, -2200), (1283, -1835), (1139, -1835)]),
+    # Cerrito y Origen: sólo el núcleo (el cerro con sus caminos), 3 x 3 manzanas; lo de alrededor es barrio común
+    dict(id="cerrito", nombre="Parque El Cerrito", local=True, version=2, antes=[5, -8], nota="núcleo del cerro del Libertador (3x3)",
+         poly=[(860, -1258), (1286, -1258), (1286, -824), (860, -824)]),
+    dict(id="origen", nombre="Parque del Origen", local=True, version=2, antes=[8, -15], nota="núcleo: anfiteatro y loma (3x3)",
+         poly=[(1285, -1983), (1718, -1983), (1718, -1545), (1285, -1545)]),
     dict(id="hospital", nombre="Hospital Ramón Santamarina", local=True, nota="hospital y Plaza José Santamarina; Arana, Pellegrini, 9 de Julio, Av. Colón",
          poly=[(266, 1251), (712, 1251), (712, 1540), (266, 1540)]),
 ]
@@ -156,6 +157,7 @@ for p in PIEZAS:
     out = Image.fromarray(im).convert("RGBA"); out.putalpha(mask)
     out.save(os.path.join(OUT, p["id"] + ".png"), optimize=True)
     defs.append(dict(id=p["id"], nombre=p["nombre"], nota=p.get("nota", ""), celda=[c0, r0], ancho=c1 - c0, alto=r1 - r0,
+                     version=p.get("version", 1), celdaAntes=p.get("antes"),
                      real_m=[round(max(us) - min(us)), round(max(vs) - min(vs))],
                      contorno=[[round(float(a) - c0, 3), round(float(b) - r0, 3)] for a, b in zip(cu, cv)], img=p["id"] + ".png"))
     print(p["id"], "celdas", c1 - c0, "x", r1 - r0, "desde", (c0, r0))

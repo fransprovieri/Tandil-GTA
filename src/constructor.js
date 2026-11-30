@@ -300,7 +300,12 @@ async function init() {
   let saved = null;
   try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { /* nada */ }
   S = saved?.pieces ? saved : fresh();
-  const base = fresh(); for (const d of defs) if (!S.pieces[d.id]) S.pieces[d.id] = base.pieces[d.id];
+  const base = fresh(); for (const d of defs) if (!S.pieces[d.id]) S.pieces[d.id] = { ...base.pieces[d.id], v: d.version || 1 };
+  // pieza recortada de nuevo (versión nueva): se corre lo que cambió su esquina, así queda donde la habías puesto
+  for (const d of defs) {
+    const p = S.pieces[d.id];
+    if ((p.v || 1) < (d.version || 1)) { if (d.celdaAntes) { p.x += d.celda[0] - d.celdaAntes[0]; p.y += d.celda[1] - d.celdaAntes[1]; } p.v = d.version; }
+  }
   S.plazas ||= []; S.manzanas ||= []; S.roads ||= []; S.order ||= defs.map((d) => d.id);
   for (const d of defs) if (!S.order.includes(d.id)) S.order.unshift(d.id);   // piezas nuevas: abajo de las que ya moviste
   resize(); fit();
