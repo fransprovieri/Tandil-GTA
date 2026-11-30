@@ -13,7 +13,9 @@ const RUN = 8.2;
 let defs = [], imgs = {}, S = null, undoStack = [], tool = 'mover', sel = null, draft = null;
 let view = { cx: -1, cy: -6, z: 30 }, dpr = 1;
 
-const fresh = () => ({ version: 1, pieces: Object.fromEntries(defs.map((d) => [d.id, { x: d.celda[0], y: d.celda[1] }])), roads: [], plazas: [] });
+const fresh = () => ({ version: 1, pieces: Object.fromEntries(defs.map((d) => [d.id, { x: d.celda[0], y: d.celda[1] }])), order: defs.map((d) => d.id), roads: [], plazas: [] });
+// piezas en orden de dibujo: la última que se movió queda arriba (tapa a las de abajo donde se pisan)
+const ordered = () => (S.order || defs.map((d) => d.id)).map(def).filter(Boolean);
 
 // ---------------------------------------------------------------- geometría
 const sc = (x, y) => [(x - view.cx) * view.z + cv.width / dpr / 2, cv.height / dpr / 2 - (y - view.cy) * view.z];
@@ -90,8 +92,8 @@ function draw() {
   for (const r of S.roads) { path(lx, r.pts, false); lx.lineCap = lx.lineJoin = 'round'; lx.lineWidth = ((TIPOS[r.type]?.w ?? 10) + W_CALLE) * view.z / PASO; lx.stroke(); }
   lx.globalCompositeOperation = 'source-over';
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(layer, 0, 0); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  // piezas
-  for (const d of defs) {
+  // piezas (la de arriba tapa a la de abajo donde se pisan)
+  for (const d of ordered()) {
     const p = S.pieces[d.id], im = imgs[d.id], [x0, y0] = sc(p.x, p.y + d.alto), [x1, y1] = sc(p.x + d.ancho, p.y);
     if (im?.complete) ctx.drawImage(im, x0, y0, x1 - x0, y1 - y0);
     path(ctx, outline(d.id), true); ctx.lineWidth = d.id === sel ? 3 : 1.5; ctx.strokeStyle = d.id === sel ? '#2f5fd0' : 'rgba(30,30,30,0.7)'; ctx.stroke();
@@ -188,7 +190,7 @@ function tap(x, y) {
     toast('Tocá una calle o avenida que hayas dibujado');
   }
 }
-const hitPiece = (x, y) => [...defs].reverse().find((d) => inPoly(x, y, outline(d.id)))?.id;
+const hitPiece = (x, y) => [...ordered()].reverse().find((d) => inPoly(x, y, outline(d.id)))?.id;
 function overlaps(id) {
   const mine = new Set(cellsOf(id));
   return defs.some((d) => d.id !== id && cellsOf(d.id).some((k) => mine.has(k)));
@@ -205,7 +207,7 @@ cv.addEventListener('pointerdown', (e) => {
   act = { kind: 'pan', sx, sy, cx: view.cx, cy: view.cy, moved: false };
   if (tool === 'mover') {
     const id = hitPiece(x, y);
-    if (id) { snapshot(); sel = id; const p = S.pieces[id]; act = { kind: 'piece', id, gx: x - p.x, gy: y - p.y, from: { ...p }, sx, sy, moved: false }; draw(); }
+    if (id) { snapshot(); sel = id; S.order = [...ordered().map((d) => d.id).filter((k) => k !== id), id]; const p = S.pieces[id]; act = { kind: 'piece', id, gx: x - p.x, gy: y - p.y, from: { ...p }, sx, sy, moved: false }; draw(); }
   }
 });
 cv.addEventListener('pointermove', (e) => {
@@ -236,7 +238,7 @@ function up(e) {
   if (act.kind === 'pan' && !act.moved) { const [x, y] = wd(pos[0], pos[1]); if (tool === 'mover') { sel = null; draw(); } else tap(x, y); }
   if (act.kind === 'piece') {
     if (!act.moved) undoStack.pop();
-    else if (overlaps(act.id)) { Object.assign(S.pieces[act.id], act.from); undoStack.pop(); toast('Ahí no entra: se pisa con otra pieza'); }
+    else if (overlaps(act.id)) toast(`${def(act.id).nombre} queda arriba donde se pisan`);
     changed();
   }
   act = null;
@@ -283,7 +285,7 @@ async function init() {
   try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { /* nada */ }
   S = saved?.pieces ? saved : fresh();
   const base = fresh(); for (const d of defs) if (!S.pieces[d.id]) S.pieces[d.id] = base.pieces[d.id];
-  S.plazas ||= []; S.roads ||= [];
+  S.plazas ||= []; S.roads ||= []; S.order ||= defs.map((d) => d.id);
   resize(); fit();
   window.__cons = { get S() { return S; }, view, draw, tap, setTool, finishDraft, cellsOf };
 }
