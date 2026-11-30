@@ -473,6 +473,16 @@ const cfg = {
       obelisco: 'models/blender/plaza/obelisco.glb',
     },
     statues: false,           // estatuas dentro de la plaza (apagadas: se ubican después)
+    // estatuas hechas en Blender (tools/blender/estatuas.py) en su lugar real: at = m del mapa, face = hacia dónde
+    // mira (vector en el mapa). Leones y perros en la esquina de Chacabuco frente a la Federación Patronal
+    // (se ve en la foto del perro parado). Las mujeres (mujer_cantaro, mujer_brazo, mujer_flores) están hechas
+    // pero sin ubicar todavía.
+    statueModels: [
+      { model: 'models/blender/estatuas/leon_echado.glb', at: [-125.6, 11.65], face: [0.434, -0.901] },
+      { model: 'models/blender/estatuas/leon_parado.glb', at: [-117.54, 15.67], face: [0.434, -0.901] },
+      { model: 'models/blender/estatuas/perro_sentado.glb', at: [-125.53, -1.16], face: [-0.895, -0.446] },
+      { model: 'models/blender/estatuas/perro_parado.glb', at: [-124.23, -3.86], face: [-0.895, -0.446] },
+    ],
     // vereda de la plaza: desde el cordón, franja de tierra (con arbolitos en la realidad)
     // y después la vereda ancha de losas de hormigón, igual que los caminos
     edge: {

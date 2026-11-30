@@ -211,6 +211,17 @@ export function buildPlaza(map, layout, cfg, mats) {
       og.add(object);
     }).catch((e) => console.warn('plaza: no se pudo cargar el obelisco', e?.message || e));
   }
+  // ---- estatuas de Blender en su lugar real (config.plaza.statueModels): chocan con su propia geometría ----
+  for (const st of PZ.statueModels || []) {
+    loadModel(st.model).then(({ object }) => {
+      const holder = new THREE.Group(); holder.name = 'estatua ' + st.model.split('/').pop();
+      holder.position.set(st.at[0], y0, -st.at[1]);
+      holder.rotation.y = Math.atan2(st.face[0], -st.face[1]);          // +Z del modelo (su frente) hacia 'face'
+      object.traverse((m) => { if (m.isMesh) { m.castShadow = true; m.receiveShadow = true; } });
+      holder.add(object); group.add(holder);
+      addLateTrimesh(modelCollider(holder, 0.2, 2.4));
+    }).catch((e) => console.warn('plaza: no se pudo cargar', st.model, e?.message || e));
+  }
   group.userData.update = (t) => updaters.forEach((u) => u(t));
 
   // ---- estatuas sobre pedestales a lo largo de los senderos ----
