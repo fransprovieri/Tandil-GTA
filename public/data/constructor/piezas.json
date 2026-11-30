@@ -123,6 +123,64 @@
     ]
    ],
    "img": "parque.png"
+  },
+  {
+   "id": "calvario",
+   "nombre": "Monte Calvario",
+   "celda": [
+    -12,
+    3
+   ],
+   "ancho": 3,
+   "alto": 4,
+   "contorno": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     3.0,
+     0.0
+    ],
+    [
+     3.0,
+     4.0
+    ],
+    [
+     0.0,
+     4.0
+    ]
+   ],
+   "img": "calvario.png"
+  },
+  {
+   "id": "estacion",
+   "nombre": "Estación de tren",
+   "celda": [
+    5,
+    11
+   ],
+   "ancho": 3,
+   "alto": 3,
+   "contorno": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     3.0,
+     0.0
+    ],
+    [
+     3.0,
+     3.0
+    ],
+    [
+     0.0,
+     3.0
+    ]
+   ],
+   "img": "estacion.png"
   }
  ],
  "nota": "celdas: x a lo largo de Pinto, y a lo largo de Chacabuco; celda (0,0) = manzana de la Plaza Independencia"

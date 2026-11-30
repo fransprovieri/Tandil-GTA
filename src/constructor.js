@@ -7,7 +7,7 @@ const cv = document.getElementById('cv'), ctx = cv.getContext('2d'), info = docu
 const KEY = 'tandil-constructor-v1', DEV = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 let PASO = 116.8;                                   // m por celda
 const W_CALLE = 10, TIPOS = { avenida: { w: 22, c: '#3f3b37' }, calle: { w: 10, c: '#55514b' } };
-const AREA = { x0: -14, x1: 14, y0: -22, y1: 10 };   // zona de la grilla (celdas)
+const AREA = { x0: -18, x1: 16, y0: -22, y1: 17 };   // zona de la grilla (celdas)
 const RUN = 8.2;
 
 let defs = [], imgs = {}, S = null, undoStack = [], tool = 'mover', sel = null, draft = null;
@@ -286,6 +286,7 @@ async function init() {
   S = saved?.pieces ? saved : fresh();
   const base = fresh(); for (const d of defs) if (!S.pieces[d.id]) S.pieces[d.id] = base.pieces[d.id];
   S.plazas ||= []; S.roads ||= []; S.order ||= defs.map((d) => d.id);
+  for (const d of defs) if (!S.order.includes(d.id)) S.order.unshift(d.id);   // piezas nuevas: abajo de las que ya moviste
   resize(); fit();
   window.__cons = { get S() { return S; }, view, draw, tap, setTool, finishDraft, cellsOf };
 }

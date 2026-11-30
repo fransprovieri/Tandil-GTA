@@ -41,6 +41,7 @@ def lines(axis, lo, hi, olo, ohi, force):
     cand = [(sum(x * w for x, w in c) / sum(w for x, w in c), sum(w for x, w in c)) for c in cl]
     cand = [c for c in cand if c[1] > 150 and lo <= c[0] <= hi]
     keep = sorted(force)
+    if not keep and cand: keep = [max(cand, key=lambda c: c[1])[0]]
     for x, w in sorted(cand, key=lambda c: -c[1]):     # las más largas primero; nada a menos de 110 m de otra
         if all(abs(x - k) >= 110 for k in keep): keep.append(x)
     keep.sort()
@@ -52,6 +53,8 @@ def lines(axis, lo, hi, olo, ohi, force):
     # extender a los dos lados
     while out[0] > lo - 2 * P: out.insert(0, out[0] - P)
     while out[-1] < hi + 2 * P: out.append(out[-1] + P)
+    while out[0] > -4000: out.insert(0, out[0] - P)
+    while out[-1] < 4000: out.append(out[-1] + P)
     return out
 U_IN = [-411.6, -267.5, -125.6, -8.9, 121.7, 264.7, 406.9]          # calles del centro (las del juego)
 V_IN = [-379.2, -236.9, -89.6, 78.4, 224.5, 367.8]
@@ -71,6 +74,7 @@ def from_cell(arr, z, c):
 # ---------------------------------------------------------------- render real (1 m/px) de una zona
 edificios = [[uv(xy(q)) for q in e["geometry"]] for e in osm if e.get("tags", {}).get("building") and "geometry" in e]
 edificios += [[uv(q) for q in b["poly"]] for b in mapj["buildings"]]
+rieles = [[uv(xy(q)) for q in e["geometry"]] for e in osm if e.get("tags", {}).get("railway") in ("rail", "siding", "yard", "spur") and "geometry" in e]
 def altura(u, v):
     x, y = u * CA - v * SA, u * SA + v * CA
     fi, fj = (x - meta["x0"]) / meta["cell"], (y - meta["y0"]) / meta["cell"]
@@ -97,6 +101,8 @@ def render_real(u0, u1, v0, v1):
         q = [Pp(a) for a in pts]
         if -60 < q[0][0] < W + 60 and -60 < q[0][1] < Hh + 60: d.polygon(q, fill=(226, 214, 196, 255), outline=(120, 110, 100, 255))
     for e in rasgos["diques"]: d.line([Pp(uv(q)) for q in e["pts"]], fill=(175, 60, 55, 255), width=5)
+    for g in rieles:
+        d.line([Pp(a) for a in g], fill=(70, 55, 45, 255), width=5); d.line([Pp(a) for a in g], fill=(185, 175, 160, 255), width=1)
     return np.asarray(img)
 
 # ---------------------------------------------------------------- piezas
@@ -107,18 +113,30 @@ PARQUE = [(-267.5, -524.3), (-125.6, -524.3), (-125.6, -673.3), (-267.5, -673.3)
 PIEZAS = [
     dict(id="centro", nombre="Centro y Plaza Independencia", poly=[(U_IN[0], V_IN[0]), (U_IN[-1], V_IN[0]), (U_IN[-1], V_IN[-1]), (U_IN[0], V_IN[-1])]),
     dict(id="parque", nombre="Plaza Moreno, Parque y Dique", poly=PARQUE),
+    dict(id="calvario", nombre="Monte Calvario", r=[-1720, -1240, 430, 900]),
+    dict(id="estacion", nombre="Estación de tren", r=[640, 1110, 1580, 1960]),
 ]
 defs = []
 for p in PIEZAS:
+    if "r" in p:   # pieza de otro barrio: sus calles definen su propia grilla; arranca donde caería en la del centro
+        u0_, u1_, v0_, v1_ = p["r"]
+        ULl = lines("u", u0_ - 300, u1_ + 300, v0_ - 300, v1_ + 300, []); VLl = lines("v", v0_ - 300, v1_ + 300, u0_ - 300, u1_ + 300, [])
+        iL = int(np.argmin(np.abs(np.asarray(ULl) - u0_))); jL = int(np.argmin(np.abs(np.asarray(VLl) - v0_)))
+        gc, gr = int(round(float(to_cell(UL, i0, np.array(ULl[iL]))))), int(round(float(to_cell(VL, j0, np.array(VLl[jL])))))
+        nx_, ny_ = max(1, round(float(to_cell(ULl, iL, np.array(u1_))))), max(1, round(float(to_cell(VLl, jL, np.array(v1_)))))
+        mu = (ULl, iL - gc); mv = (VLl, jL - gr)   # celda global = índice local - (iL - gc)
+        p["poly"] = [(float(from_cell(*mu, np.array(c))), float(from_cell(*mv, np.array(r_)))) for c, r_ in ((gc, gr), (gc + nx_, gr), (gc + nx_, gr + ny_), (gc, gr + ny_))]
+    else:
+        mu, mv = (UL, i0), (VL, j0)
     us, vs = [a for a, b in p["poly"]], [b for a, b in p["poly"]]
-    cu = to_cell(UL, i0, np.array(us)); cv = to_cell(VL, j0, np.array(vs))
+    cu = to_cell(*mu, np.array(us)); cv = to_cell(*mv, np.array(vs))
     c0, c1 = int(np.floor(cu.min() + 1e-6)), int(np.ceil(cu.max() - 1e-6)); r0, r1 = int(np.floor(cv.min() + 1e-6)), int(np.ceil(cv.max() - 1e-6))
-    ru0, ru1 = float(from_cell(UL, i0, np.array(c0))) - 40, float(from_cell(UL, i0, np.array(c1))) + 40
-    rv0, rv1 = float(from_cell(VL, j0, np.array(r0))) - 40, float(from_cell(VL, j0, np.array(r1))) + 40
+    ru0, ru1 = float(from_cell(*mu, np.array(c0))) - 40, float(from_cell(*mu, np.array(c1))) + 40
+    rv0, rv1 = float(from_cell(*mv, np.array(r0))) - 40, float(from_cell(*mv, np.array(r1))) + 40
     real = render_real(ru0, ru1, rv0, rv1)
     W, Hh = (c1 - c0) * PX, (r1 - r0) * PX
     gx = c0 + (np.arange(W) + 0.5) / PX; gy = r1 - (np.arange(Hh) + 0.5) / PX
-    U = from_cell(UL, i0, gx); V = from_cell(VL, j0, gy)
+    U = from_cell(*mu, gx); V = from_cell(*mv, gy)
     xi = np.clip((U - ru0).astype(int), 0, real.shape[1] - 1); yi = np.clip((rv1 - V).astype(int), 0, real.shape[0] - 1)
     im = real[yi[:, None], xi[None, :]]
     # fuera del contorno: transparente
