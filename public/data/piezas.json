@@ -1,0 +1,111 @@
+{
+ "gridAngle": 0.443,
+ "unidad": "m reales, ejes u (Pinto) y v (Chacabuco) desde la Plaza Independencia",
+ "piezas": [
+  {
+   "id": "centro",
+   "nombre": "Centro y Plaza Independencia",
+   "r": [
+    -330,
+    330,
+    -310,
+    310
+   ],
+   "nota": "ya está armada en el juego",
+   "ancho": 660,
+   "alto": 620,
+   "alturaMin": 191,
+   "alturaMax": 211
+  },
+  {
+   "id": "moreno",
+   "nombre": "Plaza Moreno",
+   "r": [
+    -330,
+    -60,
+    -730,
+    -460
+   ],
+   "nota": "la manzana de la plaza y las de alrededor",
+   "ancho": 270,
+   "alto": 270,
+   "alturaMin": 193,
+   "alturaMax": 209
+  },
+  {
+   "id": "parque",
+   "nombre": "Parque Independencia y Lago",
+   "r": [
+    -880,
+    60,
+    -2400,
+    -650
+   ],
+   "nota": "Portada, Castillo, cerro, dique y lago",
+   "ancho": 940,
+   "alto": 1750,
+   "alturaMin": 144,
+   "alturaMax": 291
+  },
+  {
+   "id": "calvario",
+   "nombre": "Monte Calvario",
+   "r": [
+    -1720,
+    -1240,
+    430,
+    900
+   ],
+   "nota": "cerro con el vía crucis y la cruz",
+   "ancho": 480,
+   "alto": 470,
+   "alturaMin": 204,
+   "alturaMax": 266
+  },
+  {
+   "id": "movediza",
+   "nombre": "La Movediza",
+   "r": [
+    -1960,
+    -1380,
+    2940,
+    3520
+   ],
+   "nota": "cerro con la réplica y el parque lítico",
+   "ancho": 580,
+   "alto": 580,
+   "alturaMin": 223,
+   "alturaMax": 281
+  },
+  {
+   "id": "estacion",
+   "nombre": "Estación de tren",
+   "r": [
+    640,
+    1110,
+    1580,
+    1960
+   ],
+   "nota": "edificio de la estación y las vías",
+   "ancho": 470,
+   "alto": 380,
+   "alturaMin": 175,
+   "alturaMax": 191
+  },
+  {
+   "id": "cerrito",
+   "nombre": "Parque El Cerrito",
+   "r": [
+    740,
+    1310,
+    -1260,
+    -680
+   ],
+   "nota": "cerro con parque",
+   "ancho": 570,
+   "alto": 580,
+   "alturaMin": 185,
+   "alturaMax": 220
+  }
+ ]
+}
