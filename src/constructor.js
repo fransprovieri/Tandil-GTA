@@ -68,7 +68,7 @@ function draw() {
   ctx.fillStyle = '#7e8a5e'; ctx.fillRect(0, 0, W, H);                 // campo
   // zona de la grilla: asfalto (todas las calles) y encima las manzanas
   const [ax, ay] = sc(AREA.x0, AREA.y1), [bx, by] = sc(AREA.x1, AREA.y0);
-  ctx.fillStyle = '#5c5852'; ctx.fillRect(ax, ay, bx - ax, by - ay);
+  ctx.fillStyle = '#2f2c29'; ctx.fillRect(ax, ay, bx - ax, by - ay);   // asfalto oscuro: contrasta con las manzanas
   const outs = defs.map((d) => outline(d.id));
   // manzanas en una capa aparte: se dibujan todas y después se recortan piezas y calles nuevas
   if (layer.width !== cv.width || layer.height !== cv.height) { layer.width = cv.width; layer.height = cv.height; }
@@ -79,13 +79,11 @@ function draw() {
     for (let j = Math.max(AREA.y0, Math.floor(vy0)); j < Math.min(AREA.y1, Math.ceil(vy1)); j++) {
       const near = outs.some((o) => o.some(([x, y]) => Math.abs(x - i - 0.5) < 8 && Math.abs(y - j - 0.5) < 15));
       if (near || S.roads.length) { const f = blockFree(i, j, outs); if (f < 0.22) continue; }
-      const [x0, y0] = sc(i + m, j + 1 - m), [x1, y1] = sc(i + 1 - m, j + m);
-      lx.fillStyle = plazas.has(`${i},${j}`) ? '#7fa25e' : '#e4d6bb'; lx.fillRect(x0, y0, x1 - x0, y1 - y0);
-      if (!plazas.has(`${i},${j}`) && view.z > 22) { // casitas sugeridas
-        lx.fillStyle = 'rgba(160,140,110,0.35)'; const k = (x1 - x0) * 0.18;
-        lx.fillRect(x0 + 2, y0 + 2, x1 - x0 - 4, k); lx.fillRect(x0 + 2, y1 - k - 2, x1 - x0 - 4, k);
-        lx.fillRect(x0 + 2, y0 + 2, k, y1 - y0 - 4); lx.fillRect(x1 - k - 2, y0 + 2, k, y1 - y0 - 4);
-      }
+      // la calle se dibuja con un mínimo de pantalla para que siempre se lea; vereda gris y manzana clara y lisa
+      const mv = Math.max(m, 2.5 / view.z), [x0, y0] = sc(i + mv, j + 1 - mv), [x1, y1] = sc(i + 1 - mv, j + mv);
+      const plaza = plazas.has(`${i},${j}`), vw = Math.max(1, (2.5 / PASO) * view.z);
+      lx.fillStyle = '#b9b2a6'; lx.fillRect(x0, y0, x1 - x0, y1 - y0);
+      lx.fillStyle = plaza ? '#79a456' : '#f0e3c6'; lx.fillRect(x0 + vw, y0 + vw, x1 - x0 - 2 * vw, y1 - y0 - 2 * vw);
     }
   lx.globalCompositeOperation = 'destination-out';
   for (const o of outs) { path(lx, o, true); lx.fill(); lx.lineWidth = W_CALLE * view.z / PASO; lx.stroke(); }
