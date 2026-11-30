@@ -146,6 +146,67 @@ PIEZAS = [
     dict(id="hospital", nombre="Hospital Ramón Santamarina", local=True, nota="hospital y Plaza José Santamarina; Arana, Pellegrini, 9 de Julio, Av. Colón",
          poly=[(266, 1251), (712, 1251), (712, 1540), (266, 1540)]),
 ]
+# ---------------------------------------------------------------- vector de cada pieza
+def adentro(pt, poly):
+    x, y = pt; c = False
+    for i in range(len(poly)):
+        (x1, y1), (x2, y2) = poly[i], poly[i - 1]
+        if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1: c = not c
+    return c
+def borde_dist(pt, poly):
+    best = 1e9
+    for i in range(len(poly)):
+        (x1, y1), (x2, y2) = poly[i - 1], poly[i]; dx, dy = x2 - x1, y2 - y1; l = dx * dx + dy * dy or 1
+        t = max(0, min(1, ((pt[0] - x1) * dx + (pt[1] - y1) * dy) / l)); best = min(best, math.hypot(pt[0] - x1 - t * dx, pt[1] - y1 - t * dy))
+    return best
+def recortar(run, poly):
+    """partes de la polilínea que quedan dentro del contorno (cortadas justo en el borde)"""
+    outs, cur = [], []
+    for a, b in zip(run, run[1:]):
+        ts = [0.0, 1.0]
+        for i in range(len(poly)):
+            (x1, y1), (x2, y2) = poly[i - 1], poly[i]
+            dx, dy, ex, ey = b[0] - a[0], b[1] - a[1], x2 - x1, y2 - y1
+            den = dx * ey - dy * ex
+            if abs(den) < 1e-12: continue
+            t = ((x1 - a[0]) * ey - (y1 - a[1]) * ex) / den; u = ((x1 - a[0]) * dy - (y1 - a[1]) * dx) / den
+            if 0 < t < 1 and 0 <= u <= 1: ts.append(t)
+        ts.sort()
+        for t0, t1 in zip(ts, ts[1:]):
+            if t1 - t0 < 1e-9: continue
+            m = (t0 + t1) / 2
+            P0 = (a[0] + (b[0] - a[0]) * t0, a[1] + (b[1] - a[1]) * t0); P1 = (a[0] + (b[0] - a[0]) * t1, a[1] + (b[1] - a[1]) * t1)
+            M = (a[0] + (b[0] - a[0]) * m, a[1] + (b[1] - a[1]) * m)
+            if adentro(M, poly) or borde_dist(M, poly) < 20:   # las calles que van justo por el borde también entran
+                if cur and abs(cur[-1][0] - P0[0]) < 1e-6 and abs(cur[-1][1] - P0[1]) < 1e-6: cur.append(P1)
+                else:
+                    if len(cur) >= 2: outs.append(cur)
+                    cur = [P0, P1]
+            else:
+                if len(cur) >= 2: outs.append(cur)
+                cur = []
+    if len(cur) >= 2: outs.append(cur)
+    return outs
+def exportar_vector(p, mu, mv, c0, r0):
+    poly = p["poly"]; us_, vs_ = [q[0] for q in poly], [q[1] for q in poly]
+    bb = (min(us_) - 50, max(us_) + 50, min(vs_) - 50, max(vs_) + 50)
+    T = lambda pts: [[round(float(to_cell(*mu, np.array(a))) - c0, 4), round(float(to_cell(*mv, np.array(b))) - r0, 4)] for a, b in pts]
+    cerca = lambda pts: any(bb[0] < a < bb[1] and bb[2] < b < bb[3] for a, b in pts)
+    calles, senderos = [], []
+    for e in rasgos["calles"]:
+        Q = [uv(q) for q in e["pts"]]
+        if not cerca(Q): continue
+        for run in recortar(Q, poly):
+            (calles if e["ancho"] >= 4 else senderos).append(dict(tipo=e["tipo"], ancho=e["ancho"], nombre=e["nombre"], pts=T(run)))
+    agua = [T([uv(q) for q in e["pts"]]) for e in rasgos["agua"] if cerca([uv(q) for q in e["pts"]])]
+    verdes = [T([uv(q) for q in e["pts"]]) for k in ("parques", "bosques") for e in rasgos[k] if cerca([uv(q) for q in e["pts"]])]
+    diques = [T([uv(q) for q in e["pts"]]) for e in rasgos["diques"] if cerca([uv(q) for q in e["pts"]])]
+    eds = [T(pts) for pts in edificios if adentro(pts[0], poly)]
+    vias = [T(run) for g in rieles for run in recortar(g, poly)]
+    json.dump(dict(id=p["id"], calles=calles, senderos=senderos, agua=agua, verdes=verdes, diques=diques, edificios=eds, vias=vias),
+              open(os.path.join(OUT, p["id"] + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    print("  vector", p["id"], len(calles), "calles", len(eds), "edificios")
+
 defs = []
 for p in PIEZAS:
     if p.get("local"):   # otro barrio: sus calles definen su propia grilla; arranca donde caería en la del centro
@@ -176,6 +237,8 @@ for p in PIEZAS:
     ImageDraw.Draw(mask).polygon([((a - c0) * PX, (r1 - b) * PX) for a, b in zip(cu, cv)], fill=255)
     out = Image.fromarray(im).convert("RGBA"); out.putalpha(mask)
     out.save(os.path.join(OUT, p["id"] + ".png"), optimize=True)
+    # vector de la pieza (para la red de calles y el mapa 3D): todo en celdas locales de la pieza
+    exportar_vector(p, mu, mv, c0, r0)
     defs.append(dict(id=p["id"], nombre=p["nombre"], nota=p.get("nota", ""), celda=[c0, r0], ancho=c1 - c0, alto=r1 - r0,
                      version=p.get("version", 1), celdaAntes=p.get("antes"),
                      real_m=[round(max(us) - min(us)), round(max(vs) - min(vs))],
