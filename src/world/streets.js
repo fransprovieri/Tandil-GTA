@@ -9,43 +9,42 @@ export function buildStreets(map, layout, cfg, mats) {
   const group = new THREE.Group();
   group.name = 'calles';
 
-  // --- calzada: todo el piso de la zona es asfalto ---
+  // --- calzada ---
+  // con adoquines del mapa (cobbles.fromOSM) el piso base es adoquín (así llena también las curvas de
+  // las esquinas) y encima van tiras: adoquín con las hileras cruzando cada calle, y asfalto en las
+  // calles que no son de adoquín. Sin eso, todo el piso es asfalto y el adoquín va en tiras.
+  const CB = S.cobbles?.enabled && layout.plazaBlock ? S.cobbles : null;
+  const cobbleTest = makeCobbleTest(CB, layout);
+  const ga = map.gridAngle || 0;
+  let cobbleMat = null;
+  if (CB) {
+    const t = loader.load(CB.texture || 'textures/adoquin/color.jpg');
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+    cobbleMat = new THREE.MeshStandardMaterial({ map: t, color: CB.tint ?? 0xffffff, roughness: 0.95, metalness: 0 });
+  }
   const zoneBig = G.offsetPolygon(G.ensureCCW(map.zone), [-30, -30, -30, -30]);
-  const road = new THREE.Mesh(flatPoly(zoneBig, 0), mats.asphalt);
-  road.receiveShadow = true;
-  group.add(road);
+  let baseMat = mats.asphalt;
+  if (CB?.fromOSM) {
+    // piso base de adoquín: UV en metros girada con la grilla (hileras a lo largo de un eje de la grilla)
+    const g = flatPoly(zoneBig, 0), uv = g.attributes.uv, c = Math.cos(ga), sn = Math.sin(ga);
+    for (let i = 0; i < uv.count; i++) {
+      const x = uv.getX(i), y = uv.getY(i);
+      uv.setXY(i, (x * c + y * sn) / CB.tile, (-x * sn + y * c) / CB.tile);
+    }
+    const road = new THREE.Mesh(g, cobbleMat); road.receiveShadow = true; road.name = 'adoquines base'; group.add(road);
+  } else {
+    const road = new THREE.Mesh(flatPoly(zoneBig, 0), baseMat); road.receiveShadow = true; group.add(road);
+  }
   // suelo lejano para que no se vea el vacío
   const far = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000).rotateX(-Math.PI / 2).translate(0, -0.05, 0), new THREE.MeshStandardMaterial({ color: 0x8a8273, roughness: 1 }));
   far.receiveShadow = true;
   group.add(far);
 
-  // adoquines opcionales según OSM
-  if (S.surface === 'osm') {
-    const mb = new MeshBuilder();
-    for (const st of map.streets) {
-      if (!['cobblestone', 'sett', 'unhewn_cobblestone'].includes(st.surface)) continue;
-      const { L, R } = G.stripEdges(st.pts, roadWidthOf(cfg, st.name));
-      for (let i = 0; i + 1 < st.pts.length; i++) mb.flatQuad([R[i], R[i + 1], L[i + 1], L[i]], 0.004);
-    }
-    const m = new THREE.Mesh(mb.build(), mats.cobble);
-    m.receiveShadow = true;
-    group.add(m);
-  }
-
-  // --- adoquines alrededor de la plaza (config.streets.cobbles): la calzada de cada calle a menos
-  // de aroundPlaza m de la manzana de la plaza (y las calles enteras de 'streets'). Las hileras van
-  // cruzando la calle; la textura (public/textures/adoquin) mide 'tile' m por repetición.
-  const CB = S.cobbles;
-  if (CB?.enabled && layout.plazaBlock) {
-    const ring = layout.plazaBlock.lot, near = (p) => {
-      let d = Infinity;
-      for (let i = 0; i < ring.length; i++) d = Math.min(d, G.distToSeg(p, ring[i], ring[(i + 1) % ring.length]));
-      return d;
-    };
-    const ga = map.gridAngle || 0, mbs = [new MeshBuilder(), new MeshBuilder()];
+  // tiras por calle: adoquín (hileras cruzando la calle) o asfalto
+  if (CB) {
+    const mbs = [new MeshBuilder(), new MeshBuilder()], asph = new MeshBuilder();
     const piece = CB.piece ?? 4;
     for (const st of map.streets) {
-      const whole = (CB.streets || []).includes(st.name) || (CB.fromOSM && ['cobblestone', 'sett', 'unhewn_cobblestone'].includes(st.surface));
       const { L, R } = G.stripEdges(st.pts, roadWidthOf(cfg, st.name) + (CB.extraWidth ?? 1));
       for (let i = 0; i + 1 < st.pts.length; i++) {
         const a = st.pts[i], b = st.pts[i + 1], len = G.dist(a, b);
@@ -57,21 +56,33 @@ export function buildStreets(map, layout, cfg, mats) {
         for (let s = 0; s < steps; s++) {
           const t0 = s / steps, t1 = (s + 1) / steps;
           const mid = G.lerp2(a, b, (t0 + t1) / 2);
-          if (!whole && near(mid) > CB.aroundPlaza) continue;
           const q = [G.lerp2(R[i], R[i + 1], t0), G.lerp2(R[i], R[i + 1], t1), G.lerp2(L[i], L[i + 1], t1), G.lerp2(L[i], L[i + 1], t0)];
-          const v = q.map((p) => [p[0], 0.004 + k * 0.002, -p[1]]);
-          const uv = q.map((p) => [G.dot(p, n) / CB.tile, G.dot(p, d) / CB.tile]);   // u cruza la calle, v a lo largo
-          mbs[k].quad(v[0], v[1], v[2], v[3], [0, 1, 0], uv);
+          if (cobbleTest(st, mid)) {
+            const v = q.map((p) => [p[0], 0.004 + k * 0.002, -p[1]]);
+            const uv = q.map((p) => [G.dot(p, n) / CB.tile, G.dot(p, d) / CB.tile]);   // u cruza la calle, v a lo largo
+            mbs[k].quad(v[0], v[1], v[2], v[3], [0, 1, 0], uv);
+          } else if (CB.fromOSM) asph.flatQuad(q, 0.003 + k * 0.002);
         }
       }
     }
-    const t = loader.load(CB.texture || 'textures/adoquin/color.jpg');
-    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
-    const mat = new THREE.MeshStandardMaterial({ map: t, color: CB.tint ?? 0xffffff, roughness: 0.95, metalness: 0 });
     for (const mb of mbs) {
       if (!mb.pos.length) continue;
-      const m = new THREE.Mesh(mb.build(), mat); m.receiveShadow = true; m.name = 'adoquines calle'; group.add(m);
+      const m = new THREE.Mesh(mb.build(), cobbleMat); m.receiveShadow = true; m.name = 'adoquines calle'; group.add(m);
     }
+    if (asph.pos.length) { const m = new THREE.Mesh(asph.build(), mats.asphalt); m.receiveShadow = true; m.name = 'asfalto calle'; group.add(m); }
+  }
+
+  // adoquines opcionales según OSM (modo viejo, sin la textura del usuario)
+  if (S.surface === 'osm' && !CB) {
+    const mb = new MeshBuilder();
+    for (const st of map.streets) {
+      if (!['cobblestone', 'sett', 'unhewn_cobblestone'].includes(st.surface)) continue;
+      const { L, R } = G.stripEdges(st.pts, roadWidthOf(cfg, st.name));
+      for (let i = 0; i + 1 < st.pts.length; i++) mb.flatQuad([R[i], R[i + 1], L[i + 1], L[i]], 0.004);
+    }
+    const m = new THREE.Mesh(mb.build(), mats.cobble);
+    m.receiveShadow = true;
+    group.add(m);
   }
 
   // --- veredas elevadas con cordón ---
@@ -82,7 +93,7 @@ export function buildStreets(map, layout, cfg, mats) {
     tops.push(s.top); sides.push(s.sides);
   }
   // las vainillas siguen la grilla de las calles (todas las cuadras tienen el mismo ángulo)
-  const ga = map.gridAngle || 0; // radianes
+  // (ga = ángulo de la grilla, en radianes)
   for (const t of [mats.sidewalk.map, mats.sidewalk.normalMap, mats.sidewalk.roughnessMap]) if (t) t.rotation = ga;
   // cordón de granito: la cara vertical y una faja arriba sobre el borde (también en la plaza)
   const granite = mats.concrete.clone(); granite.color.set(S.curbColor ?? 0x74777c);
@@ -142,7 +153,7 @@ export function buildStreets(map, layout, cfg, mats) {
   group.add(innerMesh);
 
   // --- pintura ---
-  if (M.enabled) group.add(buildMarkings(map, cfg, mats));
+  if (M.enabled) group.add(buildMarkings(map, cfg, mats, cobbleTest));
   return group;
 }
 
@@ -167,7 +178,7 @@ export function rampGeometry(ramps, h, part = 'center', yr = 0.015) {
   return g;
 }
 
-function buildMarkings(map, cfg, mats) {
+function buildMarkings(map, cfg, mats, cobbleTest = () => false) {
   const S = cfg.streets, M = S.markings;
   const mb = new MeshBuilder();
   const y = 0.012;
@@ -195,6 +206,7 @@ function buildMarkings(map, cfg, mats) {
     // línea central discontinua
     if (M.centerDash) {
       for (let d = startTrim; d + M.dashLength < L - endTrim; d += M.dashLength + M.dashGap) {
+        if (cobbleTest(st, G.sampleAt(pts, d + M.dashLength / 2).p)) continue;   // en el adoquín no hay línea pintada
         rect(pts, d, d + M.dashLength, -M.lineWidth / 2, M.lineWidth / 2);
       }
     }
@@ -203,4 +215,18 @@ function buildMarkings(map, cfg, mats) {
   mesh.receiveShadow = true;
   mesh.name = 'pintura';
   return mesh;
+}
+
+// ¿este punto de esta calle es de adoquín? (config.streets.cobbles: alrededor de la plaza, calles por
+// nombre o las que OSM marca como adoquín)
+const COBBLE_SURF = ['cobblestone', 'sett', 'unhewn_cobblestone'];
+function makeCobbleTest(CB, layout) {
+  if (!CB) return () => false;
+  const ring = layout.plazaBlock.lot;
+  return (st, p) => {
+    if ((CB.streets || []).includes(st.name) || (CB.fromOSM && COBBLE_SURF.includes(st.surface))) return true;
+    let d = Infinity;
+    for (let i = 0; i < ring.length; i++) d = Math.min(d, G.distToSeg(p, ring[i], ring[(i + 1) % ring.length]));
+    return d <= CB.aroundPlaza;
+  };
 }

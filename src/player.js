@@ -95,7 +95,16 @@ export async function createPlayer(phys, cfg, scene) {
     cc.computeColliderMovement(collider, desired);
     const m = cc.computedMovement();
     const t = body.translation();
-    body.setNextKinematicTranslation({ x: t.x + m.x, y: t.y + m.y, z: t.z + m.z });
+    let ny = t.y + m.y;
+    // al caer (bajar un cordón, saltar de un pedestal) la cápsula se hundía hasta 15 cm en el piso y
+    // salía de a poco: los pies quedaban enterrados. Rayo hacia abajo: nunca por debajo del piso.
+    const nx = t.x + m.x, nz = t.z + m.z;
+    const hit = world.castRay(new RAPIER.Ray({ x: nx, y: ny, z: nz }, { x: 0, y: -1, z: 0 }), PL.height / 2 + 0.3, true, undefined, undefined, collider);
+    if (hit) {
+      const ground = ny - hit.timeOfImpact, bottom = ny - PL.height / 2;
+      if (bottom < ground + 0.01) { ny = ground + PL.height / 2 + 0.01; if (vy < 0) vy = -1; }
+    }
+    body.setNextKinematicTranslation({ x: nx, y: ny, z: nz });
 
     // animación según velocidad
     const v = speed;
