@@ -858,7 +858,9 @@ const cfg = {
     // [desde, hasta] en m reales desde la plaza. El centro (centerHalf x centerHalfV m reales) queda plano.
     // Sur: 2 cuadras entre el centro y la Plaza Moreno · Oeste: 5 cuadras hacia el Calvario · Norte: 9 hacia la estación.
     warp: { uniform: 0.7, heightScale: 0.85, cutScale: 0.04, centerHalf: 320, centerHalfV: 300, blend: 200,
-      cuts: { vNeg: [[330, 530]], uNeg: [[400, 900]], vPos: [[400, 1300]] } },
+      // los cortes deforman las calles que los cruzan (la cuadrícula de Tandil no es perfecta): apagados.
+      // Se pueden ver en terreno.html?cortes=1
+      cuts: {}, cutsTest: { vNeg: [[330, 530]], uNeg: [[400, 900]], vPos: [[400, 1300]] } },
     chunk: 32,                // celdas por bloque (32 x 4 m = 128 m)
     // detalle por distancia: [hasta cuántos m, cada cuántas celdas un punto]; más allá del último no se dibuja
     lod: [[220, 1], [480, 2], [900, 4], [1600, 8]],
