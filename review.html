@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Revisión de fachadas</title>
+    <style>:root{--bg:#1b1c1f;--panel:#25272b;--line:#383b41;--text:#e9e6df;--muted:#9a978f;--ok:#5cc27a;--no:#d06a5a;--sel:#f2c14e}*{box-sizing:border-box}html,body{background:var(--bg);color:var(--text);margin:0;font:14px/1.4 system-ui,sans-serif}header{z-index:5;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center;gap:12px;padding:10px 16px;display:flex;position:sticky;top:0}header h1{margin:0 12px 0 0;font-size:16px}header .stat{color:var(--muted)}header .stat b{color:var(--text)}header select,header label{color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:4px 8px}#saved{color:var(--muted);margin-left:auto;font-size:12px}.help{color:var(--muted);width:100%;font-size:12px}main{grid-template-columns:320px 1fr;gap:16px;padding:16px;display:grid}@media (max-width:900px){main{grid-template-columns:1fr}#mapwrap{position:static!important}}#mapwrap{background:var(--panel);border:1px solid var(--line);border-radius:8px;align-self:start;padding:8px;position:sticky;top:90px}#map{width:100%;height:auto;display:block}#map .chunk{stroke-width:3px;cursor:pointer}#map .chunk.cur{stroke-width:7px}.legend{color:var(--muted);flex-wrap:wrap;gap:10px;margin-top:6px;font-size:12px;display:flex}.legend i{vertical-align:-1px;border-radius:2px;width:10px;height:10px;margin-right:4px;display:inline-block}h2{color:var(--sel);margin:18px 0 8px;font-size:15px}.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;margin-bottom:10px;padding:10px;scroll-margin-top:100px}.card.cur{outline:2px solid var(--sel)}.card .top{flex-wrap:wrap;align-items:baseline;gap:10px;margin-bottom:8px;display:flex}.card .top .id{color:var(--muted);font-size:12px}.card .top .state{margin-left:auto;font-size:12px}.opts{flex-wrap:wrap;align-items:stretch;gap:10px;display:flex}.opt{cursor:pointer;color:inherit;background:#000;border:2px solid #0000;border-radius:6px;padding:0;position:relative}.opt img{border-radius:4px;width:auto;max-width:100%;height:170px;display:block}.opt .tag{background:#000a;border-radius:4px;padding:1px 6px;font-size:12px;position:absolute;top:4px;left:4px}.opt .raw{color:var(--text);cursor:zoom-in;background:#000a;border:0;border-radius:4px;padding:2px 6px;font-size:11px;position:absolute;bottom:4px;right:4px}.opt.on{border-color:var(--sel)}.none{text-align:center;background:var(--bg);border:2px dashed var(--line);cursor:pointer;width:120px;min-height:120px;color:var(--muted);font:inherit;border-radius:6px;place-items:center;padding:6px;display:grid}.none.on{border-color:var(--no);color:var(--text);border-style:solid}#lightbox{z-index:10;cursor:zoom-out;background:#000d;place-items:center;display:none;position:fixed;inset:0}#lightbox img{max-width:92vw;max-height:92vh}button:focus-visible,.opt:focus-visible{outline:2px solid var(--sel);outline-offset:2px}</style>
+    <script type="module" crossorigin src="./assets/review-CZYgsDyw.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
+  </head>
+  <body>
+    <header>
+      <h1>Revisión de fachadas</h1>
+      <span class="stat">Revisados <b id="s-done">0</b> / <b id="s-total">0</b></span>
+      <span class="stat">con foto <b id="s-photo">0</b></span>
+      <span class="stat">generadas <b id="s-none">0</b></span>
+      <select id="f-street"><option value="">Todas las calles</option></select>
+      <label><input type="checkbox" id="f-todo" /> sólo sin revisar o automáticas</label>
+      <span id="saved">—</span>
+      <div class="help">Elegí la captura buena de cada tramo o "Ninguna" (usa fachada generada). Teclado: <b>1</b>/<b>2</b> elegir · <b>0</b> ninguna · <b>J</b>/<b>K</b> siguiente/anterior · clic en "original" para ver la captura completa. Se guarda solo.</div>
+    </header>
+    <main>
+      <div id="mapwrap">
+        <svg id="map"></svg>
+        <div class="legend"><span><i style="background:#6b6f76"></i>sin revisar</span><span><i style="background:#5cc27a"></i>con foto</span><span><i style="background:#d06a5a"></i>ninguna</span></div>
+      </div>
+      <div id="list"></div>
+    </main>
+    <div id="lightbox"><img alt="Captura original de Street View" /></div>
+  </body>
+</html>

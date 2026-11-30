@@ -1,0 +1,352 @@
+{
+ "paso": 116.8,
+ "px": 128,
+ "piezas": [
+  {
+   "id": "centro",
+   "nombre": "Centro y Plaza Independencia",
+   "nota": "",
+   "celda": [
+    -3,
+    -2
+   ],
+   "ancho": 6,
+   "alto": 5,
+   "version": 1,
+   "celdaAntes": null,
+   "real_m": [
+    818,
+    747
+   ],
+   "caminos": [],
+   "contorno": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     6.0,
+     0.0
+    ],
+    [
+     6.0,
+     5.0
+    ],
+    [
+     0.0,
+     5.0
+    ]
+   ],
+   "img": "centro.png"
+  },
+  {
+   "id": "parque",
+   "nombre": "Plaza Moreno, Parque y Dique",
+   "nota": "",
+   "celda": [
+    -6,
+    -17
+   ],
+   "ancho": 7,
+   "alto": 14,
+   "version": 1,
+   "celdaAntes": null,
+   "real_m": [
+    957,
+    1900
+   ],
+   "caminos": [],
+   "contorno": [
+    [
+     4.0,
+     14.0
+    ],
+    [
+     5.0,
+     14.0
+    ],
+    [
+     5.0,
+     13.0
+    ],
+    [
+     4.0,
+     13.0
+    ],
+    [
+     4.0,
+     6.61
+    ],
+    [
+     6.941,
+     6.254
+    ],
+    [
+     5.836,
+     4.632
+    ],
+    [
+     4.44,
+     0.968
+    ],
+    [
+     1.411,
+     1.091
+    ],
+    [
+     2.232,
+     2.646
+    ],
+    [
+     2.712,
+     3.639
+    ],
+    [
+     1.747,
+     5.949
+    ],
+    [
+     0.989,
+     8.794
+    ],
+    [
+     0.459,
+     9.221
+    ],
+    [
+     0.002,
+     9.649
+    ],
+    [
+     0.002,
+     10.904
+    ],
+    [
+     1.856,
+     10.939
+    ],
+    [
+     2.385,
+     11.46
+    ],
+    [
+     2.872,
+     13.0
+    ],
+    [
+     4.0,
+     13.0
+    ]
+   ],
+   "img": "parque.png"
+  },
+  {
+   "id": "calvario",
+   "nombre": "Monte Calvario",
+   "nota": "cerro con el vía crucis; Payró, Paraguay, Mons. de Andrea",
+   "celda": [
+    -13,
+    3
+   ],
+   "ancho": 5,
+   "alto": 3,
+   "version": 1,
+   "celdaAntes": null,
+   "real_m": [
+    661,
+    451
+   ],
+   "caminos": [],
+   "contorno": [
+    [
+     2.475,
+     3.0
+    ],
+    [
+     5.0,
+     3.0
+    ],
+    [
+     5.0,
+     0.0
+    ],
+    [
+     2.0,
+     0.0
+    ],
+    [
+     0.403,
+     0.487
+    ],
+    [
+     0.471,
+     1.574
+    ],
+    [
+     1.567,
+     2.0
+    ],
+    [
+     2.475,
+     2.0
+    ]
+   ],
+   "img": "calvario.png"
+  },
+  {
+   "id": "estacion",
+   "nombre": "Estación de tren",
+   "nota": "playa de vías entre Av. del Valle y Machado, de Alem a Moreno",
+   "celda": [
+    3,
+    12
+   ],
+   "ancho": 8,
+   "alto": 1,
+   "version": 1,
+   "celdaAntes": null,
+   "real_m": [
+    1172,
+    154
+   ],
+   "caminos": [],
+   "contorno": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     8.0,
+     0.0
+    ],
+    [
+     8.0,
+     1.0
+    ],
+    [
+     0.0,
+     1.0
+    ]
+   ],
+   "img": "estacion.png"
+  },
+  {
+   "id": "cerrito",
+   "nombre": "Parque El Cerrito",
+   "nota": "núcleo del cerro del Libertador (3x3)",
+   "celda": [
+    6,
+    -8
+   ],
+   "ancho": 3,
+   "alto": 3,
+   "version": 2,
+   "celdaAntes": [
+    5,
+    -8
+   ],
+   "real_m": [
+    424,
+    433
+   ],
+   "caminos": [],
+   "contorno": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     3.0,
+     0.0
+    ],
+    [
+     3.0,
+     3.0
+    ],
+    [
+     0.0,
+     3.0
+    ]
+   ],
+   "img": "cerrito.png"
+  },
+  {
+   "id": "origen",
+   "nombre": "Parque del Origen",
+   "nota": "núcleo: anfiteatro y loma (3x3)",
+   "celda": [
+    9,
+    -13
+   ],
+   "ancho": 3,
+   "alto": 3,
+   "version": 2,
+   "celdaAntes": [
+    8,
+    -15
+   ],
+   "real_m": [
+    433,
+    437
+   ],
+   "caminos": [],
+   "contorno": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     3.0,
+     0.0
+    ],
+    [
+     3.0,
+     3.0
+    ],
+    [
+     0.0,
+     3.0
+    ]
+   ],
+   "img": "origen.png"
+  },
+  {
+   "id": "hospital",
+   "nombre": "Hospital Ramón Santamarina",
+   "nota": "hospital y Plaza José Santamarina; Arana, Pellegrini, 9 de Julio, Av. Colón",
+   "celda": [
+    2,
+    9
+   ],
+   "ancho": 3,
+   "alto": 2,
+   "version": 1,
+   "celdaAntes": null,
+   "real_m": [
+    442,
+    289
+   ],
+   "caminos": [],
+   "contorno": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     3.0,
+     0.0
+    ],
+    [
+     3.0,
+     2.0
+    ],
+    [
+     0.0,
+     2.0
+    ]
+   ],
+   "img": "hospital.png"
+  }
+ ],
+ "nota": "celdas: x a lo largo de Pinto, y a lo largo de Chacabuco; celda (0,0) = manzana de la Plaza Independencia"
+}

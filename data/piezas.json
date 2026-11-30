@@ -1,0 +1,157 @@
+{
+ "gridAngle": 0.443,
+ "unidad": "m reales, ejes u (Pinto) y v (Chacabuco) desde la Plaza Independencia",
+ "piezas": [
+  {
+   "id": "centro",
+   "nombre": "Centro y Plaza Independencia",
+   "r": [
+    -411.6,
+    406.9,
+    -379.2,
+    367.8
+   ],
+   "nota": "ya está armada en el juego (recortada por calles)",
+   "zona": "ciudad",
+   "ancho": 818.5,
+   "alto": 747.0,
+   "alturaMin": 186,
+   "alturaMax": 211
+  },
+  {
+   "id": "moreno",
+   "nombre": "Plaza Moreno",
+   "r": [
+    -267.5,
+    -125.6,
+    -673.3,
+    -524.3
+   ],
+   "nota": "la manzana de la plaza",
+   "limpia": true,
+   "zona": "ciudad",
+   "ancho": 141.9,
+   "alto": 149.0,
+   "alturaMin": 197,
+   "alturaMax": 202
+  },
+  {
+   "id": "parque",
+   "nombre": "Parque Independencia y Lago",
+   "r": [
+    -880,
+    60,
+    -2400,
+    -650
+   ],
+   "nota": "Portada, Castillo, cerro, dique y lago",
+   "limpia": true,
+   "avenidas": true,
+   "zona": "ciudad",
+   "ancho": 940,
+   "alto": 1750,
+   "alturaMin": 144,
+   "alturaMax": 291
+  },
+  {
+   "id": "calvario",
+   "nombre": "Monte Calvario",
+   "r": [
+    -1720,
+    -1240,
+    430,
+    900
+   ],
+   "nota": "cerro con el vía crucis y la cruz",
+   "zona": "afuera",
+   "ancho": 480,
+   "alto": 470,
+   "alturaMin": 204,
+   "alturaMax": 266
+  },
+  {
+   "id": "movediza",
+   "nombre": "La Movediza",
+   "r": [
+    -1960,
+    -1380,
+    2940,
+    3520
+   ],
+   "nota": "cerro con la réplica y el parque lítico",
+   "zona": "afuera",
+   "ancho": 580,
+   "alto": 580,
+   "alturaMin": 223,
+   "alturaMax": 281
+  },
+  {
+   "id": "estacion",
+   "nombre": "Estación de tren",
+   "r": [
+    640,
+    1110,
+    1580,
+    1960
+   ],
+   "nota": "edificio de la estación y las vías",
+   "limpia": true,
+   "edificios": true,
+   "zona": "ciudad",
+   "ancho": 470,
+   "alto": 380,
+   "alturaMin": 175,
+   "alturaMax": 191
+  },
+  {
+   "id": "cerrito",
+   "nombre": "Parque El Cerrito",
+   "r": [
+    757,
+    1293,
+    -1247,
+    -690
+   ],
+   "nota": "cerro con parque",
+   "limpia": true,
+   "zona": "ciudad",
+   "ancho": 536,
+   "alto": 557,
+   "alturaMin": 185,
+   "alturaMax": 220
+  },
+  {
+   "id": "origen",
+   "nombre": "Parque El Origen",
+   "r": [
+    1280,
+    1725,
+    -1963,
+    -1544
+   ],
+   "nota": "parque en las lomas al sureste",
+   "limpia": true,
+   "zona": "ciudad",
+   "ancho": 445,
+   "alto": 419,
+   "alturaMin": 201,
+   "alturaMax": 235
+  },
+  {
+   "id": "cavas",
+   "nombre": "Las Cavas (Dos Huecos)",
+   "r": [
+    -20,
+    420,
+    -3420,
+    -2960
+   ],
+   "nota": "canteras viejas con agua",
+   "zona": "afuera",
+   "ancho": 440,
+   "alto": 460,
+   "alturaMin": 216,
+   "alturaMax": 290
+  }
+ ]
+}
