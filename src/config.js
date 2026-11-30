@@ -852,10 +852,14 @@ const cfg = {
   // ---------------------------------------------------------------------------
   terrain: {
     exaggeration: 1.0,        // multiplica la altura (1 = real; 1.3 = lomas más marcadas)
-    // achique del mapa, continuo alrededor de la plaza: cuadras del centro x centerScale; desde rampFrom m (reales) el
-    // factor baja hasta scale en rampTo m. El centro (hasta centerRadius m reales) queda plano. Altura x heightScale.
-    // Los objetos no cambian de tamaño, sólo su posición. Prueba: terreno.html?cs=0.8&s=0.45&h=0.7 (cs=1 = centro real)
-    warp: { centerScale: 0.8, scale: 0.45, rampFrom: 350, rampTo: 900, centerRadius: 330, heightScale: 0.7, blend: 200 },
+    // achique del mapa por lados (por los ejes de la cuadrícula: las calles quedan derechas). axes: para cada lado
+    // (u = a lo largo de Pinto, v = a lo largo de Chacabuco; Neg = hacia el parque/sur y el Calvario/oeste) tramos
+    // [hasta cuántos m reales desde la plaza, factor]; el último vale para todo lo que sigue. El centro (centerHalf x
+    // centerHalfV m reales, la zona del mapa) queda plano. Altura x heightScale. Los objetos no cambian de tamaño.
+    // Sur: el centro al 80 %, las 3 cuadras hasta la Plaza Moreno muy apretadas (x0,2) y el parque y el lago x0,5.
+    warp: { centerHalf: 320, centerHalfV: 300, heightScale: 0.7, blend: 200,
+      axes: { uPos: [[320, 0.8], [1e9, 0.45]], uNeg: [[320, 0.8], [1e9, 0.45]], vPos: [[300, 0.8], [1e9, 0.45]],
+        vNeg: [[300, 0.8], [600, 0.2], [1e9, 0.5]] } },
     chunk: 32,                // celdas por bloque (32 x 4 m = 128 m)
     // detalle por distancia: [hasta cuántos m, cada cuántas celdas un punto]; más allá del último no se dibuja
     lod: [[220, 1], [480, 2], [900, 4], [1600, 8]],

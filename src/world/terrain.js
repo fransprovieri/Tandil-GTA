@@ -32,31 +32,30 @@ export function createTerrain(data, cfg, scene, phys) {
   // (hasta `centerRadius` m reales) queda plano a la altura de la plaza; afuera la altura real x `heightScale`.
   // Los objetos (calles, modelos) conservan su tamaño: sólo se mueve su posición.
   const W = T.warp || {};
-  const SC = W.centerScale ?? 1, S = W.scale ?? 1, SV = W.heightScale ?? 1, BL = W.blend ?? 150;
-  const R1 = W.rampFrom ?? W.centerRadius ?? 330, R2 = Math.max(R1 + 1, W.rampTo ?? R1 + 1), RF = W.centerRadius ?? 330;
-  // radio del juego en función del radio real (integral del factor local, que baja lineal de SC a S entre R1 y R2)
-  const F = (r) => {
-    if (r <= R1) return SC * r;
-    if (r <= R2) { const t = r - R1; return SC * R1 + SC * t + (S - SC) * t * t / (2 * (R2 - R1)); }
-    return SC * R1 + (SC + S) / 2 * (R2 - R1) + S * (r - R2);
-  };
-  const Finv = (g) => { // inversa por bisección (F es creciente)
-    let lo = 0, hi = Math.max(1, g / Math.min(SC, S) + 1);
-    for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; if (F(m) < g) lo = m; else hi = m; }
-    return (lo + hi) / 2;
-  };
-  // el achique va por los dos ejes de la cuadrícula de calles (u = a lo largo de Pinto, v = de Chacabuco): así toda
-  // calle de la cuadrícula sigue derecha (con un achique en círculos se curvaban). Cada eje usa F por separado.
+  const SV = W.heightScale ?? 1, BL = W.blend ?? 150;
+  // Perfil de achique por lado (W.axes): para cada medio eje de la cuadrícula (u = a lo largo de Pinto, v = de
+  // Chacabuco; Pos/Neg = hacia cada lado de la plaza) una lista de tramos [hasta cuántos m reales, factor]. El último
+  // tramo vale hasta el infinito. Así cada lado se achica distinto (p. ej. las 3 cuadras entre el centro y la Plaza
+  // Moreno muy apretadas) y toda calle de la cuadrícula sigue derecha.
+  const SC = W.centerScale ?? 1, S = W.scale ?? 1;
+  const def = [[W.centerHalf ?? 320, SC], [1e9, S]];
+  const prof = { uPos: W.axes?.uPos || def, uNeg: W.axes?.uNeg || def, vPos: W.axes?.vPos || def, vNeg: W.axes?.vNeg || def };
+  const F = (r, pr) => { let g = 0, prev = 0; for (const [to, k] of pr) { if (r <= to) return g + (r - prev) * k; g += (to - prev) * k; prev = to; } return g; };
+  const Finv = (g, pr) => { let acc = 0, prev = 0; for (const [to, k] of pr) { const seg = (to - prev) * k; if (g <= acc + seg) return prev + (g - acc) / k; acc += seg; prev = to; } return prev; };
   const ga = data.gridAngle || 0, ca = Math.cos(ga), sa = Math.sin(ga);
-  const f1 = (t) => Math.sign(t) * F(Math.abs(t)), f1i = (t) => Math.sign(t) * Finv(Math.abs(t));
-  const toGame = (x, y) => { const u = x * ca + y * sa, v = -x * sa + y * ca, U = f1(u), V = f1(v); return [U * ca - V * sa, U * sa + V * ca]; };
-  const toReal = (x, y) => { const u = x * ca + y * sa, v = -x * sa + y * ca, U = f1i(u), V = f1i(v); return [U * ca - V * sa, U * sa + V * ca]; };
-  const GF = F(RF); // medio lado del centro plano (cuadrado alineado a las calles), en el juego
+  const fu = (t) => (t >= 0 ? F(t, prof.uPos) : -F(-t, prof.uNeg)), fui = (t) => (t >= 0 ? Finv(t, prof.uPos) : -Finv(-t, prof.uNeg));
+  const fv = (t) => (t >= 0 ? F(t, prof.vPos) : -F(-t, prof.vNeg)), fvi = (t) => (t >= 0 ? Finv(t, prof.vPos) : -Finv(-t, prof.vNeg));
+  const toGame = (x, y) => { const u = x * ca + y * sa, v = -x * sa + y * ca, U = fu(u), V = fv(v); return [U * ca - V * sa, U * sa + V * ca]; };
+  const toReal = (x, y) => { const u = x * ca + y * sa, v = -x * sa + y * ca, U = fui(u), V = fvi(v); return [U * ca - V * sa, U * sa + V * ca]; };
+  // centro plano: rectángulo de la zona del mapa (centerHalf x centerHalfV reales) pasado al juego
+  const CU = W.centerHalf ?? 320, CV = W.centerHalfV ?? 300;
+  const flatBox = [fu(-CU), fu(CU), fv(-CV), fv(CV)];
   // altura del juego en un punto del juego: el centro plano (altura 0, como el mapa de la plaza) y afuera la real
   // achicada, con una franja de transición de `blend` m
   const height = (gx, gy) => {
-    const [x, y] = toReal(gx, gy), r = Math.max(Math.abs(gx * ca + gy * sa), Math.abs(-gx * sa + gy * ca)); // distancia "cuadrada"
-    const f = THREE.MathUtils.smoothstep(r, GF - 20, GF - 20 + BL);
+    const [x, y] = toReal(gx, gy), U = gx * ca + gy * sa, V = -gx * sa + gy * ca;
+    const d = Math.max(flatBox[0] - U, U - flatBox[1], flatBox[2] - V, V - flatBox[3]);   // m fuera del rectángulo del centro
+    const f = THREE.MathUtils.smoothstep(d, -20, -20 + BL);
     return realH(x, y) * SV * ex * f;
   };
   // grilla del juego: el recuadro real pasado al juego
