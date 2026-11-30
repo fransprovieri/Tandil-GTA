@@ -15,7 +15,7 @@ const RUN = 8.2;
 let defs = [], imgs = {}, S = null, undoStack = [], tool = 'mover', sel = null, draft = null;
 let view = { cx: -1, cy: -6, z: 30 }, dpr = 1;
 
-const fresh = () => ({ version: 1, pieces: Object.fromEntries(defs.map((d) => [d.id, { x: d.celda[0], y: d.celda[1] }])), order: defs.map((d) => d.id), roads: [], plazas: [], manzanas: [] });
+const fresh = () => ({ version: 1, pieces: Object.fromEntries(defs.map((d) => [d.id, { x: d.celda[0], y: d.celda[1] }])), order: defs.map((d) => d.id), roads: [], plazas: [], manzanas: [], cerradas: [] });
 // piezas en orden de dibujo: la última que se movió queda arriba (tapa a las de abajo donde se pisan)
 const ordered = () => (S.order || defs.map((d) => d.id)).map(def).filter(Boolean);
 
@@ -88,6 +88,20 @@ function draw() {
       lx.fillStyle = COL.vereda; lx.fillRect(x0, y0, x1 - x0, y1 - y0);   // vereda: gris muy clarito
       lx.fillStyle = COL[kind]; lx.fillRect(x0 + vw, y0 + vw, x1 - x0 - 2 * vw, y1 - y0 - 2 * vw);
     }
+  // tramos de calle sacados: el hueco se rellena con el color de lo que une (y la esquina si el cruce queda cerrado)
+  const kindOf = (i, j) => (plazas.has(`${i},${j}`) ? 'plaza' : mzs.has(`${i},${j}`) ? 'manzana' : 'vacia');
+  const mv = Math.max(m, 2.5 / view.z), cer = new Set(S.cerradas);
+  for (const k of cer) {
+    const [t, a, b] = k.split(','), i = Number(a), j = Number(b);
+    const [ka, kb] = t === 'v' ? [kindOf(i - 1, j), kindOf(i, j)] : [kindOf(i, j - 1), kindOf(i, j)];
+    lx.fillStyle = COL[ka === kb ? ka : ka === 'vacia' ? kb : ka];
+    const r = t === 'v' ? [i - mv - 0.01, j + mv, i + mv + 0.01, j + 1 - mv] : [i + mv, j - mv - 0.01, i + 1 - mv, j + mv + 0.01];
+    const [x0, y0] = sc(r[0], r[3]), [x1, y1] = sc(r[2], r[1]); lx.fillRect(x0, y0, x1 - x0, y1 - y0);
+    // esquina: si los cuatro tramos que llegan a ese cruce están cerrados, también se tapa
+    if (t === 'v' && cer.has(`v,${i},${j + 1}`) && cer.has(`h,${i - 1},${j + 1}`) && cer.has(`h,${i},${j + 1}`)) {
+      const [cx0, cy0] = sc(i - mv - 0.01, j + 1 + mv + 0.01), [cx1, cy1] = sc(i + mv + 0.01, j + 1 - mv - 0.01); lx.fillRect(cx0, cy0, cx1 - cx0, cy1 - cy0);
+    }
+  }
   lx.globalCompositeOperation = 'destination-out';
   for (const o of outs) { path(lx, o, true); lx.fill(); lx.lineWidth = W_CALLE * view.z / PASO; lx.stroke(); }
   for (const r of S.roads) { path(lx, r.pts, false); lx.lineCap = lx.lineJoin = 'round'; lx.lineWidth = ((TIPOS[r.type]?.w ?? 10) + W_CALLE) * view.z / PASO; lx.stroke(); }
@@ -144,7 +158,7 @@ function status() {
     const f = (q) => { const m = Math.hypot(q[0] - plaza[0], q[1] - plaza[1]) * PASO; return `${Math.round(m)} m (${Math.round(m / RUN)} s corriendo)`; };
     t += `Plaza Independencia → Plaza Moreno: ${f(mor)} · → dique: ${f(dique)}.`;
   }
-  t += { mover: ' Arrastrá una pieza: se imanta a las manzanas.', avenida: ' Tocá esquinas para trazar la avenida; tocá la última otra vez para terminar.', calle: ' Tocá esquinas para trazar la calle; tocá la última otra vez para terminar.', manzana: ' Tocá o arrastrá sobre los cuadrados para volverlos manzanas de ciudad (sobre una que ya es, la borra). Dos dedos: mover el mapa.', plaza: ' Tocá o arrastrá para volver cuadrados plaza o parque (sobre una que ya es, la borra). Dos dedos: mover el mapa.', borrar: ' Tocá una calle o avenida nueva para borrarla.' }[tool];
+  t += { mover: ' Arrastrá una pieza: se imanta a las manzanas.', avenida: ' Tocá esquinas para trazar la avenida; tocá la última otra vez para terminar.', calle: ' Tocá esquinas para trazar la calle; tocá la última otra vez para terminar.', manzana: ' Tocá o arrastrá sobre los cuadrados para volverlos manzanas de ciudad (sobre una que ya es, la borra). Dos dedos: mover el mapa.', plaza: ' Tocá o arrastrá para volver cuadrados plaza o parque (sobre una que ya es, la borra). Dos dedos: mover el mapa.', borrar: ' Tocá una calle: se borra de a una cuadra (las dibujadas y también las de la grilla, que unen dos manzanas; tocá otra vez para reponerla).' }[tool];
   info.textContent = t;
 }
 
@@ -182,14 +196,33 @@ function tap(x, y) {
   }
   if (tool === 'manzana' || tool === 'plaza') { snapshot(); paintCell(x, y, null); changed(); return; }
   if (tool === 'borrar') {
+    // 1) calle o avenida dibujada: se borra sólo el tramo de una cuadra que tocaste (la calle queda partida en dos)
     const tol = 12 / view.z;
     for (let i = S.roads.length - 1; i >= 0; i--) {
       const r = S.roads[i], hw = (TIPOS[r.type]?.w ?? 10) / 2 / PASO;
-      for (let k = 0; k + 1 < r.pts.length; k++) if (segDist(x, y, r.pts[k], r.pts[k + 1]) < tol + hw) { snapshot(); S.roads.splice(i, 1); changed(); toast('Borrada'); return; }
+      for (let k = 0; k + 1 < r.pts.length; k++) {
+        const a = r.pts[k], b = r.pts[k + 1];
+        if (segDist(x, y, a, b) >= tol + hw) continue;
+        const dx = b[0] - a[0], dy = b[1] - a[1], n = Math.max(1, gcd(Math.abs(dx), Math.abs(dy)));
+        const t = Math.max(0, Math.min(0.9999, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1)));
+        const s0 = Math.floor(t * n), P = (q) => [a[0] + (dx * q) / n, a[1] + (dy * q) / n];
+        const left = [...r.pts.slice(0, k + 1), P(s0)], right = [P(s0 + 1), ...r.pts.slice(k + 1)];
+        const clean = (pts) => pts.filter((q, j) => !j || q[0] !== pts[j - 1][0] || q[1] !== pts[j - 1][1]);
+        snapshot(); S.roads.splice(i, 1, ...[left, right].map(clean).filter((pts) => pts.length >= 2).map((pts) => ({ type: r.type, pts })));
+        changed(); toast('Tramo borrado'); return;
+      }
     }
-    toast('Tocá una calle o avenida que hayas dibujado');
+    // 2) calle de la grilla: se cierra ese tramo (las dos manzanas se unen); tocarlo otra vez lo vuelve a abrir
+    const vi = Math.round(x), hj = Math.round(y), dv = Math.abs(x - vi), dh = Math.abs(y - hj);
+    const key = dv <= dh ? `v,${vi},${Math.floor(y)}` : `h,${Math.floor(x)},${hj}`;
+    if (Math.min(dv, dh) < 0.18) {
+      snapshot(); S.cerradas = S.cerradas.includes(key) ? S.cerradas.filter((z) => z !== key) : [...S.cerradas, key];
+      changed(); toast(S.cerradas.includes(key) ? 'Tramo de calle sacado' : 'Tramo de calle repuesto'); return;
+    }
+    toast('Tocá una calle: se borra de a una cuadra');
   }
 }
+const gcd = (a, b) => (b ? gcd(b, a % b) : a);
 // pintar celdas: manzana de ciudad o plaza; si la primera ya era de ese tipo, el trazo borra
 function paintCell(x, y, mode) {
   const k = `${Math.floor(x)},${Math.floor(y)}`, key = tool === 'plaza' ? 'plazas' : 'manzanas', other = tool === 'plaza' ? 'manzanas' : 'plazas';
@@ -306,7 +339,7 @@ async function init() {
     const p = S.pieces[d.id];
     if ((p.v || 1) < (d.version || 1)) { if (d.celdaAntes) { p.x += d.celda[0] - d.celdaAntes[0]; p.y += d.celda[1] - d.celdaAntes[1]; } p.v = d.version; }
   }
-  S.plazas ||= []; S.manzanas ||= []; S.roads ||= []; S.order ||= defs.map((d) => d.id);
+  S.plazas ||= []; S.manzanas ||= []; S.cerradas ||= []; S.roads ||= []; S.order ||= defs.map((d) => d.id);
   for (const d of defs) if (!S.order.includes(d.id)) S.order.unshift(d.id);   // piezas nuevas: abajo de las que ya moviste
   resize(); fit();
   window.__cons = { get S() { return S; }, view, draw, tap, setTool, finishDraft, cellsOf };
