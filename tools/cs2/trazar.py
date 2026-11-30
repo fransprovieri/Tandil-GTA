@@ -9,7 +9,7 @@ LISTA = os.environ.get("LISTA", "calles_base.json")   # calles_resto.json: tramo
 t = json.load(open(os.path.join(ROOT, "data", "cs2", LISTA), encoding="utf-8"))
 desde = int(sys.argv[1]) if len(sys.argv) > 1 else 0
 hasta = int(sys.argv[2]) if len(sys.argv) > 2 else len(t)   # el juego se cierra después de ~450 tramos seguidos: ir por tandas
-PREFIJO = "Tandil%20calles%20" if LISTA == "calles_base.json" else "Tandil%20resto%20"
+PREFIJO = os.environ.get("PREFIJO") or {"calles_base.json": "Tandil%20calles%20", "calles_resto.json": "Tandil%20resto%20"}.get(LISTA, "Tandil%20rutas%20")
 SALTEAR = set() if LISTA != "calles_base.json" else {668}   # tramos que hacen cerrar el juego (668: Machado, 1 km)
 log, ok, fail = [], 0, 0
 for i, s in enumerate(t[desde:hasta], desde):
