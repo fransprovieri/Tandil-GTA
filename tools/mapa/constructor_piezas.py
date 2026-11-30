@@ -132,7 +132,7 @@ def caminos(lista):
     return out
 PIEZAS = [
     dict(id="centro", nombre="Centro y Plaza Independencia", poly=[(U_IN[0], V_IN[0]), (U_IN[-1], V_IN[0]), (U_IN[-1], V_IN[-1]), (U_IN[0], V_IN[-1])]),
-    dict(id="parque", nombre="Plaza Moreno, Parque y Dique", poly=PARQUE, caminos=caminos(CAMINOS_PARQUE)),
+    dict(id="parque", nombre="Plaza Moreno, Parque y Dique", poly=PARQUE),   # (las calles del lago se dibujan a mano con la herramienta Curva)
     # contornos marcados en las capturas (por calles reales, m reales u, v); cada uno con la grilla de su barrio
     dict(id="calvario", nombre="Monte Calvario", local=True, nota="cerro con el vía crucis; Payró, Paraguay, Mons. de Andrea",
          poly=[(-1490, 813), (-1129, 813), (-1129, 365), (-1559, 365), (-1790, 435), (-1780, 600), (-1620, 665), (-1490, 665)]),

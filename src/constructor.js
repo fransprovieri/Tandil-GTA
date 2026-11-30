@@ -22,6 +22,19 @@ const fresh = () => ({ version: 1, pieces: Object.fromEntries(defs.map((d) => [d
 // calles de las piezas (la vuelta al lago y sus conexiones): se dibujan como avenidas y se mueven con la pieza
 const pieceRoads = () => defs.flatMap((d) => (d.caminos || []).map((run) => ({ type: 'avenida', fija: true, pts: run.map(([a, b]) => [a + S.pieces[d.id].x, b + S.pieces[d.id].y]) })));
 const allRoads = () => [...pieceRoads(), ...S.roads];
+// puntos por donde pasa la calle: una recta usa sus puntos; una curva pasa suave por sus puntos de control
+function ptsOf(r) {
+  if (!r.curve || r.pts.length < 3) return r.pts;
+  const P = r.pts, out = [];
+  for (let k = 0; k + 1 < P.length; k++) {
+    const p0 = P[Math.max(0, k - 1)], p1 = P[k], p2 = P[k + 1], p3 = P[Math.min(P.length - 1, k + 2)];
+    for (let t = 0; t < 1; t += 1 / 10) {
+      const t2 = t * t, t3 = t2 * t;
+      out.push([0, 1].map((c) => 0.5 * (2 * p1[c] + (-p0[c] + p2[c]) * t + (2 * p0[c] - 5 * p1[c] + 4 * p2[c] - p3[c]) * t2 + (-p0[c] + 3 * p1[c] - 3 * p2[c] + p3[c]) * t3)));
+    }
+  }
+  out.push(P[P.length - 1]); return out;
+}
 // tipos de celda que se pintan: qué lista del diseño guarda cada uno
 const CELDAS = { manzana: 'manzanas', plaza: 'plazas', campo: 'campos', sierra: 'sierras' };
 // piezas en orden de dibujo: la última que se movió queda arriba (tapa a las de abajo donde se pisan)
@@ -61,7 +74,7 @@ function blockFree(i, j, outs) {
     for (const o of outs) if (inPoly(x, y, o) || polyDist(x, y, o) < m) { cut = true; break; }
     if (!cut) for (const r of allRoads()) {
       const hw = (TIPOS[r.type]?.w ?? 10) / 2 / PASO + m;
-      for (let k = 0; k + 1 < r.pts.length; k++) if (segDist(x, y, r.pts[k], r.pts[k + 1]) < hw) { cut = true; break; }
+      const q = ptsOf(r); for (let k = 0; k + 1 < q.length; k++) if (segDist(x, y, q[k], q[k + 1]) < hw) { cut = true; break; }
       if (cut) break;
     }
     if (!cut) free++;
@@ -123,7 +136,7 @@ function draw() {
   }
   lx.globalCompositeOperation = 'destination-out';
   for (const o of outs) { path(lx, o, true); lx.fill(); lx.lineWidth = W_CALLE * view.z / PASO; lx.stroke(); }
-  for (const r of allRoads()) { path(lx, r.pts, false); lx.lineCap = lx.lineJoin = 'round'; lx.lineWidth = ((TIPOS[r.type]?.w ?? 10) + W_CALLE) * view.z / PASO; lx.stroke(); }
+  for (const r of allRoads()) { path(lx, ptsOf(r), false); lx.lineCap = lx.lineJoin = 'round'; lx.lineWidth = ((TIPOS[r.type]?.w ?? 10) + W_CALLE) * view.z / PASO; lx.stroke(); }
   lx.globalCompositeOperation = 'source-over';
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(layer, 0, 0); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   // piezas (la de arriba tapa a la de abajo donde se pisan)
@@ -162,9 +175,11 @@ function drawRoad(r, isDraft) {
   const T = TIPOS[r.type] || TIPOS.calle;
   ctx.lineCap = ctx.lineJoin = 'round';
   const lw = Math.max(r.type === 'avenida' ? 6 : 3, (T.w * view.z) / PASO);
-  if (!isDraft) { path(ctx, r.pts, false); ctx.strokeStyle = COL.borde; ctx.lineWidth = lw + 2; ctx.stroke(); }
-  path(ctx, r.pts, false); ctx.strokeStyle = isDraft ? 'rgba(47,95,208,0.9)' : T.c; ctx.lineWidth = lw; ctx.stroke();
-  if (r.type === 'avenida' && !isDraft) { ctx.setLineDash([8, 8]); ctx.strokeStyle = 'rgba(150,145,135,0.7)'; ctx.lineWidth = 1.5; path(ctx, r.pts, false); ctx.stroke(); ctx.setLineDash([]); }
+  const rp = ptsOf(r);
+  if (!isDraft) { path(ctx, rp, false); ctx.strokeStyle = COL.borde; ctx.lineWidth = lw + 2; ctx.stroke(); }
+  path(ctx, rp, false); ctx.strokeStyle = isDraft ? 'rgba(47,95,208,0.9)' : T.c; ctx.lineWidth = lw; ctx.stroke();
+  if (r.type === 'avenida' && !isDraft) { ctx.setLineDash([8, 8]); ctx.strokeStyle = 'rgba(150,145,135,0.7)'; ctx.lineWidth = 1.5; path(ctx, rp, false); ctx.stroke(); ctx.setLineDash([]); }
+  if (r.curve && (tool === 'curva' || isDraft)) for (const q of r.pts) { const [a, b] = sc(...q); ctx.fillStyle = '#fff'; ctx.strokeStyle = '#2f5fd0'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(a, b, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
   if (isDraft) for (const q of r.pts) { const [a, b] = sc(...q); ctx.fillStyle = '#2f5fd0'; ctx.beginPath(); ctx.arc(a, b, 5, 0, Math.PI * 2); ctx.fill(); }
 }
 function status() {
@@ -177,7 +192,7 @@ function status() {
     const f = (q) => { const m = Math.hypot(q[0] - plaza[0], q[1] - plaza[1]) * PASO; return `${Math.round(m)} m (${Math.round(m / RUN)} s corriendo)`; };
     t += `Plaza Independencia → Plaza Moreno: ${f(mor)} · → dique: ${f(dique)}.`;
   }
-  t += { mover: ' Arrastrá una pieza: se imanta a las manzanas.', avenida: ' Tocá esquinas para trazar la avenida; tocá la última otra vez para terminar.', calle: ' Tocá esquinas para trazar la calle; tocá la última otra vez para terminar.', manzana: ' Tocá o arrastrá sobre los cuadrados para volverlos manzanas de ciudad (sobre una que ya es, la borra). Dos dedos: mover el mapa.', plaza: ' Tocá o arrastrá para volver cuadrados plaza o parque (sobre una que ya es, la borra). Dos dedos: mover el mapa.', campo: ' Tocá o arrastrá para poner campo (cultivos) alrededor de la ciudad.', sierra: ' Tocá o arrastrá para marcar dónde van las sierras (después llevan el relieve real).', zona: ` Pintá manzanas con la zona elegida: ${Object.values(ZONAS).map((z) => z.n).join(' · ')}. "Zonas automáticas" las propone solas.`, borrar: ' Tocá una calle: se borra de a una cuadra (las dibujadas y también las de la grilla, que unen dos manzanas; tocá otra vez para reponerla).' }[tool];
+  t += { mover: ' Arrastrá una pieza: se imanta a las manzanas.', avenida: ' Tocá esquinas para trazar la avenida; tocá la última otra vez para terminar.', calle: ' Tocá esquinas para trazar la calle; tocá la última otra vez para terminar.', manzana: ' Tocá o arrastrá sobre los cuadrados para volverlos manzanas de ciudad (sobre una que ya es, la borra). Dos dedos: mover el mapa.', plaza: ' Tocá o arrastrá para volver cuadrados plaza o parque (sobre una que ya es, la borra). Dos dedos: mover el mapa.', campo: ' Tocá o arrastrá para poner campo (cultivos) alrededor de la ciudad.', sierra: ' Tocá o arrastrá para marcar dónde van las sierras (después llevan el relieve real).', zona: ` Pintá manzanas con la zona elegida: ${Object.values(ZONAS).map((z) => z.n).join(' · ')}. "Zonas automáticas" las propone solas.`, curva: ' Tocá puntos por donde pasa la calle (sale curva y suave; se pega a esquinas y a puntas de otras calles). Tocá el último otra vez o Terminar. Para corregir, arrastrá los puntos blancos.', borrar: ' Tocá una calle: se borra de a una cuadra (las dibujadas y también las de la grilla, que unen dos manzanas; tocá otra vez para reponerla).' }[tool];
   info.textContent = t;
 }
 
@@ -213,12 +228,29 @@ function tap(x, y) {
     if (last && last[0] === q[0] && last[1] === q[1]) { finishDraft(); return; }
     draft.pts.push(q); syncFinish(); draw(); return;
   }
+  if (tool === 'curva') {
+    const tol = 14 / view.z; let q = [Math.round(x * 20) / 20, Math.round(y * 20) / 20];
+    const nodo = [Math.round(x), Math.round(y)]; if (Math.hypot(nodo[0] - x, nodo[1] - y) < tol) q = nodo;
+    for (const r of S.roads) for (const e of [r.pts[0], r.pts[r.pts.length - 1]]) if (Math.hypot(e[0] - x, e[1] - y) < tol) q = [...e];
+    if (!draft) draft = { type: document.getElementById('curvaSel').value, curve: true, pts: [] };
+    const last = draft.pts[draft.pts.length - 1];
+    if (last && Math.hypot(last[0] - q[0], last[1] - q[1]) < tol) { finishDraft(); return; }
+    draft.pts.push(q); syncFinish(); draw(); return;
+  }
   if (CELDAS[tool] || tool === 'zona') { snapshot(); paintCell(x, y, null); changed(); return; }
   if (tool === 'borrar') {
+    // 0) curva: se borra entera
+    { const tol = 12 / view.z;
+      for (let i = S.roads.length - 1; i >= 0; i--) {
+        const r = S.roads[i]; if (!r.curve) continue;
+        const q = ptsOf(r), hw = (TIPOS[r.type]?.w ?? 10) / 2 / PASO;
+        for (let k = 0; k + 1 < q.length; k++) if (segDist(x, y, q[k], q[k + 1]) < tol + hw) { snapshot(); S.roads.splice(i, 1); changed(); toast('Curva borrada'); return; }
+      } }
     // 1) calle o avenida dibujada: se borra sólo el tramo de una cuadra que tocaste (la calle queda partida en dos)
     const tol = 12 / view.z;
     for (let i = S.roads.length - 1; i >= 0; i--) {
       const r = S.roads[i], hw = (TIPOS[r.type]?.w ?? 10) / 2 / PASO;
+      if (r.curve) continue;
       for (let k = 0; k + 1 < r.pts.length; k++) {
         const a = r.pts[k], b = r.pts[k + 1];
         if (segDist(x, y, a, b) >= tol + hw) continue;
@@ -272,6 +304,10 @@ cv.addEventListener('pointerdown', (e) => {
   if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; act = { kind: 'pinch', d: Math.hypot(a[0] - b[0], a[1] - b[1]), z: view.z, mid: wd((a[0] + b[0]) / 2, (a[1] + b[1]) / 2) }; return; }
   const [x, y] = wd(sx, sy);
   act = { kind: 'pan', sx, sy, cx: view.cx, cy: view.cy, moved: false };
+  if (tool === 'curva' && !draft) {   // agarrar un punto de control de una curva hecha
+    const tol = 14 / view.z;
+    for (const r of S.roads) if (r.curve) { const i = r.pts.findIndex((q) => Math.hypot(q[0] - x, q[1] - y) < tol); if (i >= 0) { snapshot(); act = { kind: 'ctrl', r, i, moved: false }; return; } }
+  }
   if ((CELDAS[tool] || tool === 'zona') && e.button === 0) { snapshot(); act = { kind: 'paint', mode: paintCell(x, y, null), last: `${Math.floor(x)},${Math.floor(y)}` }; draw(); return; }
   if (tool === 'mover') {
     const id = hitPiece(x, y);
@@ -283,6 +319,7 @@ cv.addEventListener('pointermove', (e) => {
   const r = cv.getBoundingClientRect(), sx = e.clientX - r.left, sy = e.clientY - r.top;
   ptrs.set(e.pointerId, [sx, sy]);
   if (!act) return;
+  if (act.kind === 'ctrl') { const [x, y] = wd(sx, sy); act.r.pts[act.i] = [Math.round(x * 20) / 20, Math.round(y * 20) / 20]; act.moved = true; draw(); return; }
   if (act.kind === 'paint') {
     const [x, y] = wd(sx, sy), k = `${Math.floor(x)},${Math.floor(y)}`;
     if (k !== act.last) { act.last = k; paintCell(x, y, act.mode); draw(); }
@@ -308,6 +345,7 @@ function up(e) {
   const pos = ptrs.get(e.pointerId); ptrs.delete(e.pointerId);
   if (!act) return;
   if (act.kind === 'pinch') { act = null; return; }
+  if (act.kind === 'ctrl') { if (!act.moved) { undoStack.pop(); const [x, y] = wd(pos[0], pos[1]); act = null; tap(x, y); return; } act = null; changed(); return; }
   if (act.kind === 'paint') { act = null; changed(); return; }
   if (act.kind === 'pan' && !act.moved) { const [x, y] = wd(pos[0], pos[1]); if (tool === 'mover') { sel = null; draw(); } else tap(x, y); }
   if (act.kind === 'piece') {
