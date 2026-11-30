@@ -82,7 +82,7 @@ function draw() {
       // la calle se dibuja con un mínimo de pantalla para que siempre se lea; vereda gris y manzana clara y lisa
       const mv = Math.max(m, 2.5 / view.z), [x0, y0] = sc(i + mv, j + 1 - mv), [x1, y1] = sc(i + 1 - mv, j + mv);
       const plaza = plazas.has(`${i},${j}`), vw = Math.max(1, (2.5 / PASO) * view.z);
-      lx.fillStyle = '#b9b2a6'; lx.fillRect(x0, y0, x1 - x0, y1 - y0);
+      lx.fillStyle = '#e1ddd5'; lx.fillRect(x0, y0, x1 - x0, y1 - y0);   // vereda: gris muy clarito
       lx.fillStyle = plaza ? '#79a456' : '#f0e3c6'; lx.fillRect(x0 + vw, y0 + vw, x1 - x0 - 2 * vw, y1 - y0 - 2 * vw);
     }
   lx.globalCompositeOperation = 'destination-out';
