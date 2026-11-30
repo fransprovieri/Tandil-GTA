@@ -12,7 +12,8 @@ export async function loadTerrain(base = 'data/terreno/') {
   const meta = await (await fetch(base + 'altura.json')).json();
   const buf = await (await fetch(base + 'altura.bin')).arrayBuffer();
   const rasgos = await fetch(base + 'rasgos.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  return { meta, q: new Uint16Array(buf), rasgos };
+  const map = await fetch('data/map.json').then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  return { meta, q: new Uint16Array(buf), rasgos, map, gridAngle: map?.gridAngle ?? 0 };
 }
 
 export function createTerrain(data, cfg, scene, phys) {
@@ -44,13 +45,17 @@ export function createTerrain(data, cfg, scene, phys) {
     for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; if (F(m) < g) lo = m; else hi = m; }
     return (lo + hi) / 2;
   };
-  const toGame = (x, y) => { const r = Math.hypot(x, y); if (r === 0) return [0, 0]; const k = F(r) / r; return [x * k, y * k]; };
-  const toReal = (x, y) => { const r = Math.hypot(x, y); if (r === 0) return [0, 0]; const k = Finv(r) / r; return [x * k, y * k]; };
-  const GF = F(RF); // radio del centro plano, en el juego
+  // el achique va por los dos ejes de la cuadrícula de calles (u = a lo largo de Pinto, v = de Chacabuco): así toda
+  // calle de la cuadrícula sigue derecha (con un achique en círculos se curvaban). Cada eje usa F por separado.
+  const ga = data.gridAngle || 0, ca = Math.cos(ga), sa = Math.sin(ga);
+  const f1 = (t) => Math.sign(t) * F(Math.abs(t)), f1i = (t) => Math.sign(t) * Finv(Math.abs(t));
+  const toGame = (x, y) => { const u = x * ca + y * sa, v = -x * sa + y * ca, U = f1(u), V = f1(v); return [U * ca - V * sa, U * sa + V * ca]; };
+  const toReal = (x, y) => { const u = x * ca + y * sa, v = -x * sa + y * ca, U = f1i(u), V = f1i(v); return [U * ca - V * sa, U * sa + V * ca]; };
+  const GF = F(RF); // medio lado del centro plano (cuadrado alineado a las calles), en el juego
   // altura del juego en un punto del juego: el centro plano (altura 0, como el mapa de la plaza) y afuera la real
   // achicada, con una franja de transición de `blend` m
   const height = (gx, gy) => {
-    const [x, y] = toReal(gx, gy), r = Math.hypot(gx, gy);
+    const [x, y] = toReal(gx, gy), r = Math.max(Math.abs(gx * ca + gy * sa), Math.abs(-gx * sa + gy * ca)); // distancia "cuadrada"
     const f = THREE.MathUtils.smoothstep(r, GF - 20, GF - 20 + BL);
     return realH(x, y) * SV * ex * f;
   };
