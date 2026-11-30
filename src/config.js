@@ -294,36 +294,35 @@ const cfg = {
       { model: 'models/blender/edificio-522/model.glb', width: 17, height: 14.2, floors: 4, exactFloors: true, variants: 1, mirror: false },  // Belgrano 522: 2 locales + 3 pisos, 1264 triángulos · exactFloors = sólo en edificios de 4 niveles (no se aplasta); sin variantes de color ni espejo (tiene número escrito)
       // tanda 1 hecha en Blender sin IA (tools/tanda/tanda.py: ficha por edificio + biblioteca de texturas).
       // saStyle: false = no achicar su textura (ya viene pintada estilo GTA; el filtro la aplasta a 512)
-      { model: 'models/blender/tanda/t3_nueva_era/model.glb', width: 8.8, height: 6.6, floors: 1, saStyle: false },   // portón y cortina verdes, puerta con arco
-      { model: 'models/blender/tanda/t4_farmacia/model.glb', width: 9.2, height: 6.8, floors: 1, saStyle: false },    // local de dos arcos
-      { model: 'models/blender/tanda/t9_golosinas/model.glb', width: 7.6, height: 7.8, floors: 2, saStyle: false },   // local verde + persianas
-      { model: 'models/blender/tanda/t2_casa_deco/model.glb', width: 7.2, height: 8.4, floors: 2, saStyle: false },   // local + balconcito de hierro
+      { model: 'models/blender/tanda/t3_nueva_era/model.glb', width: 8.8, height: 6.6, floors: 1, saStyle: false, mirror: false },   // portón y cortina verdes, puerta con arco
+      { model: 'models/blender/tanda/t4_farmacia/model.glb', width: 9.2, height: 6.8, floors: 1, saStyle: false, mirror: false },    // local de dos arcos
+      { model: 'models/blender/tanda/t9_golosinas/model.glb', width: 7.6, height: 7.8, floors: 2, saStyle: false, mirror: false },   // local verde + persianas
+      { model: 'models/blender/tanda/t2_casa_deco/model.glb', width: 7.2, height: 8.4, floors: 2, saStyle: false, mirror: false },   // local + balconcito de hierro
       { model: 'models/blender/tanda/t5_art_deco/model.glb', width: 8.6, height: 7.6, floors: 2, saStyle: false },    // casa blanca, cochera de listones
       { model: 'models/blender/tanda/c4_balcon_hierro/model.glb', width: 9.3, height: 12.4, floors: 3, saStyle: false }, // antiguo con balcones de hierro y marquesina
-      { model: 'models/blender/tanda/c1_departamentos/model.glb', width: 10.1, floors: 6, saStyle: false,
+      { model: 'models/blender/tanda/c1_departamentos/model.glb', width: 10.1, floors: 6, saStyle: false, mirror: false,
         stack: { ground: 0.2442, top: 0.9419, floors: 4, groundHeight: 4.2, floorHeight: 3.0 } },                 // departamentos con balcones corridos; kiosco abajo
-      // tanda 5 (tools/tanda/tanda5.py): relleno genérico para todo el mapa (reemplaza a los moldeables)
-      { model: 'models/blender/tanda/n_a4/model.glb', width: 7.9, height: 5.6, floors: 1, saStyle: false },        // casa blanca con arcos
+      // tanda 5 (tools/tanda/tanda5.py): relleno genérico para todo el mapa (reemplaza a los moldeables); tipos que no estaban
       { model: 'models/blender/tanda/n_a6/model.glb', width: 9.1, height: 5.8, floors: 1, saStyle: false },        // casa colorada con postigos
-      { model: 'models/blender/tanda/n_chorizo/model.glb', width: 8.6, height: 5.4, floors: 1, saStyle: false },   // casa chorizo con postigos verdes
-      { model: 'models/blender/tanda/n_almacen/model.glb', width: 8.0, height: 5.2, floors: 1, saStyle: false },   // almacén con toldo a rayas
-      { model: 'models/blender/tanda/n_b4/model.glb', width: 7.2, height: 7.6, floors: 2, saStyle: false },        // frente antiguo con café
+      { model: 'models/blender/tanda/n_almacen/model.glb', width: 8.0, height: 5.2, floors: 1, saStyle: false, mirror: false },   // almacén con toldo a rayas
+      { model: 'models/blender/tanda/n_b4/model.glb', width: 7.2, height: 7.6, floors: 2, saStyle: false, mirror: false },        // frente antiguo con café
       { model: 'models/blender/tanda/n_b6/model.glb', width: 6.9, height: 8.4, floors: 2, saStyle: false },        // chalet de ladrillo con portón
       { model: 'models/blender/tanda/n_cochera/model.glb', width: 8.0, height: 6.8, floors: 2, saStyle: false },   // moderna con cochera y balcón
-      { model: 'models/blender/tanda/n_ladrillo3/model.glb', width: 9.0, height: 9.8, floors: 3, saStyle: false }, // 3 plantas de ladrillo visto
-      { model: 'models/blender/tanda/n_e1/model.glb', width: 11.0, floors: 7, saStyle: false,
-        stack: { ground: 0.2143, top: 0.8265, floors: 4, groundHeight: 4.2, floorHeight: 3.0 } },          // torre blanca de balcones corridos
-      { model: 'models/blender/tanda/n_t8/model.glb', width: 7.3, floors: 6, saStyle: false,
-        stack: { ground: 0.1955, top: 0.8436, floors: 4, groundHeight: 3.5, floorHeight: 2.9 } },          // torre angosta de ladrillo y blanco
+      { model: 'models/blender/tanda/n_ladrillo3/model.glb', width: 9.0, height: 9.8, floors: 3, saStyle: false, mirror: false }, // 3 plantas de ladrillo visto
+      { model: 'models/blender/tanda/n_jardin/model.glb', width: 9.0, height: 6.4, floors: 1, saStyle: false },      // casa retirada con jardín y reja
+      { model: 'models/blender/tanda/n_vidriado/model.glb', width: 10.0, height: 11.0, floors: 3, saStyle: false, mirror: false },  // oficinas con muro cortina
+      { model: 'models/blender/tanda/n_galeria/model.glb', width: 11.0, height: 8.2, floors: 2, saStyle: false, mirror: false },    // galería comercial
+      { model: 'models/blender/tanda/n_setentas/model.glb', width: 10.5, floors: 7, saStyle: false, mirror: false,
+        stack: { ground: 0.2111, top: 0.8556, floors: 4, groundHeight: 3.8, floorHeight: 2.9 } },          // torre de los 70 de ladrillo oscuro
       // tanda 2 (vuelta a la plaza). pinOnly = sólo en su lugar real (tienen su cartel propio)
       { model: 'models/blender/tanda/r02_cerveceria/model.glb', width: 20, height: 13, floors: 2, saStyle: false, pinOnly: true },
-      { model: 'models/blender/tanda/r04_comercial/model.glb', width: 15.2, height: 12, floors: 2, saStyle: false },
-      { model: 'models/blender/tanda/r06_casona/model.glb', width: 15.3, height: 13.5, floors: 2, saStyle: false },
+      { model: 'models/blender/tanda/r04_comercial/model.glb', width: 15.2, height: 12, floors: 2, saStyle: false, mirror: false },
+      { model: 'models/blender/tanda/r06_casona/model.glb', width: 15.3, height: 13.5, floors: 2, saStyle: false, mirror: false },
       { model: 'models/blender/tanda/r07_bar_casona/model.glb', width: 17.2, height: 10.8, floors: 2, saStyle: false, pinOnly: true },
-      { model: 'models/blender/tanda/r11_local_gris/model.glb', width: 16.1, height: 10, floors: 2, saStyle: false },
+      { model: 'models/blender/tanda/r11_local_gris/model.glb', width: 16.1, height: 10, floors: 2, saStyle: false, mirror: false },
       { model: 'models/blender/tanda/p02_oficina_hormigon/model.glb', width: 19.4, height: 10.5, floors: 2, saStyle: false },
-      { model: 'models/blender/tanda/p07_comercial_blanco/model.glb', width: 9.6, height: 7.6, floors: 2, saStyle: false },
-      { model: 'models/blender/tanda/p08_cafe_oliva/model.glb', width: 6.0, height: 8.3, floors: 2, saStyle: false },
+      { model: 'models/blender/tanda/p07_comercial_blanco/model.glb', width: 9.6, height: 7.6, floors: 2, saStyle: false, mirror: false },
+      { model: 'models/blender/tanda/p08_cafe_oliva/model.glb', width: 6.0, height: 8.3, floors: 2, saStyle: false, mirror: false },
       { model: 'models/blender/tanda/c03a_casa_beige/model.glb', width: 10.2, height: 7.8, floors: 1, saStyle: false },
       { model: 'models/blender/tanda/c03b_casa_gris/model.glb', width: 10.2, height: 7.8, floors: 1, saStyle: false },
       { model: 'models/blender/tanda/b03_bodegon/model.glb', width: 14.7, height: 7.2, floors: 1, saStyle: false, pinOnly: true },
@@ -337,11 +336,11 @@ const cfg = {
       // tanda 3 en el sorteo general (los de cartel propio quedan sólo en su lugar: cervecería, bodegón, palacete, Plaza Hotel)
       { model: 'models/blender/tanda/a5_basamento_torres/model.glb', width: 22.2, height: 4.4, floors: 1, saStyle: false, rare: 2 },   // basamento blanco con halls
       { model: 'models/blender/tanda/a6_casa_blanca_postigos/model.glb', width: 7.2, height: 7.6, floors: 2, saStyle: false },         // casa blanca con persianas de madera
-      { model: 'models/blender/tanda/a7_beige_balcones/model.glb', width: 12.3, floors: 6, saStyle: false,
+      { model: 'models/blender/tanda/a7_beige_balcones/model.glb', width: 12.3, floors: 6, saStyle: false, mirror: false,
         stack: { ground: 0.1905, top: 0.9577, floors: 5, groundHeight: 3.6, floorHeight: 2.9 } },             // beige de 6 pisos con balcones y fotocopiadora
       { model: 'models/blender/tanda/a2_torre_blanca/model.glb', width: 11.0, floors: 9, saStyle: false,
         stack: { ground: 0.1722, top: 0.9603, floors: 7, groundHeight: 5.2, floorHeight: 3.4 } },               // torre blanca de balcones profundos
-      { model: 'models/blender/tanda/a3_torre_ladrillo/model.glb', width: 8.0, floors: 8, saStyle: false,
+      { model: 'models/blender/tanda/a3_torre_ladrillo/model.glb', width: 8.0, floors: 8, saStyle: false, rare: 1.5,
         stack: { ground: 0.1339, top: 0.9606, floors: 7, groundHeight: 3.4, floorHeight: 3.0 } },              // torre de ladrillo con balcones blancos
       // esquinas (edificio entero con los dos frentes y la ochava; se estira a cada frente real)
       { model: 'models/blender/tanda/k4_esquina_moderna/model.glb', corner: true, floors: 3, height: 10.4, saStyle: false }, // esquina moderna con locales (tanda 1)
