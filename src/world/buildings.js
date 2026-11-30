@@ -209,6 +209,14 @@ export function buildBuildings(layout, cfg, renderer, mats, facades = null, kit 
     const cut = auto.clip(b, poly);
     if (cut === 'hide') continue;
     if (cut) { poly = G.ensureCCW(cut); n = poly.length; b = { ...b, fronts: [], front: null }; const cap = auto.capOf?.(b.id); if (cap && H > cap + 0.5) H = cap; }
+    // edificios del interior de la manzana (sin frente a la calle): con el estilo viejo pintado asomaban
+    // por encima de los modelos nuevos. No pasan del más alto de los modelos de frente que tengan cerca.
+    else if (!b.fronts?.length && B.capInterior !== false && auto.placements?.length) {
+      const c0 = G.centroid(poly), R = B.capInteriorRadius ?? 35;
+      let hMax = 0;
+      for (const p of auto.placements) if (p.H && G.dist(G.lerp2(p.a, p.c, 0.5), c0) < R) hMax = Math.max(hMax, p.H);
+      if (hMax && H > hMax + 0.5) H = hMax;
+    }
     if (kitF) {
       const isFront = (i, a, c) => (b.fronts ? b.fronts.includes(i) : !!(b.front && G.dist(G.lerp2(a, c, 0.5), G.lerp2(b.front[0], b.front[1], 0.5)) < 0.5));
       kitF.building(b, poly, H, wallCol, sideCol, isFront, r);

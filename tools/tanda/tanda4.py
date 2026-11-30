@@ -17,7 +17,8 @@ FICHAS = {}
 def ficha(f): FICHAS[f.__name__] = f; return f
 
 def stack_meta(W, H, G, FH, NF, floors_real, tags, depth=12, **kw):
-    return dict(width=W, floors=floors_real, tags=tags, depth=depth, pinOnly=True,
+    kw.setdefault("pinOnly", True)
+    return dict(width=W, floors=floors_real, tags=tags, depth=depth,
                 stack=dict(ground=round(G / H, 4), top=round((G + FH * NF) / H, 4), floors=NF, groundHeight=G, floorHeight=FH), **kw)
 
 def p_roller(w, h, col=(60, 58, 56)):

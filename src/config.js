@@ -174,6 +174,9 @@ const cfg = {
     // estirando un poco (si es menos de stretchMax m) o va un EDIFICIO MOLDEABLE hecho por
     // código (fillerBuilding.js: ventanas y puerta se acomodan a cualquier ancho y alto)
     fillers: true, stretchMax: 4, minFront: 1.5,          // (moldeables sólo como último recurso)
+    // noFillers: en vez de un moldeable, el modelo de al lado se estira para cubrir lo que sobra (en todo el
+    // mapa, como ya pasaba en la vuelta de la plaza). false = vuelven los moldeables
+    noFillers: true,
     // un edificio del mapa = una pieza (modelo o moldeable del ancho entero) si el frente mide
     // hasta singleMax m; los modelos se pueden estirar hasta singleStretch para entrar
     onePiece: true, singleMax: 20, singleStretch: 1.7,
@@ -299,6 +302,19 @@ const cfg = {
       { model: 'models/blender/tanda/c4_balcon_hierro/model.glb', width: 9.3, height: 12.4, floors: 3, saStyle: false }, // antiguo con balcones de hierro y marquesina
       { model: 'models/blender/tanda/c1_departamentos/model.glb', width: 10.1, floors: 6, saStyle: false,
         stack: { ground: 0.2442, top: 0.9419, floors: 4, groundHeight: 4.2, floorHeight: 3.0 } },                 // departamentos con balcones corridos; kiosco abajo
+      // tanda 5 (tools/tanda/tanda5.py): relleno genérico para todo el mapa (reemplaza a los moldeables)
+      { model: 'models/blender/tanda/n_a4/model.glb', width: 7.9, height: 5.6, floors: 1, saStyle: false },        // casa blanca con arcos
+      { model: 'models/blender/tanda/n_a6/model.glb', width: 9.1, height: 5.8, floors: 1, saStyle: false },        // casa colorada con postigos
+      { model: 'models/blender/tanda/n_chorizo/model.glb', width: 8.6, height: 5.4, floors: 1, saStyle: false },   // casa chorizo con postigos verdes
+      { model: 'models/blender/tanda/n_almacen/model.glb', width: 8.0, height: 5.2, floors: 1, saStyle: false },   // almacén con toldo a rayas
+      { model: 'models/blender/tanda/n_b4/model.glb', width: 7.2, height: 7.6, floors: 2, saStyle: false },        // frente antiguo con café
+      { model: 'models/blender/tanda/n_b6/model.glb', width: 6.9, height: 8.4, floors: 2, saStyle: false },        // chalet de ladrillo con portón
+      { model: 'models/blender/tanda/n_cochera/model.glb', width: 8.0, height: 6.8, floors: 2, saStyle: false },   // moderna con cochera y balcón
+      { model: 'models/blender/tanda/n_ladrillo3/model.glb', width: 9.0, height: 9.8, floors: 3, saStyle: false }, // 3 plantas de ladrillo visto
+      { model: 'models/blender/tanda/n_e1/model.glb', width: 11.0, floors: 7, saStyle: false,
+        stack: { ground: 0.2143, top: 0.8265, floors: 4, groundHeight: 4.2, floorHeight: 3.0 } },          // torre blanca de balcones corridos
+      { model: 'models/blender/tanda/n_t8/model.glb', width: 7.3, floors: 6, saStyle: false,
+        stack: { ground: 0.1955, top: 0.8436, floors: 4, groundHeight: 3.5, floorHeight: 2.9 } },          // torre angosta de ladrillo y blanco
       // tanda 2 (vuelta a la plaza). pinOnly = sólo en su lugar real (tienen su cartel propio)
       { model: 'models/blender/tanda/r02_cerveceria/model.glb', width: 20, height: 13, floors: 2, saStyle: false, pinOnly: true },
       { model: 'models/blender/tanda/r04_comercial/model.glb', width: 15.2, height: 12, floors: 2, saStyle: false },

@@ -426,7 +426,8 @@ export function createAutoFacades(cfg, layout, claimed) {
       }
       // vuelta de la plaza: sin moldeables. Su ancho se lo come el modelo de al lado (mejor uno no
       // fijado); si el frente queda sin ningún modelo, va el modelo de la biblioteca que mejor entre
-      if (nearRing(G.add(G.lerp2(a, c, 0.5), sh)) && seq.some((x) => x.filler)) {
+      // (con A.noFillers vale para todo el mapa: los moldeables sólo quedan donde no entra ningún modelo)
+      if ((A.noFillers || nearRing(G.add(G.lerp2(a, c, 0.5), sh))) && seq.some((x) => x.filler)) {
         if (!seq.some((x) => x.m)) { const mm = ringModel(L, b.H, poolF); if (mm) seq.splice(0, seq.length, { m: mm, w: L }); }
         for (let i = 0; i < seq.length; i++) {
           if (!seq[i].filler) continue;
