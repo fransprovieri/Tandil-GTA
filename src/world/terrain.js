@@ -25,18 +25,33 @@ export function createTerrain(data, cfg, scene, phys) {
     const fx = (x - x0) / cell, fy = (y - y0) / cell, i = Math.floor(fx), j = Math.floor(fy), u = fx - i, v = fy - j;
     return rq(i, j) * (1 - u) * (1 - v) + rq(i + 1, j) * u * (1 - v) + rq(i, j + 1) * (1 - u) * v + rq(i + 1, j + 1) * u * v;
   };
-  // ACHIQUE (config.terrain.warp): el centro (hasta centerRadius m de la plaza) queda a escala real y plano; afuera
-  // las distancias a la plaza se multiplican por `scale` (todo se acerca, en la misma dirección) y la altura por
-  // `heightScale`. Los objetos (calles, modelos) conservan su tamaño: sólo se mueve su posición.
-  const W = T.warp || { centerRadius: 1e9, scale: 1, heightScale: 1, blend: 1 };
-  const R0 = W.centerRadius, S = W.scale, SV = W.heightScale ?? 1, BL = W.blend ?? 150;
-  const toGame = (x, y) => { const r = Math.hypot(x, y); if (r <= R0 || r === 0) return [x, y]; const k = (R0 + (r - R0) * S) / r; return [x * k, y * k]; };
-  const toReal = (x, y) => { const r = Math.hypot(x, y); if (r <= R0 || r === 0) return [x, y]; const k = (R0 + (r - R0) / S) / r; return [x * k, y * k]; };
+  // ACHIQUE (config.terrain.warp), continuo alrededor de la plaza: cerca de la plaza las distancias se multiplican
+  // por `centerScale` (p. ej. 0,8 = cuadras al 80 %), desde `rampFrom` m (reales) el factor baja de a poco hasta
+  // `scale` en `rampTo` m, y de ahí para afuera queda en `scale`. Todo se acerca en la misma dirección. El centro
+  // (hasta `centerRadius` m reales) queda plano a la altura de la plaza; afuera la altura real x `heightScale`.
+  // Los objetos (calles, modelos) conservan su tamaño: sólo se mueve su posición.
+  const W = T.warp || {};
+  const SC = W.centerScale ?? 1, S = W.scale ?? 1, SV = W.heightScale ?? 1, BL = W.blend ?? 150;
+  const R1 = W.rampFrom ?? W.centerRadius ?? 330, R2 = Math.max(R1 + 1, W.rampTo ?? R1 + 1), RF = W.centerRadius ?? 330;
+  // radio del juego en función del radio real (integral del factor local, que baja lineal de SC a S entre R1 y R2)
+  const F = (r) => {
+    if (r <= R1) return SC * r;
+    if (r <= R2) { const t = r - R1; return SC * R1 + SC * t + (S - SC) * t * t / (2 * (R2 - R1)); }
+    return SC * R1 + (SC + S) / 2 * (R2 - R1) + S * (r - R2);
+  };
+  const Finv = (g) => { // inversa por bisección (F es creciente)
+    let lo = 0, hi = Math.max(1, g / Math.min(SC, S) + 1);
+    for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; if (F(m) < g) lo = m; else hi = m; }
+    return (lo + hi) / 2;
+  };
+  const toGame = (x, y) => { const r = Math.hypot(x, y); if (r === 0) return [0, 0]; const k = F(r) / r; return [x * k, y * k]; };
+  const toReal = (x, y) => { const r = Math.hypot(x, y); if (r === 0) return [0, 0]; const k = Finv(r) / r; return [x * k, y * k]; };
+  const GF = F(RF); // radio del centro plano, en el juego
   // altura del juego en un punto del juego: el centro plano (altura 0, como el mapa de la plaza) y afuera la real
   // achicada, con una franja de transición de `blend` m
   const height = (gx, gy) => {
     const [x, y] = toReal(gx, gy), r = Math.hypot(gx, gy);
-    const f = R0 > 1e8 ? 1 : THREE.MathUtils.smoothstep(r, R0 - 20, R0 - 20 + BL);
+    const f = THREE.MathUtils.smoothstep(r, GF - 20, GF - 20 + BL);
     return realH(x, y) * SV * ex * f;
   };
   // grilla del juego: el recuadro real pasado al juego

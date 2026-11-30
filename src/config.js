@@ -852,10 +852,10 @@ const cfg = {
   // ---------------------------------------------------------------------------
   terrain: {
     exaggeration: 1.0,        // multiplica la altura (1 = real; 1.3 = lomas más marcadas)
-    // achique del mapa: el centro (hasta centerRadius m de la plaza) a escala real y plano; afuera las distancias a
-    // la plaza x scale y la altura x heightScale (los objetos no cambian de tamaño). En terreno.html se puede probar
-    // con la dirección: terreno.html?s=0.45&h=0.7&centro=330
-    warp: { centerRadius: 330, scale: 0.45, heightScale: 0.7, blend: 200 },
+    // achique del mapa, continuo alrededor de la plaza: cuadras del centro x centerScale; desde rampFrom m (reales) el
+    // factor baja hasta scale en rampTo m. El centro (hasta centerRadius m reales) queda plano. Altura x heightScale.
+    // Los objetos no cambian de tamaño, sólo su posición. Prueba: terreno.html?cs=0.8&s=0.45&h=0.7 (cs=1 = centro real)
+    warp: { centerScale: 0.8, scale: 0.45, rampFrom: 350, rampTo: 900, centerRadius: 330, heightScale: 0.7, blend: 200 },
     chunk: 32,                // celdas por bloque (32 x 4 m = 128 m)
     // detalle por distancia: [hasta cuántos m, cada cuántas celdas un punto]; más allá del último no se dibuja
     lod: [[220, 1], [480, 2], [900, 4], [1600, 8]],
