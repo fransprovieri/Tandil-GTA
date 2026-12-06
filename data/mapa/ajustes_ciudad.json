@@ -563,6 +563,42 @@
     ],
     "r": 1100,
     "factor": 0.35
+   },
+   {
+    "nota": "sierras del oeste, cerca del lago (pedido: más bajas que las del este/sureste, que en la realidad son las más altas)",
+    "p": [
+     -1650,
+     -1150
+    ],
+    "r": 1400,
+    "factor": 0.5
+   },
+   {
+    "nota": "sierras del oeste (dos picos de ~190 m)",
+    "p": [
+     -3600,
+     600
+    ],
+    "r": 2000,
+    "factor": 0.5
+   },
+   {
+    "nota": "sierras del noroeste",
+    "p": [
+     -3700,
+     2400
+    ],
+    "r": 1600,
+    "factor": 0.6
+   },
+   {
+    "nota": "cerro solitario lejano del sureste (cono de ~250 m)",
+    "p": [
+     4350,
+     -3500
+    ],
+    "r": 1300,
+    "factor": 0.45
    }
   ],
   "exagerar": 1.8
