@@ -62,6 +62,19 @@
     <div id="info" class="hud">Cargando mapa…</div>
     <div id="fps" class="hud" style="right: 10px; top: 10px; display: none"></div>
     <div id="credit" class="hud">© OpenStreetMap contributors</div>
+    <script>
+      // errores a la vista (en el celular no hay consola): cartel rojo abajo, se cierra tocándolo
+      (() => {
+        let box = null;
+        const mostrar = (m) => {
+          if (!box) { box = document.createElement('div'); box.id = 'errores'; box.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:rgba(150,20,20,.92);color:#fff;font:12px/1.35 monospace;padding:8px;border-radius:6px;max-height:40vh;overflow:auto;white-space:pre-wrap'; box.onclick = () => { box.remove(); box = null; }; document.body.appendChild(box); }
+          box.textContent += (box.textContent ? '\n' : '') + m;
+        };
+        addEventListener('error', (e) => mostrar('Error: ' + (e.message || e.target?.src || e.target?.href || '?') + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : '')), true);
+        addEventListener('unhandledrejection', (e) => mostrar('Error: ' + (e.reason?.message || e.reason)));
+        const ce = console.error; console.error = (...a) => { ce(...a); mostrar(a.map((x) => x?.message || String(x)).join(' ')); };
+      })();
+    </script>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

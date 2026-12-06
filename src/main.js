@@ -20,6 +20,7 @@ import { createPost } from './post.js';
 import { applyGrime } from './world/grime.js';
 import { loading } from './loading.js';
 import { setupMobile } from './mobile.js';
+import { limitarTexturas, compactarTexturas } from './world/ciudad/perfil.js';
 setupMobile();
 
 // ---------- calidad (auto: celular/pantalla chica = baja) ----------
@@ -39,6 +40,7 @@ renderer.shadowMap.enabled = quality.shadows;
 const shadowSoft = cfg.sun.shadowSoftness ?? 0;
 renderer.shadowMap.type = shadowSoft > 0 ? THREE.VSMShadowMap : THREE.PCFSoftShadowMap;
 document.getElementById('app').appendChild(renderer.domElement);
+limitarTexturas(renderer);   // celular: texturas de 512 px como mucho (el iPhone cierra la página si se pasa de memoria)
 
 const scene = new THREE.Scene();
 scene.fog = new THREE.Fog(cfg.fog.color, cfg.fog.near, cfg.fog.far);
@@ -217,7 +219,7 @@ async function init() {
 }
 // deja que el navegador dibuje el cartel de carga entre paso y paso (el armado del mundo bloquea)
 // (con la pestaña en segundo plano no hay requestAnimationFrame: el setTimeout evita que se trabe)
-const tick = () => new Promise((r) => { requestAnimationFrame(() => setTimeout(r, 0)); setTimeout(r, 60); });
+const tick = () => new Promise((r) => { compactarTexturas(scene, renderer); requestAnimationFrame(() => setTimeout(r, 0)); setTimeout(r, 60); });
 init().catch((e) => { hud.textContent = 'Error: ' + e.message; loading.error(e.message); console.error(e); });
 
 function setHelp() {
@@ -297,8 +299,10 @@ function perf(dt) {
     fpsAcc = 0; fpsFrames = 0;
   }
 }
+let tCompactar = 4;
 function frame() {
   const dt = Math.min(0.1, clock.getDelta());
+  if ((tCompactar -= dt) < 0) { tCompactar = 4; compactarTexturas(scene, renderer); }   // (sólo en el celular)
   perf(dt);
   if (player) {
     input.update();
