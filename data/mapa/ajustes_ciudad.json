@@ -1,0 +1,570 @@
+{
+ "nota": "Ajustes del mapa diseñado sólo para el juego (ciudad.html), sin tocar el diseño (red.json). Unidades: celdas (1 celda = 116,8 m), x este, y norte. Después de cambiar algo: python tools\\mapa\\ciudad_manzanas.py",
+ "plazas": [
+  "-1,0",
+  "0,0"
+ ],
+ "relieve": {
+  "nota": "zonas donde se aplasta el relieve (el resto queda como en el diseño): rect [x0, y0, x1, y1] en celdas, factor (0 = plano, 1 = sin cambio) y transicion en m hasta volver a 1. aplanar = rectángulos que quedan totalmente planos (la plaza)",
+  "zonas": [
+   {
+    "nota": "el centro",
+    "rect": [
+     -4.0,
+     -2.0,
+     2.0,
+     3.0
+    ],
+    "factor": 0.3,
+    "transicion": 250
+   }
+  ],
+  "aplanar": [
+   [
+    -1.05,
+    -0.05,
+    1.05,
+    1.05
+   ]
+  ]
+ },
+ "quitar_calles": [
+  {
+   "nota": "calle entre las dos mitades de la Plaza Independencia",
+   "rect": [
+    -0.2,
+    0.03,
+    0.2,
+    0.97
+   ]
+  }
+ ],
+ "tren": {
+  "nota": "recorrido de la vía: entra por el este por la playa de la estación y sale hacia el norte en curva (como el real). Las calles que cruza se cortan; las avenidas la cruzan con paso a nivel.",
+  "pts": [
+   [
+    16,
+    4.5
+   ],
+   [
+    6.0,
+    4.5
+   ],
+   [
+    5.2,
+    4.55
+   ],
+   [
+    4.45,
+    4.8
+   ],
+   [
+    3.9,
+    5.3
+   ],
+   [
+    3.65,
+    6.0
+   ],
+   [
+    3.7,
+    6.7
+   ],
+   [
+    3.95,
+    7.3
+   ],
+   [
+    4.5,
+    7.9
+   ],
+   [
+    5.4,
+    8.6
+   ],
+   [
+    6.5,
+    9.3
+   ],
+   [
+    8.0,
+    10.0
+   ],
+   [
+    10.0,
+    10.8
+   ],
+   [
+    12.5,
+    11.6
+   ]
+  ],
+  "franja": 16,
+  "franja_estacion": [
+   5.3,
+   4.2,
+   10.5,
+   4.8
+  ],
+  "nota_franjas": "franja = ancho total en m de la vía fuera de la estación; franja_estacion = rectángulo [x0, y0, x1, y1] en celdas de la playa de vías; playa = de qué x a qué x (celdas) van las vías extra de la estación",
+  "playa": [
+   5.5,
+   10.4
+  ]
+ },
+ "parques": {
+  "nota": "puntos [x, y] en celdas: la manzana que los contiene pasa a parque",
+  "pts": [
+   [
+    -4.6,
+    -6.0
+   ]
+  ]
+ },
+ "calvario": {
+  "nota": "Monte Calvario con datos reales (OSM, por tools/mapa/zona_calvario.py: no editar a mano los puntos): escalinata recta desde el pie hasta la cruz, capilla Santa Gemma, Vía Crucis real con sus estaciones. Lo dibuja src/world/ciudad/calvario.js.",
+  "escalinata": [
+   [
+    -4.607,
+    4.0034
+   ],
+   [
+    -6.2217,
+    3.9944
+   ]
+  ],
+  "ancho": 8,
+  "cruz": [
+   -6.2902,
+   3.994
+  ],
+  "capilla": [
+   -5.0433,
+   3.3589
+  ],
+  "via_crucis": [
+   [
+    -4.607,
+    4.0034
+   ],
+   [
+    -4.6901,
+    3.8921
+   ],
+   [
+    -4.6943,
+    3.8099
+   ],
+   [
+    -4.7149,
+    3.7414
+   ],
+   [
+    -4.7628,
+    3.7003
+   ],
+   [
+    -4.7783,
+    3.6738
+   ],
+   [
+    -4.7877,
+    3.6567
+   ],
+   [
+    -4.8356,
+    3.6156
+   ],
+   [
+    -4.8682,
+    3.6062
+   ],
+   [
+    -4.9075,
+    3.6447
+   ],
+   [
+    -4.9572,
+    3.6336
+   ],
+   [
+    -4.9717,
+    3.6062
+   ],
+   [
+    -5.0146,
+    3.5942
+   ],
+   [
+    -5.0651,
+    3.5967
+   ],
+   [
+    -5.1019,
+    3.5865
+   ],
+   [
+    -5.149,
+    3.5308
+   ],
+   [
+    -5.2115,
+    3.4786
+   ],
+   [
+    -5.2577,
+    3.4623
+   ],
+   [
+    -5.3005,
+    3.4572
+   ],
+   [
+    -5.417,
+    3.4461
+   ],
+   [
+    -5.4872,
+    3.4409
+   ],
+   [
+    -5.5026,
+    3.4392
+   ],
+   [
+    -5.5659,
+    3.4024
+   ],
+   [
+    -5.6207,
+    3.3587
+   ],
+   [
+    -5.6387,
+    3.3005
+   ],
+   [
+    -5.6695,
+    3.2526
+   ],
+   [
+    -5.7551,
+    3.2235
+   ],
+   [
+    -5.839,
+    3.2132
+   ],
+   [
+    -5.8562,
+    3.2021
+   ],
+   [
+    -5.8861,
+    3.1969
+   ],
+   [
+    -5.9264,
+    3.2217
+   ],
+   [
+    -5.976,
+    3.2594
+   ],
+   [
+    -6.0368,
+    3.3099
+   ],
+   [
+    -6.0616,
+    3.3493
+   ],
+   [
+    -6.1447,
+    3.351
+   ],
+   [
+    -6.1755,
+    3.3296
+   ],
+   [
+    -6.2466,
+    3.333
+   ],
+   [
+    -6.3305,
+    3.3236
+   ],
+   [
+    -6.363,
+    3.3074
+   ],
+   [
+    -6.4255,
+    3.2997
+   ],
+   [
+    -6.4914,
+    3.2877
+   ],
+   [
+    -6.5205,
+    3.3159
+   ],
+   [
+    -6.4555,
+    3.4264
+   ],
+   [
+    -6.4161,
+    3.4418
+   ],
+   [
+    -6.3433,
+    3.4521
+   ],
+   [
+    -6.2911,
+    3.4812
+   ],
+   [
+    -6.2363,
+    3.5274
+   ],
+   [
+    -6.2038,
+    3.5745
+   ],
+   [
+    -6.2063,
+    3.6113
+   ],
+   [
+    -6.1849,
+    3.6473
+   ],
+   [
+    -6.1824,
+    3.7038
+   ],
+   [
+    -6.1866,
+    3.7543
+   ],
+   [
+    -6.1875,
+    3.7945
+   ],
+   [
+    -6.1507,
+    3.8399
+   ],
+   [
+    -6.1413,
+    3.8801
+   ],
+   [
+    -6.1455,
+    3.9247
+   ],
+   [
+    -6.1875,
+    3.9469
+   ],
+   [
+    -6.2132,
+    3.9435
+   ]
+  ],
+  "frente": [
+   1,
+   0.25
+  ],
+  "caminos": [],
+  "estaciones": [
+   [
+    -4.7149,
+    3.5985
+   ],
+   [
+    -5.1764,
+    3.5685
+   ],
+   [
+    -5.6062,
+    3.4024
+   ],
+   [
+    -5.6361,
+    3.2551
+   ],
+   [
+    -5.8767,
+    3.1661
+   ],
+   [
+    -6.0574,
+    3.3527
+   ],
+   [
+    -6.2885,
+    3.345
+   ],
+   [
+    -6.4546,
+    3.3579
+   ],
+   [
+    -6.2714,
+    3.4589
+   ],
+   [
+    -6.1875,
+    3.5959
+   ],
+   [
+    -6.2235,
+    3.7577
+   ],
+   [
+    -6.1276,
+    3.9084
+   ],
+   [
+    -6.0582,
+    4.0068
+   ],
+   [
+    -5.8827,
+    3.9991
+   ]
+  ]
+ },
+ "lago": {
+  "nota": "Lago del Fuerte: dique (cresta en celdas; 'alto' = m del muro sobre el parque del pie; 'explanada' = polígono del parque de abajo, que sube con 'pendiente' después de 'llano' m); molino = chimenea del Molino de Fugl; caneria = muro de salida del arroyo (pos y el punto al que mira). Calles, senderos, estacionamientos, etc. de la zona: OSM (tools/mapa/dique_zona.py -> public/data/ciudad/zona_dique.json).",
+  "dique": {
+   "pts": [
+    [
+     -2.07,
+     -9.38
+    ],
+    [
+     -0.59,
+     -10.28
+    ],
+    [
+     0.22,
+     -10.7
+    ]
+   ],
+   "alto": 9,
+   "sobre_agua": 2.6,
+   "explanada": [
+    [
+     -2.07,
+     -9.38
+    ],
+    [
+     -2.0,
+     -9.12
+    ],
+    [
+     -1.5,
+     -8.92
+    ],
+    [
+     -0.6,
+     -8.86
+    ],
+    [
+     0.25,
+     -8.78
+    ],
+    [
+     0.9,
+     -8.8
+    ],
+    [
+     0.92,
+     -9.6
+    ],
+    [
+     0.7,
+     -10.1
+    ],
+    [
+     0.22,
+     -10.7
+    ]
+   ],
+   "pendiente": 0.01,
+   "llano": 95
+  },
+  "molino": [
+   -0.757,
+   -9.293
+  ],
+  "caneria": {
+   "pos": [
+    -0.2466,
+    -9.6858
+   ],
+   "mira": [
+    -0.33,
+    -9.85
+   ]
+  },
+  "costa": {
+   "nota": "orilla este (bosque): el relieve satelital incluye la copa de los árboles; ahí el suelo no sube más que base + pendiente·distancia a la orilla, hasta 'hasta' m",
+   "rect": [
+    -1.8,
+    -15.2,
+    1.2,
+    -10.6
+   ],
+   "base": 1.5,
+   "pendiente": 0.12,
+   "hasta": 120
+  }
+ },
+ "calles_nuevas": {
+  "nota": "calles que se agregan (puntos en celdas; cada punta se engancha a la esquina o calle más cercana a menos de 0,12 celdas)",
+  "lista": []
+ },
+ "cambiar_tipo": {
+  "nota": "calles que cambian de tipo: las de centro dentro del rect (celdas) con ese tipo y ancho",
+  "lista": []
+ },
+ "manzanas": {
+  "nota": "puntos [x, y] en celdas: la manzana que los contiene pasa a ser manzana común (con edificios) de la zona dada (centro / barrio / afueras)",
+  "pts": [
+   {
+    "p": [
+     1.48,
+     -3.53
+    ],
+    "zona": "barrio",
+    "nota": "al lado del Cerrito: en el diseño era verde"
+   }
+  ]
+ },
+ "sierras": {
+  "nota": "sierras más cerca (ciudad_terreno.py): afuera del rectángulo de la ciudad + margen (m, no se toca) el relieve real con un zoom 'acercar' desde el centro de la ciudad; se mezcla en 'transicion' m",
+  "acercar": 2.3,
+  "margen": 100,
+  "transicion": 400,
+  "suavizado": 40,
+  "achicar": [
+   {
+    "nota": "cerro pegado al lago (Cruz del Cerro / Parque Bicentenario): versión mini",
+    "p": [
+     968,
+     -1840
+    ],
+    "r": 1100,
+    "factor": 0.35
+   }
+  ],
+  "exagerar": 1.8
+ }
+}

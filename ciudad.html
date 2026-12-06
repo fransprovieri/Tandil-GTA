@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>Tandil — la ciudad</title>
+    <style>
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #b9d8e8; font-family: system-ui, sans-serif; }
+      #app { position: fixed; inset: 0; }
+      canvas { touch-action: none; display: block; }
+      .hud { position: fixed; color: #fff; text-shadow: 0 1px 3px #000c; font-size: 13px; pointer-events: none; }
+      #help { left: 10px; top: 10px; max-width: 70vw; }
+      #info { left: 10px; bottom: 10px; }
+      #fps { right: 10px; top: 10px; }
+      #touch { display: none; position: fixed; inset: 0; pointer-events: none; }
+      #stick-base { display: none; position: absolute; width: 110px; height: 110px; border-radius: 50%;
+        background: rgba(255,255,255,0.12); border: 2px solid rgba(255,255,255,0.45); }
+      #stick-base.home { opacity: 0.55; }
+      #stick-knob { position: absolute; left: 30px; top: 30px; width: 50px; height: 50px; border-radius: 50%; background: rgba(255,255,255,0.55); }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="help" class="hud">Cargando la ciudad…</div>
+    <div id="info" class="hud"></div>
+    <div id="fps" class="hud"></div>
+    <div id="touch"><div id="stick-base"><div id="stick-knob"></div></div></div>
+    <script>
+      // errores de la página (para la prueba automática: tools/mapa/probar_juego.py)
+      window.__errores = [];
+      addEventListener('error', (e) => window.__errores.push(String(e.message || e)));
+      addEventListener('unhandledrejection', (e) => window.__errores.push('promesa: ' + String(e.reason && e.reason.message || e.reason)));
+      { const ce = console.error; console.error = (...a) => { window.__errores.push(a.map(String).join(' ')); ce.apply(console, a); }; }
+      // en la prueba automática, si el juego no llega a cargar, igual se mandan los errores
+      { const pp = new URLSearchParams(location.search).get('prueba');
+        if (pp) setTimeout(() => { if (!window.__ciudad) fetch(`http://127.0.0.1:${pp}/guardar?nombre=resultado.json`, { method: 'POST',
+          body: JSON.stringify({ no_cargo: true, tiempo_carga_s: 999, errores: window.__errores, camaras: [] }) }); }, 120000); }
+    </script>
+    <script type="module" src="/src/ciudad.js"></script>
+  </body>
+</html>

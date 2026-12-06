@@ -1,0 +1,1 @@
+{"recuadro_celdas": [-0.3, 5.7, 3.3, 8.3], "m_por_px": 0.6, "ancho": 700, "alto": 506, "zoom": 17, "fuente": "Esri World Imagery (s\u00f3lo referencia)", "nota": "p\u00edxel (i, j) -> x = x0\u00b7116,8 + (i+0,5)\u00b7m_por_px, z = y1\u00b7116,8 \u2212 (j+0,5)\u00b7m_por_px"}

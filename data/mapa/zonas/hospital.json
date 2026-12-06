@@ -1,0 +1,28 @@
+{
+  "nota": "Hospital Ramón Santamarina: edificios reales del hospital.",
+  "pieza": "hospital",
+  "arboles": {
+    "satelite": "parques",
+    "especies": {
+      "frondoso": 0.8,
+      "alamo": 0.2
+    }
+  },
+  "satelite": {
+    "z": 17,
+    "m_por_px": 0.6,
+    "margen_celdas": 0.3
+  },
+  "sv": {
+    "paso_m": 30
+  },
+  "copas": {
+    "brillo": [
+      14,
+      70
+    ],
+    "textura": 5,
+    "espaciado_m": 6
+  },
+  "edificios": true
+}

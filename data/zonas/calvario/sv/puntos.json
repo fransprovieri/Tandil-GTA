@@ -1,0 +1,642 @@
+[
+{
+"pano": "lvOs2uqOCfnl-XtYR5Fx4w",
+"lat": -37.32762129256683,
+"lon": -59.15178830933235,
+"x": -481.4,
+"z": 468.1,
+"rumbos": [
+245,
+335,
+65,
+155
+],
+"calle": "Avenida Monseñor de Andrea",
+"tipo": "tertiary",
+"fecha": "2024-03"
+},
+{
+"pano": "A-zQGx1m0xzyJ-smdO6xIg",
+"lat": -37.32774132480457,
+"lon": -59.15211268547895,
+"x": -507.0,
+"z": 468.3,
+"rumbos": [
+245,
+335,
+65,
+155
+],
+"calle": "Avenida Monseñor de Andrea",
+"tipo": "tertiary",
+"fecha": "2024-03"
+},
+{
+"pano": "FUCmBZNYHUxycL2nsop96A",
+"lat": -37.32715408078803,
+"lon": -59.15443652997765,
+"x": -635.2,
+"z": 583.9,
+"rumbos": [
+66,
+156,
+246,
+336
+],
+"calle": "Viamonte",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "zldvgQrtI-QbFLAxjzOW3A",
+"lat": -37.32704228629182,
+"lon": -59.15413046099965,
+"x": -610.8,
+"z": 583.6,
+"rumbos": [
+66,
+156,
+246,
+336
+],
+"calle": "Viamonte",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "9oZ4HHs2spQKfgcscBeYXg",
+"lat": -37.32692943658135,
+"lon": -59.1538215012171,
+"x": -586.3,
+"z": 583.3,
+"rumbos": [
+66,
+156,
+246,
+336
+],
+"calle": "Viamonte",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "L5Tk1tBcW8YwghW76tQ89A",
+"lat": -37.3268493881225,
+"lon": -59.15360437112491,
+"x": -569.1,
+"z": 583.1,
+"rumbos": [
+64,
+154,
+244,
+334
+],
+"calle": "Viamonte",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "cg04xcc9li_YpyjDXxAcjA",
+"lat": -37.32672794924118,
+"lon": -59.15327534703796,
+"x": -543.1,
+"z": 582.9,
+"rumbos": [
+64,
+154,
+244,
+334
+],
+"calle": "Viamonte",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "yNcEmDmB2_5Rt1MeySIrwA",
+"lat": -37.32661401534025,
+"lon": -59.15296673989212,
+"x": -518.8,
+"z": 582.7,
+"rumbos": [
+64,
+154,
+244,
+334
+],
+"calle": "Viamonte",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "nbMKSaUNYTT9bpUKnOnq_Q",
+"lat": -37.33175090722653,
+"lon": -59.15539916699997,
+"x": -877.8,
+"z": 254.4,
+"rumbos": [
+269,
+359,
+89,
+179
+],
+"calle": "Paraguay",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "uYZzDkyDeQeLYdMmcE-Bkg",
+"lat": -37.3317609547498,
+"lon": -59.15574037657712,
+"x": -900.0,
+"z": 264.2,
+"rumbos": [
+269,
+359,
+89,
+179
+],
+"calle": "Paraguay",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "wN2Xms7_ICVkVmSD55bg6A",
+"lat": -37.33176767002254,
+"lon": -59.1559667986572,
+"x": -914.8,
+"z": 270.7,
+"rumbos": [
+269,
+359,
+89,
+179
+],
+"calle": "Paraguay",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "iSNFKZ1lGT7P6S4YeW55cA",
+"lat": -37.33177219862694,
+"lon": -59.15635278617396,
+"x": -939.6,
+"z": 282.3,
+"rumbos": [
+270,
+0,
+90,
+180
+],
+"calle": "Paraguay",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "xdBn3Wyxd_AuOvqrXaA1PA",
+"lat": -37.3317674314254,
+"lon": -59.15669776627934,
+"x": -961.5,
+"z": 293.4,
+"rumbos": [
+270,
+0,
+90,
+180
+],
+"calle": "Paraguay",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "Dr2D3R6bARbfFlhHypLmbQ",
+"lat": -37.33176268702013,
+"lon": -59.15703897945522,
+"x": -983.2,
+"z": 304.4,
+"rumbos": [
+270,
+0,
+90,
+180
+],
+"calle": "Paraguay",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "CAoSFkNJSE0wb2dLRUlDQWdJQzQ5UExoTGc.",
+"lat": -37.32877692141916,
+"lon": -59.15490706979908,
+"x": -729.6,
+"z": 469.8,
+"rumbos": [
+232,
+322,
+52,
+142
+],
+"calle": "path",
+"tipo": "path",
+"fecha": "2019-01"
+},
+{
+"pano": "CAoSF0NJSE0wb2dLRUlDQWdJQzQ5T2JZaXdF",
+"lat": -37.32886217366705,
+"lon": -59.15512867101949,
+"x": -747.7,
+"z": 469.6,
+"rumbos": [
+266,
+356,
+86,
+176
+],
+"calle": "path",
+"tipo": "path",
+"fecha": "2019-01"
+},
+{
+"pano": "CAoSFkNJSE0wb2dLRUlDQWdJRDRtYnZaYVE.",
+"lat": -37.32868637286264,
+"lon": -59.15477440717947,
+"x": -717.2,
+"z": 473.0,
+"rumbos": [
+70,
+160,
+250,
+340
+],
+"calle": "footway",
+"tipo": "footway",
+"fecha": "2017-04"
+},
+{
+"pano": "CAoSF0NJSE0wb2dLRUlDQWdJRDRtYXZuMkFF",
+"lat": -37.32854970172717,
+"lon": -59.15437116276299,
+"x": -685.3,
+"z": 471.7,
+"rumbos": [
+70,
+160,
+250,
+340
+],
+"calle": "footway",
+"tipo": "footway",
+"fecha": "2017-04"
+},
+{
+"pano": "KFQYgdVA4sN7DUDFup4hHA",
+"lat": -37.33175941402281,
+"lon": -59.15727591900161,
+"x": -998.2,
+"z": 312.1,
+"rumbos": [
+342,
+72,
+162,
+252
+],
+"calle": "Fray Justo Santa María de Oro",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "q2Z_CaT1GHrAp_P6rCOaag",
+"lat": -37.33177384571853,
+"lon": -59.15623422960702,
+"x": -932.1,
+"z": 278.5,
+"rumbos": [
+247,
+337,
+67,
+157
+],
+"calle": "Alberto Danza",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "CAoSF0NJSE0wb2dLRUlDQWdJREVwNVB2X0FF",
+"lat": -37.32893836937263,
+"lon": -59.15489489006781,
+"x": -735.2,
+"z": 457.4,
+"rumbos": [
+120,
+210,
+300,
+30
+],
+"calle": "footway",
+"tipo": "footway",
+"fecha": "2017-01"
+},
+{
+"pano": "CAoSFkNJSE0wb2dLRUlDQWdJQzQ5TnEwR2c.",
+"lat": -37.32879979765985,
+"lon": -59.15471972989306,
+"x": -718.0,
+"z": 462.7,
+"rumbos": [
+355,
+85,
+175,
+265
+],
+"calle": "footway",
+"tipo": "footway",
+"fecha": "2019-01"
+},
+{
+"pano": "fbMB-WeWpXRgVYVK-xVqlQ",
+"lat": -37.3288414888165,
+"lon": -59.15084488956456,
+"x": -467.5,
+"z": 352.4,
+"rumbos": [
+255,
+345,
+75,
+165
+],
+"calle": "footway",
+"tipo": "footway",
+"fecha": "2024-03"
+},
+{
+"pano": "EfmENBVhwl1GahluOeUNTw",
+"lat": -37.33126136729953,
+"lon": -59.15348914687721,
+"x": -733.9,
+"z": 235.3,
+"rumbos": [
+64,
+154,
+244,
+334
+],
+"calle": "Paraguay",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "BmOmW5ssPIatG43w_ePr7Q",
+"lat": -37.33114108413643,
+"lon": -59.15316748340754,
+"x": -707.7,
+"z": 235.2,
+"rumbos": [
+64,
+154,
+244,
+334
+],
+"calle": "Paraguay",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "Ii7OFSCNGdDSMjoyRWhiow",
+"lat": -37.3310311086117,
+"lon": -59.1528651853532,
+"x": -683.6,
+"z": 234.9,
+"rumbos": [
+64,
+154,
+244,
+334
+],
+"calle": "Paraguay",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "dJCoJ84Q33_xYwZUCZNPqw",
+"lat": -37.330917897122,
+"lon": -59.15255088378659,
+"x": -658.7,
+"z": 234.5,
+"rumbos": [
+64,
+154,
+244,
+334
+],
+"calle": "Paraguay",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "JbXpfm4h9mPPuOj0X2zVDg",
+"lat": -37.33080029892886,
+"lon": -59.15222571788649,
+"x": -632.9,
+"z": 234.0,
+"rumbos": [
+64,
+154,
+244,
+334
+],
+"calle": "Paraguay",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "784ZOSThpm9DasPMrZAgjQ",
+"lat": -37.33068459247142,
+"lon": -59.15190712448292,
+"x": -607.6,
+"z": 233.7,
+"rumbos": [
+64,
+154,
+244,
+334
+],
+"calle": "Paraguay",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "LWV3Y80fe5T8gBsAdRBSyQ",
+"lat": -37.33043543819198,
+"lon": -59.15127072874254,
+"x": -556.6,
+"z": 234.4,
+"rumbos": [
+66,
+156,
+246,
+336
+],
+"calle": "Paraguay",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "h6D0PlSiUKBuEIrngSurzQ",
+"lat": -37.3303106734629,
+"lon": -59.15096510574288,
+"x": -532.0,
+"z": 235.2,
+"rumbos": [
+66,
+156,
+246,
+336
+],
+"calle": "Paraguay",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "mZhB2kWALKo0XdbR-Ea4tg",
+"lat": -37.3296098063774,
+"lon": -59.15039197704365,
+"x": -467.8,
+"z": 275.2,
+"rumbos": [
+155,
+245,
+335,
+65
+],
+"calle": "Payró",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "fuSXyGMK8x92VgIsqHNXQA",
+"lat": -37.32984840864503,
+"lon": -59.15025160867272,
+"x": -468.0,
+"z": 251.1,
+"rumbos": [
+155,
+245,
+335,
+65
+],
+"calle": "Payró",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "iVPvB02v1HwNLREzT-j1gw",
+"lat": -37.32778367149501,
+"lon": -59.15222738270568,
+"x": -516.1,
+"z": 468.4,
+"rumbos": [
+72,
+162,
+252,
+342
+],
+"calle": "footway",
+"tipo": "footway",
+"fecha": "2024-03"
+},
+{
+"pano": "CAoSFkNJSE0wb2dLRUlDQWdJRGUxZWZiVkE.",
+"lat": -37.32852840757155,
+"lon": -59.15237309828233,
+"x": -554.3,
+"z": 417.7,
+"rumbos": [
+141,
+231,
+321,
+51
+],
+"calle": "footway",
+"tipo": "footway",
+"fecha": "2022-10"
+},
+{
+"pano": "CAoSFkNJSE0wb2dLRUlDQWdJRDRvOERmWnc.",
+"lat": -37.32884317855252,
+"lon": -59.15247561625985,
+"x": -573.1,
+"z": 397.4,
+"rumbos": [
+233,
+323,
+53,
+143
+],
+"calle": "footway",
+"tipo": "footway",
+"fecha": "2019-03"
+},
+{
+"pano": "sz5lnYkIVzFk2qiAKm9vxA",
+"lat": -37.33016244614096,
+"lon": -59.15188960011722,
+"x": -586.1,
+"z": 276.2,
+"rumbos": [
+153,
+243,
+333,
+63
+],
+"calle": "Ezeiza",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "eBSvYNlk2p2xScF0eGx4rQ",
+"lat": -37.33040834699511,
+"lon": -59.15173477245465,
+"x": -585.6,
+"z": 251.1,
+"rumbos": [
+153,
+243,
+333,
+63
+],
+"calle": "Ezeiza",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "zvXUnAxQ3jMAw2GCvozQKg",
+"lat": -37.3311020274249,
+"lon": -59.15306189806071,
+"x": -699.2,
+"z": 235.2,
+"rumbos": [
+335,
+65,
+155,
+245
+],
+"calle": "Chaco",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "kS6bRRaJDnZM03VfTwabpQ",
+"lat": -37.33162391887746,
+"lon": -59.15445878638305,
+"x": -812.6,
+"z": 235.6,
+"rumbos": [
+336,
+66,
+156,
+246
+],
+"calle": "12 de Octubre",
+"tipo": "residential",
+"fecha": "2024-03"
+}
+]

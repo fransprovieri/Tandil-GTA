@@ -56,5 +56,5 @@ export default defineConfig({
   base: './',
   // sólo se ignora la carpeta data/ de la raíz (datos crudos); public/data sí se sirve
   server: { watch: { ignored: ['**/streetview/**', '**/Imagenes referencia/**', '**/Modelos 3D meshy/**', resolve('data').replace(/\\/g, '/') + '/**'] } },
-  build: { target: 'es2022', rollupOptions: { input: { main: resolve('index.html'), review: resolve('review.html'), kit: resolve('kit.html'), models: resolve('models.html'), terreno: resolve('terreno.html'), editor: resolve('editor.html'), constructor: resolve('constructor.html'), red: resolve('red.html') } } },
+  build: { target: 'es2022', rollupOptions: { input: { main: resolve('index.html'), review: resolve('review.html'), kit: resolve('kit.html'), models: resolve('models.html'), terreno: resolve('terreno.html'), editor: resolve('editor.html'), constructor: resolve('constructor.html'), red: resolve('red.html'), ciudad: resolve('ciudad.html') } } },
 });

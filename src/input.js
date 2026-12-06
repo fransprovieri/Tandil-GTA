@@ -53,7 +53,7 @@ export function createInput(canvas, cfg) {
   addEventListener('mouseup', () => (dragging = false));
   addEventListener('mousemove', (e) => {
     const free = !state.freeView && cfg.cameraFollow.freeLook !== false && over && !state.isTouch && (lockFailed || cfg.cameraFollow.freeLook === true);
-    if (document.pointerLockElement === canvas || dragging || free) {
+    if (!state.freeView && (document.pointerLockElement === canvas || dragging || free)) {   // (en la vista libre el mouse es de la órbita)
       state.lookDX += e.movementX; state.lookDY += e.movementY;
       state.lastLookTime = performance.now();
     }
@@ -142,11 +142,14 @@ export function createInput(canvas, cfg) {
       state.run = k('ShiftLeft') || k('ShiftRight');   // esprint
       state.walk = k('KeyC') || k('AltLeft');           // caminar despacio
       // girar la cámara con Q / E (por si el mouse no se puede capturar)
-      state.lookDX += ((k('KeyE') ? 1 : 0) - (k('KeyQ') ? 1 : 0)) * 14;
-      // giro continuo con el mouse cerca del borde (modo sin captura)
-      if (freeMode()) { state.lookDX += edgeX * (cfg.cameraFollow.edgeSpeed ?? 16); state.lookDY += edgeY * (cfg.cameraFollow.edgeSpeed ?? 16) * 0.5; }
+      if (!state.freeView) state.lookDX += ((k('KeyE') ? 1 : 0) - (k('KeyQ') ? 1 : 0)) * 14;
+      // giro continuo con el mouse cerca del borde de los costados (modo sin captura). Arriba y abajo no: la
+      // inclinación tiene tope, y con el cursor escondido pegado al borde la cámara quedaba trabada mirando al piso
+      if (freeMode()) state.lookDX += edgeX * (cfg.cameraFollow.edgeSpeed ?? 16);
     } else state.run = !!state.touchRun;
   };
+  // al volver a jugar (después de la vista libre o de aparecer): sin giros pendientes
+  state.resetLook = () => { state.lookDX = state.lookDY = state.zoom = 0; edgeX = edgeY = 0; };
   state.consumeLook = () => { const r = [state.lookDX, state.lookDY, state.zoom]; state.lookDX = state.lookDY = state.zoom = 0; return r; };
   return state;
 }

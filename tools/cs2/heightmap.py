@@ -14,7 +14,7 @@ from PIL import Image
 ROOT = r"F:\Tandil GTA"
 ESCALA = float(sys.argv[1]) if len(sys.argv) > 1 else 0.8
 VERT = float(sys.argv[2]) if len(sys.argv) > 2 else 0.8
-BASE = 60.0                       # m: la parte más baja queda a esta altura (CS2 usa 0..ALTO m)
+BASE = float(sys.argv[3]) if len(sys.argv) > 3 else 500.0                       # m: la parte más baja queda a esta altura (CS2 usa 0..ALTO m)
 ALTO = 4096.0                     # escala de altura del editor de CS2 (por defecto)
 SUAVE = 40.0                      # m de suavizado (radio de cada pasada)
 GA = 0.443; CA, SA = math.cos(GA), math.sin(GA)

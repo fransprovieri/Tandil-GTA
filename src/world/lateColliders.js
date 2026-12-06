@@ -44,5 +44,8 @@ export function modelCollider(object, yLo = 0.45, yHi = 2.4) {
   if (!out.length) return null;
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(out, 3));
+  // de qué parte del mundo viene (userData.contexto del primer antepasado que lo tenga): el mapa diseñado deforma
+  // las colisiones del centro real (ciudad.html) y deja como están las de la plaza
+  for (let o = object; o; o = o.parent) if (o.userData?.contexto) { g.userData.contexto = o.userData.contexto; break; }
   return g;
 }

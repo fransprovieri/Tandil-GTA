@@ -1,0 +1,64 @@
+{
+ "nota": "Zona del Lago del Fuerte y el dique (pieza 'Plaza Moreno, Parque y Dique'). Ver tools/mapa/zona_cfg.py.",
+ "pieza": "parque",
+ "zona": [
+  [
+   -4.4,
+   -8.95
+  ],
+  [
+   0.9,
+   -8.95
+  ],
+  [
+   0.9,
+   -11.03
+  ],
+  [
+   2.6,
+   -11.03
+  ],
+  [
+   2.6,
+   -16.4
+  ],
+  [
+   -4.4,
+   -16.4
+  ]
+ ],
+ "satelite": {
+  "z": 17,
+  "m_por_px": 0.6,
+  "margen_celdas": 0.6
+ },
+ "sv": {
+  "paso_m": 30
+ },
+ "reglas_calles": [
+  {
+   "nota": "Zarini por la orilla del bosque: angosto, asfalto gastado, sin cordón (Street View); al sur, junto al playón, es avenida",
+   "nombre": "Zarini",
+   "y_mayor": -14.4,
+   "ancho": 7.0,
+   "tipo": "calle"
+  }
+ ],
+ "canales": {
+  "ancho": 12,
+  "max_dist_agua": 25
+ },
+ "copas": {
+  "brillo": [
+   14,
+   70
+  ],
+  "textura": 5,
+  "espaciado_m": 6
+ },
+ "arboles": {
+  "satelite": "todo",
+  "especies": "pendiente"
+ },
+ "fichas_asfalto": false
+}

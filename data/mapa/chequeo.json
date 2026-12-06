@@ -1,0 +1,86 @@
+{
+ "nota": "Límites de tools/mapa/chequear.py. Celdas del diseño (1 celda = 116,8 m). Si un cambio a propósito los rompe, se ajustan acá.",
+ "relieve": {
+  "min": [
+   -40,
+   -10
+  ],
+  "max": [
+   70,
+   280
+  ],
+  "max_frac_tope": 0.01
+ },
+ "lugares": [
+  {
+   "nombre": "Plaza Independencia (centro)",
+   "p": [
+    -0.5,
+    0.5
+   ],
+   "rango": [
+    -0.6,
+    0.6
+   ]
+  },
+  {
+   "nombre": "cima del Monte Calvario",
+   "max_en": [
+    -6.8,
+    3.3,
+    -5.8,
+    4.3
+   ],
+   "rango": [
+    30,
+    45
+   ]
+  },
+  {
+   "nombre": "loma del castillo (Parque Independencia)",
+   "max_en": [
+    -5.5,
+    -8.0,
+    -2.5,
+    -6.0
+   ],
+   "rango": [
+    55,
+    85
+   ]
+  },
+  {
+   "nombre": "pie del dique (parque)",
+   "p": [
+    -0.9,
+    -9.7
+   ],
+   "rango": [
+    -14,
+    -6
+   ]
+  }
+ ],
+ "calles": {
+  "desnivel_m": 1.0,
+  "max_barrancos": 60,
+  "max_en_agua": 80,
+  "max_cortos": 40,
+  "max_puntas_sueltas": 250
+ },
+ "agua": {
+  "max_frac_seco": 0.1
+ },
+ "manzanas": {
+  "cantidad": [
+   240,
+   330
+  ]
+ },
+ "juego": {
+  "max_carga_s": 60,
+  "min_fps": 20,
+  "max_errores": 0,
+  "tiempo_max_s": 300
+ }
+}

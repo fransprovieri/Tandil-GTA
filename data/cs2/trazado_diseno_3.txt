@@ -1,0 +1,5 @@
+500 ok 25 fallas 0 (guardado)
+525 ok 50 fallas 0 (guardado)
+550 ok 74 fallas 1 (guardado)
+575 ok 99 fallas 1 (guardado)
+el juego no responde en el tramo 598

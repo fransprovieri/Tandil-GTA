@@ -14,3 +14,19 @@ data/meshy_raw/
 # capturas de depuración
 debug-*.jpg
 externo/
+public/data/ciudad/_camaras_sv.json
+# zonas: fotos crudas de Street View, teselas satelitales y capturas de prueba (se regeneran)
+data/zonas/*/sv/*.jpg
+data/zonas/*/teselas/
+data/zonas/*/juego/
+data/zonas/*/juego_antes/
+data/zonas/*/hojas/
+data/zonas/_pruebas/
+data/chequeo/
+
+# caché de Python
+__pycache__/
+# imágenes satelitales de Esri (no se pueden redistribuir; se bajan de nuevo con tools/mapa/zona_bajar.py)
+data/zonas/*/satelite*.jpg
+data/zonas/*/*sobre_satelite*.jpg
+data/zonas/*/satelite*.png

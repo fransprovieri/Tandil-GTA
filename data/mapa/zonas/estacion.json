@@ -1,0 +1,29 @@
+{
+  "nota": "Estación de tren: la playa de vías es de diseño (ajustes 'tren'); de la zona van edificios, andenes, áreas y árboles, no las calles (las cruzarían).",
+  "pieza": "estacion",
+  "calles": false,
+  "arboles": {
+    "satelite": "parques",
+    "especies": {
+      "frondoso": 0.7,
+      "alamo": 0.3
+    }
+  },
+  "satelite": {
+    "z": 17,
+    "m_por_px": 0.6,
+    "margen_celdas": 0.3
+  },
+  "sv": {
+    "paso_m": 30
+  },
+  "copas": {
+    "brillo": [
+      14,
+      70
+    ],
+    "textura": 5,
+    "espaciado_m": 6
+  },
+  "edificios": true
+}

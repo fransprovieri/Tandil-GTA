@@ -1,0 +1,51 @@
+{
+  "nota": "Centro y Plaza Independencia. En el diseño la plaza se corrió una manzana al este (pedido del usuario): todo lo real del centro se corre igual (corrimiento), así la plaza real cae en la del juego. Edificios: los generados (los de OSM son muchos y chicos). Árboles de la foto sólo en parques (en las manzanas las sombras y techos oscuros parecen copas).",
+  "pieza": "centro",
+  "satelite": {
+    "z": 17,
+    "m_por_px": 0.6,
+    "margen_celdas": 0.3
+  },
+  "sv": {
+    "paso_m": 30
+  },
+  "edificios": false,
+  "arboles": {
+    "satelite": "parques",
+    "especies": {
+      "frondoso": 0.8,
+      "alamo": 0.2
+    }
+  },
+  "copas": {
+    "brillo": [
+      14,
+      70
+    ],
+    "textura": 5,
+    "espaciado_m": 7
+  },
+  "corrimiento": [
+    1,
+    0
+  ],
+  "zona": [
+    [
+      -2.95,
+      -1.95
+    ],
+    [
+      2.95,
+      -1.95
+    ],
+    [
+      2.95,
+      2.95
+    ],
+    [
+      -2.95,
+      2.95
+    ]
+  ],
+  "nota_zona": "polígono = la pieza corrida, apenas hacia adentro: las calles del borde (x = ±3, y = -2 y 3) quedan las del diseño y las reales se enganchan a ellas"
+}

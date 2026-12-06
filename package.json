@@ -18,7 +18,10 @@
     "sv-pack": "node tools/sv-pack.mjs",
     "sv-heights": "node tools/sv-heights.mjs",
     "kit-candidates": "node tools/kit-candidates.mjs",
-    "kit-build": "node tools/kit-build.mjs"
+    "kit-build": "node tools/kit-build.mjs",
+    "mapa": "python tools/mapa/construir.py",
+    "mapa:todo": "python tools/mapa/construir.py --todo",
+    "mapa:juego": "python tools/mapa/construir.py --juego"
   },
   "dependencies": {
     "@dimforge/rapier3d-compat": "^0.14.0",

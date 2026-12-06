@@ -1,0 +1,1058 @@
+[
+{
+"pano": "e_1TQsPIHF4JLESA27MqTw",
+"lat": -37.3132660049914,
+"lon": -59.14059803124722,
+"x": 255.7,
+"z": 470.8,
+"rumbos": [
+65,
+155,
+245,
+335
+],
+"calle": "Machado",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "fNjxDA0CIJDf9VWP4-jJHQ",
+"lat": -37.31314470268902,
+"lon": -59.14028630181917,
+"x": 281.0,
+"z": 471.1,
+"rumbos": [
+65,
+155,
+245,
+335
+],
+"calle": "Machado",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "ZmLokBYQ2thVCVKCXQnKaA",
+"lat": -37.31302477893664,
+"lon": -59.13997807771513,
+"x": 306.0,
+"z": 471.4,
+"rumbos": [
+65,
+155,
+245,
+335
+],
+"calle": "Machado",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "q5eg29vLoxlrb2-UnF6u7w",
+"lat": -37.31290460204001,
+"lon": -59.13966897825288,
+"x": 331.1,
+"z": 471.6,
+"rumbos": [
+65,
+155,
+245,
+335
+],
+"calle": "Machado",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "CYPp2fbz16re0pWAhZS-Qg",
+"lat": -37.30778013729957,
+"lon": -59.12962515833909,
+"x": 1163.0,
+"z": 573.3,
+"rumbos": [
+154,
+244,
+334,
+64
+],
+"calle": "Moreno",
+"tipo": "tertiary",
+"fecha": "2024-03"
+},
+{
+"pano": "mdJ5Suw9ZOg_ATitjkbEJA",
+"lat": -37.30802620142613,
+"lon": -59.12947649112741,
+"x": 1163.2,
+"z": 550.3,
+"rumbos": [
+155,
+245,
+335,
+65
+],
+"calle": "Moreno",
+"tipo": "tertiary",
+"fecha": "2024-03"
+},
+{
+"pano": "WSjKBYxVt_Npe1v22nQSxQ",
+"lat": -37.30827842877766,
+"lon": -59.12932099084821,
+"x": 1163.5,
+"z": 526.6,
+"rumbos": [
+155,
+245,
+335,
+65
+],
+"calle": "Moreno",
+"tipo": "tertiary",
+"fecha": "2024-03"
+},
+{
+"pano": "tcRpJToiEKHH1MqshQmqVw",
+"lat": -37.30852566982934,
+"lon": -59.12915383921843,
+"x": 1164.8,
+"z": 503.0,
+"rumbos": [
+155,
+245,
+335,
+65
+],
+"calle": "Moreno",
+"tipo": "tertiary",
+"fecha": "2024-03"
+},
+{
+"pano": "DidhbCUFjNeAdNzSBSjnyQ",
+"lat": -37.3087014643838,
+"lon": -59.12903513366569,
+"x": 1165.7,
+"z": 486.2,
+"rumbos": [
+155,
+245,
+335,
+65
+],
+"calle": "Moreno",
+"tipo": "tertiary",
+"fecha": "2024-03"
+},
+{
+"pano": "ldT_XkwZ5U4152R3ebpPcA",
+"lat": -37.3114957912654,
+"lon": -59.13810868617308,
+"x": 470.7,
+"z": 534.1,
+"rumbos": [
+66,
+156,
+246,
+336
+],
+"calle": "Acceso a la estación",
+"tipo": "service",
+"fecha": "2024-03"
+},
+{
+"pano": "kyzyuaLaFb6kB9AeSNZtpw",
+"lat": -37.31140529432704,
+"lon": -59.1372791785215,
+"x": 526.1,
+"z": 517.1,
+"rumbos": [
+66,
+156,
+246,
+336
+],
+"calle": "Acceso a la estación",
+"tipo": "service",
+"fecha": "2024-03"
+},
+{
+"pano": "8S0T0xfSXxOatbFqYDCDPA",
+"lat": -37.31128724923275,
+"lon": -59.1369982966547,
+"x": 548.2,
+"z": 518.1,
+"rumbos": [
+65,
+155,
+245,
+335
+],
+"calle": "Acceso a la estación",
+"tipo": "service",
+"fecha": "2024-03"
+},
+{
+"pano": "ez7PX0_EFWeJeOGflTtXpw",
+"lat": -37.31115278174418,
+"lon": -59.13664373459122,
+"x": 575.4,
+"z": 518.1,
+"rumbos": [
+65,
+155,
+245,
+335
+],
+"calle": "Acceso a la estación",
+"tipo": "service",
+"fecha": "2024-03"
+},
+{
+"pano": "Dlr6tznVI9k9_uxiADlRiA",
+"lat": -37.31104260692023,
+"lon": -59.13635321699398,
+"x": 598.4,
+"z": 518.2,
+"rumbos": [
+65,
+155,
+245,
+335
+],
+"calle": "Acceso a la estación",
+"tipo": "service",
+"fecha": "2024-03"
+},
+{
+"pano": "OJ-EWnokDlGWAmigs7b4bw",
+"lat": -37.31111247646498,
+"lon": -59.13653746254367,
+"x": 583.6,
+"z": 518.1,
+"rumbos": [
+247,
+337,
+67,
+157
+],
+"calle": "Acceso a la estación",
+"tipo": "service",
+"fecha": "2024-03"
+},
+{
+"pano": "7b8w48G0iHb24Ve0uGRmQw",
+"lat": -37.31123246343102,
+"lon": -59.13685382585099,
+"x": 559.3,
+"z": 518.1,
+"rumbos": [
+247,
+337,
+67,
+157
+],
+"calle": "Acceso a la estación",
+"tipo": "service",
+"fecha": "2024-03"
+},
+{
+"pano": "6GZmxZ4ZYhYqNdvfVCqDBA",
+"lat": -37.31136183477665,
+"lon": -59.13719480876041,
+"x": 533.1,
+"z": 518.0,
+"rumbos": [
+212,
+302,
+32,
+122
+],
+"calle": "Acceso a la estación",
+"tipo": "service",
+"fecha": "2024-03"
+},
+{
+"pano": "cQYInGGz41EX5impEUtPlw",
+"lat": -37.3115648059498,
+"lon": -59.13738623971397,
+"x": 513.5,
+"z": 508.1,
+"rumbos": [
+214,
+304,
+34,
+124
+],
+"calle": "Acceso a la estación",
+"tipo": "service",
+"fecha": "2024-03"
+},
+{
+"pano": "RHTSFYFzq2so4ornfFr3PA",
+"lat": -37.31180882681733,
+"lon": -59.13754998569534,
+"x": 494.1,
+"z": 494.2,
+"rumbos": [
+211,
+301,
+31,
+121
+],
+"calle": "Acceso a la estación",
+"tipo": "service",
+"fecha": "2024-03"
+},
+{
+"pano": "pnPOvz_AFEYpvm9IAUzsBw",
+"lat": -37.31197905929679,
+"lon": -59.13766423128188,
+"x": 480.5,
+"z": 484.5,
+"rumbos": [
+196,
+286,
+16,
+106
+],
+"calle": "Acceso a la estación",
+"tipo": "service",
+"fecha": "2024-03"
+},
+{
+"pano": "ZuC_tl_wq11M7e_MUhy-7g",
+"lat": -37.30999189635829,
+"lon": -59.13183644010311,
+"x": 931.1,
+"z": 468.4,
+"rumbos": [
+335,
+65,
+155,
+245
+],
+"calle": "11 de Septiembre",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "3gdsbXWr2g-k8k6vd0wUfw",
+"lat": -37.31282536235946,
+"lon": -59.13946527792677,
+"x": 347.6,
+"z": 471.8,
+"rumbos": [
+334,
+64,
+154,
+244
+],
+"calle": "General Paz",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "s8FK5HtnsI8RWKJfpAdXZg",
+"lat": -37.31274827646585,
+"lon": -59.1392557078791,
+"x": 362.5,
+"z": 471.7,
+"rumbos": [
+65,
+155,
+245,
+335
+],
+"calle": "Machado",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "bfDzQKEm1Ai3sLql3W9kvg",
+"lat": -37.31263739687618,
+"lon": -59.13894757397222,
+"x": 383.8,
+"z": 471.3,
+"rumbos": [
+65,
+155,
+245,
+335
+],
+"calle": "Machado",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "kZiC0PWn5DWryRTqdJeF-g",
+"lat": -37.31252691860422,
+"lon": -59.1386405797989,
+"x": 405.1,
+"z": 470.9,
+"rumbos": [
+65,
+155,
+245,
+335
+],
+"calle": "Machado",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "jM4uv7CpO90DR1iT6BgoMQ",
+"lat": -37.31240870273842,
+"lon": -59.13831212141417,
+"x": 427.8,
+"z": 470.4,
+"rumbos": [
+65,
+155,
+245,
+335
+],
+"calle": "Machado",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "MX7qhL9Fzb29uoOGXqNbUg",
+"lat": -37.31230455342729,
+"lon": -59.13802273882747,
+"x": 447.8,
+"z": 470.0,
+"rumbos": [
+65,
+155,
+245,
+335
+],
+"calle": "Machado",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "3i8nHUPEw4nD1QyL7JYl1Q",
+"lat": -37.31098359436479,
+"lon": -59.13847534295574,
+"x": 466.9,
+"z": 583.6,
+"rumbos": [
+65,
+155,
+245,
+335
+],
+"calle": "Avenida Del Valle",
+"tipo": "secondary",
+"fecha": "2024-03"
+},
+{
+"pano": "KtEARi-xSrlVqraj7rPLVw",
+"lat": -37.31108225566465,
+"lon": -59.13841918350661,
+"x": 466.8,
+"z": 574.5,
+"rumbos": [
+155,
+245,
+335,
+65
+],
+"calle": "Avenida Colón",
+"tipo": "secondary",
+"fecha": "2024-03"
+},
+{
+"pano": "flPOrlQ1KloabOezBtxm8w",
+"lat": -37.31135489848367,
+"lon": -59.13826209488739,
+"x": 466.5,
+"z": 549.2,
+"rumbos": [
+155,
+245,
+335,
+65
+],
+"calle": "Avenida Colón",
+"tipo": "secondary",
+"fecha": "2024-03"
+},
+{
+"pano": "mvPk4C9QiOfeWUOIIxlRjw",
+"lat": -37.31202635692627,
+"lon": -59.13778040443357,
+"x": 471.5,
+"z": 484.3,
+"rumbos": [
+335,
+65,
+155,
+245
+],
+"calle": "Avenida Colón",
+"tipo": "secondary",
+"fecha": "2024-03"
+},
+{
+"pano": "GmxNgIPLSdHx5YaoE2nJUQ",
+"lat": -37.31185954181924,
+"lon": -59.1378836111416,
+"x": 471.2,
+"z": 499.9,
+"rumbos": [
+335,
+65,
+155,
+245
+],
+"calle": "Avenida Colón",
+"tipo": "secondary",
+"fecha": "2024-03"
+},
+{
+"pano": "Z5yLARq8vaJblQitd1WtXw",
+"lat": -37.31157367677443,
+"lon": -59.13806049958048,
+"x": 470.9,
+"z": 526.8,
+"rumbos": [
+321,
+51,
+141,
+231
+],
+"calle": "Avenida Colón",
+"tipo": "secondary",
+"fecha": "2024-03"
+},
+{
+"pano": "259iPkc6UgaLT949h-XBzg",
+"lat": -37.31171067435659,
+"lon": -59.13809685855314,
+"x": 463.8,
+"z": 517.4,
+"rumbos": [
+155,
+245,
+335,
+65
+],
+"calle": "Avenida Colón",
+"tipo": "secondary",
+"fecha": "2024-03"
+},
+{
+"pano": "5ThpH1tRoMKOkEYa-ded9A",
+"lat": -37.31188709274468,
+"lon": -59.13799207465143,
+"x": 463.8,
+"z": 500.9,
+"rumbos": [
+155,
+245,
+335,
+65
+],
+"calle": "Avenida Colón",
+"tipo": "secondary",
+"fecha": "2024-03"
+},
+{
+"pano": "qok98ymXw56M11WtUYCcBQ",
+"lat": -37.31213585919997,
+"lon": -59.13784427343028,
+"x": 463.7,
+"z": 477.8,
+"rumbos": [
+155,
+245,
+335,
+65
+],
+"calle": "Avenida Colón",
+"tipo": "secondary",
+"fecha": "2024-03"
+},
+{
+"pano": "mivjvtr0ldJyNQnfpf8eoA",
+"lat": -37.30895565298969,
+"lon": -59.12917433893438,
+"x": 1146.3,
+"z": 470.9,
+"rumbos": [
+245,
+335,
+65,
+155
+],
+"calle": "Machado",
+"tipo": "tertiary",
+"fecha": "2024-03"
+},
+{
+"pano": "rpcUTzXkVb8qmJSoentCXA",
+"lat": -37.3090889522452,
+"lon": -59.12949909343792,
+"x": 1119.2,
+"z": 470.0,
+"rumbos": [
+245,
+335,
+65,
+155
+],
+"calle": "Machado",
+"tipo": "tertiary",
+"fecha": "2024-03"
+},
+{
+"pano": "3QNCTwOFlYCn17aNQ1gvxw",
+"lat": -37.30917537855823,
+"lon": -59.12970969811253,
+"x": 1101.6,
+"z": 469.5,
+"rumbos": [
+245,
+335,
+65,
+155
+],
+"calle": "Machado",
+"tipo": "tertiary",
+"fecha": "2024-03"
+},
+{
+"pano": "i92a_7o24sswJ9rOliO-fQ",
+"lat": -37.30930208327172,
+"lon": -59.13001824687802,
+"x": 1075.9,
+"z": 468.7,
+"rumbos": [
+245,
+335,
+65,
+155
+],
+"calle": "Machado",
+"tipo": "tertiary",
+"fecha": "2024-03"
+},
+{
+"pano": "6xOWpAnF7A-S3oRRANX_Tw",
+"lat": -37.30942844276392,
+"lon": -59.13032688402541,
+"x": 1050.2,
+"z": 468.0,
+"rumbos": [
+244,
+334,
+64,
+154
+],
+"calle": "Machado",
+"tipo": "tertiary",
+"fecha": "2024-03"
+},
+{
+"pano": "hPko_jEaYQS3wDPBTpwiZg",
+"lat": -37.30954536882724,
+"lon": -59.13064025270907,
+"x": 1025.5,
+"z": 468.1,
+"rumbos": [
+244,
+334,
+64,
+154
+],
+"calle": "Machado",
+"tipo": "tertiary",
+"fecha": "2024-03"
+},
+{
+"pano": "zhAu7GypT6EQHY_KFmYZCw",
+"lat": -37.30966101195039,
+"lon": -59.13094994270277,
+"x": 1001.1,
+"z": 468.2,
+"rumbos": [
+244,
+334,
+64,
+154
+],
+"calle": "Machado",
+"tipo": "tertiary",
+"fecha": "2024-03"
+},
+{
+"pano": "_JJg7o7KBOiuZlsOUII6TQ",
+"lat": -37.30977632970544,
+"lon": -59.13125902022771,
+"x": 976.7,
+"z": 468.3,
+"rumbos": [
+244,
+334,
+64,
+154
+],
+"calle": "Machado",
+"tipo": "tertiary",
+"fecha": "2024-03"
+},
+{
+"pano": "EtkqCldNvw50ZwDCS6WLwg",
+"lat": -37.30989860029621,
+"lon": -59.13158658368056,
+"x": 950.8,
+"z": 468.4,
+"rumbos": [
+244,
+334,
+64,
+154
+],
+"calle": "Machado",
+"tipo": "tertiary",
+"fecha": "2024-03"
+},
+{
+"pano": "5nXaDLOH9AK0tG-BvmXnSA",
+"lat": -37.31011702012252,
+"lon": -59.13217057567871,
+"x": 904.9,
+"z": 468.5,
+"rumbos": [
+244,
+334,
+64,
+154
+],
+"calle": "Machado",
+"tipo": "tertiary",
+"fecha": "2024-03"
+},
+{
+"pano": "YPxe7WhUWy06pMHeDNfkNw",
+"lat": -37.31023714612107,
+"lon": -59.13249122053109,
+"x": 879.8,
+"z": 468.6,
+"rumbos": [
+244,
+334,
+64,
+154
+],
+"calle": "Machado",
+"tipo": "tertiary",
+"fecha": "2024-03"
+},
+{
+"pano": "Ub7s9vq2GOyJn5sfhxqEBA",
+"lat": -37.31035496311112,
+"lon": -59.13280590886141,
+"x": 855.1,
+"z": 468.6,
+"rumbos": [
+244,
+334,
+64,
+154
+],
+"calle": "Machado",
+"tipo": "tertiary",
+"fecha": "2024-03"
+},
+{
+"pano": "fyfzm04lTR5iZG94OHqN1Q",
+"lat": -37.31047104639465,
+"lon": -59.13311586714205,
+"x": 830.8,
+"z": 468.7,
+"rumbos": [
+244,
+334,
+64,
+154
+],
+"calle": "Machado",
+"tipo": "tertiary",
+"fecha": "2024-03"
+},
+{
+"pano": "snQEQcBHM-w2aaockXOePQ",
+"lat": -37.31058709853752,
+"lon": -59.13342135816315,
+"x": 806.7,
+"z": 468.6,
+"rumbos": [
+244,
+334,
+64,
+154
+],
+"calle": "Machado",
+"tipo": "tertiary",
+"fecha": "2024-03"
+},
+{
+"pano": "QWP9_jCH2cZHLt2b3VchJA",
+"lat": -37.31070740234998,
+"lon": -59.13373236930362,
+"x": 782.0,
+"z": 468.4,
+"rumbos": [
+244,
+334,
+64,
+154
+],
+"calle": "Machado",
+"tipo": "tertiary",
+"fecha": "2024-03"
+},
+{
+"pano": "JJ1N9BMejOMHI5l1c1Trrg",
+"lat": -37.31082644857186,
+"lon": -59.13403978925835,
+"x": 757.5,
+"z": 468.2,
+"rumbos": [
+244,
+334,
+64,
+154
+],
+"calle": "Machado",
+"tipo": "tertiary",
+"fecha": "2024-03"
+},
+{
+"pano": "QTVqLcpfxz1A1YqCHKo26w",
+"lat": -37.31094524340061,
+"lon": -59.13434659671726,
+"x": 733.1,
+"z": 467.9,
+"rumbos": [
+244,
+334,
+64,
+154
+],
+"calle": "Machado",
+"tipo": "tertiary",
+"fecha": "2024-03"
+},
+{
+"pano": "aelDLK_Kag1RYtFlBZ5_uQ",
+"lat": -37.31106060056743,
+"lon": -59.13464455637931,
+"x": 709.4,
+"z": 467.7,
+"rumbos": [
+244,
+334,
+64,
+154
+],
+"calle": "Machado",
+"tipo": "tertiary",
+"fecha": "2024-03"
+},
+{
+"pano": "h7wA1EPeV2pR1_HrgskMpg",
+"lat": -37.31117946734266,
+"lon": -59.13495854934866,
+"x": 684.3,
+"z": 467.7,
+"rumbos": [
+244,
+334,
+64,
+154
+],
+"calle": "Machado",
+"tipo": "tertiary",
+"fecha": "2024-03"
+},
+{
+"pano": "GCA3zJQep_hU8G97VouaGg",
+"lat": -37.31129813468337,
+"lon": -59.13527595990993,
+"x": 658.9,
+"z": 467.8,
+"rumbos": [
+244,
+334,
+64,
+154
+],
+"calle": "Machado",
+"tipo": "tertiary",
+"fecha": "2024-03"
+},
+{
+"pano": "_GEQoZmbnklDttMXel8ogg",
+"lat": -37.31141431468095,
+"lon": -59.13558653769512,
+"x": 634.0,
+"z": 467.8,
+"rumbos": [
+244,
+334,
+64,
+154
+],
+"calle": "Machado",
+"tipo": "tertiary",
+"fecha": "2024-03"
+},
+{
+"pano": "81tXxPPZ1JH_XcA5CJVKOA",
+"lat": -37.31152883860494,
+"lon": -59.13589291096508,
+"x": 609.5,
+"z": 467.9,
+"rumbos": [
+244,
+334,
+64,
+154
+],
+"calle": "Machado",
+"tipo": "tertiary",
+"fecha": "2024-03"
+},
+{
+"pano": "RVyk9bRbXEzuN2eqN2Z8Lw",
+"lat": -37.31164564458226,
+"lon": -59.13620515491225,
+"x": 584.5,
+"z": 468.0,
+"rumbos": [
+244,
+334,
+64,
+154
+],
+"calle": "Machado",
+"tipo": "tertiary",
+"fecha": "2024-03"
+},
+{
+"pano": "TvKn-CPn3-PrEWNXgF3hUA",
+"lat": -37.31176445166503,
+"lon": -59.13651818815084,
+"x": 560.4,
+"z": 467.9,
+"rumbos": [
+244,
+334,
+64,
+154
+],
+"calle": "Machado",
+"tipo": "tertiary",
+"fecha": "2024-03"
+},
+{
+"pano": "0e_ksqX4mOxr6O11XpcRLQ",
+"lat": -37.31188247903896,
+"lon": -59.13682903190966,
+"x": 536.5,
+"z": 467.9,
+"rumbos": [
+246,
+336,
+66,
+156
+],
+"calle": "Machado",
+"tipo": "tertiary",
+"fecha": "2024-03"
+},
+{
+"pano": "EBoMvjTDXsd-soXEt_vz9w",
+"lat": -37.31199621246765,
+"lon": -59.13712831176212,
+"x": 513.5,
+"z": 467.8,
+"rumbos": [
+246,
+336,
+66,
+156
+],
+"calle": "Machado",
+"tipo": "tertiary",
+"fecha": "2024-03"
+},
+{
+"pano": "3UoR_PYToVLZNmHQKqkr5Q",
+"lat": -37.31208720986586,
+"lon": -59.13736792891421,
+"x": 495.1,
+"z": 467.8,
+"rumbos": [
+246,
+336,
+66,
+156
+],
+"calle": "Machado",
+"tipo": "tertiary",
+"fecha": "2024-03"
+},
+{
+"pano": "woQMgb0si1vu6xhnF6WDGw",
+"lat": -37.31066735947085,
+"lon": -59.1336288156477,
+"x": 790.2,
+"z": 468.5,
+"rumbos": [
+222,
+312,
+42,
+132
+],
+"calle": "service",
+"tipo": "service",
+"fecha": "2024-03"
+},
+{
+"pano": "Qp7wQeasxgK1wjRrFq_GsA",
+"lat": -37.31102254195123,
+"lon": -59.13454634613152,
+"x": 717.2,
+"z": 467.8,
+"rumbos": [
+263,
+353,
+83,
+173
+],
+"calle": "service",
+"tipo": "service",
+"fecha": "2024-03"
+},
+{
+"pano": "Jvj69p2OEr5fqKsdsTknOA",
+"lat": -37.3121596349544,
+"lon": -59.13755848402136,
+"x": 480.4,
+"z": 467.7,
+"rumbos": [
+154,
+244,
+334,
+64
+],
+"calle": "footway",
+"tipo": "footway",
+"fecha": "2024-03"
+}
+]

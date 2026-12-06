@@ -1,0 +1,201 @@
+{
+ "nota": "Cámaras fijas para la prueba automática del juego (tools/mapa/probar_juego.py, ciudad.html?prueba=PUERTO). Posiciones en celdas del diseño (x este, y norte; 1 celda = 116,8 m) o en metros si 'm': true. alto = m sobre el piso. tipo jugador = el personaje parado ahí mirando a 'rumbo' (0 = norte).",
+ "camaras": [
+  {
+   "nombre": "plaza_jugador",
+   "tipo": "jugador",
+   "p": [
+    -0.5,
+    0.35
+   ],
+   "rumbo": 0
+  },
+  {
+   "nombre": "plaza_adentro",
+   "tipo": "orbita",
+   "p": [
+    0.55,
+    0.15
+   ],
+   "alto": 6,
+   "mira": [
+    0.0,
+    0.5
+   ],
+   "alto_mira": 2
+  },
+  {
+   "nombre": "centro_calle",
+   "tipo": "jugador",
+   "p": [
+    1.5,
+    1.0
+   ],
+   "rumbo": 270
+  },
+  {
+   "nombre": "centro_aire",
+   "tipo": "orbita",
+   "p": [
+    0.6,
+    -1.6
+   ],
+   "alto": 140,
+   "mira": [
+    -0.4,
+    0.5
+   ],
+   "alto_mira": 0
+  },
+  {
+   "nombre": "calvario_escalinata",
+   "tipo": "orbita",
+   "p": [
+    -4.3,
+    3.99
+   ],
+   "alto": 4,
+   "mira": [
+    -5.6,
+    3.96
+   ],
+   "alto_mira": 3
+  },
+  {
+   "nombre": "dique_parque",
+   "tipo": "orbita",
+   "p": [
+    -0.45,
+    -9.05
+   ],
+   "alto": 3,
+   "mira": [
+    -0.95,
+    -9.95
+   ],
+   "alto_mira": 6
+  },
+  {
+   "nombre": "dique_aire",
+   "tipo": "orbita",
+   "p": [
+    -0.2,
+    -8.3
+   ],
+   "alto": 110,
+   "mira": [
+    -0.8,
+    -9.8
+   ],
+   "alto_mira": 0
+  },
+  {
+   "nombre": "costa_este_jugador",
+   "tipo": "jugador",
+   "p": [
+    -8,
+    -1490
+   ],
+   "m": true,
+   "rumbo": 323
+  },
+  {
+   "nombre": "lago_aire",
+   "tipo": "orbita",
+   "p": [
+    0.6,
+    -8.6
+   ],
+   "alto": 480,
+   "mira": [
+    -1.0,
+    -11.8
+   ],
+   "alto_mira": 0
+  },
+  {
+   "nombre": "estacion",
+   "tipo": "orbita",
+   "p": [
+    6.0,
+    3.2
+   ],
+   "alto": 60,
+   "mira": [
+    6.0,
+    4.5
+   ],
+   "alto_mira": 0
+  },
+  {
+   "nombre": "calvario_cruz",
+   "tipo": "orbita",
+   "p": [
+    -5.9,
+    3.6
+   ],
+   "alto": 45,
+   "mira": [
+    -6.29,
+    3.99
+   ],
+   "alto_mira": 5
+  },
+  {
+   "nombre": "cerrito",
+   "tipo": "orbita",
+   "p": [
+    4.6,
+    -5.6
+   ],
+   "alto": 120,
+   "mira": [
+    3.5,
+    -4.5
+   ],
+   "alto_mira": 0
+  },
+  {
+   "nombre": "origen_dinos",
+   "tipo": "orbita",
+   "p": [
+    4.4,
+    -8.5
+   ],
+   "alto": 40,
+   "mira": [
+    5.1,
+    -7.6
+   ],
+   "alto_mira": 0
+  },
+  {
+   "nombre": "hospital",
+   "tipo": "orbita",
+   "p": [
+    1.5,
+    5.8
+   ],
+   "alto": 110,
+   "mira": [
+    1.2,
+    6.9
+   ],
+   "alto_mira": 0
+  },
+  {
+   "nombre": "mapa",
+   "tipo": "orbita",
+   "p": [
+    0.5,
+    -9.5
+   ],
+   "alto": 1300,
+   "mira": [
+    0.0,
+    -2.0
+   ],
+   "alto_mira": 0
+  }
+ ]
+}

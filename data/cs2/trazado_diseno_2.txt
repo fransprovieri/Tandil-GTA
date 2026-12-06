@@ -1,0 +1,7 @@
+350 ok 25 fallas 0 (guardado)
+375 ok 50 fallas 0 (guardado)
+400 ok 75 fallas 0 (guardado)
+425 ok 100 fallas 0 (guardado)
+450 ok 123 fallas 2 (guardado)
+475 ok 147 fallas 3 (guardado)
+listo: ok 147 fallas 3 · guardado como Tandil calles 475

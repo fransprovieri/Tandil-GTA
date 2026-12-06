@@ -1,0 +1,7874 @@
+[
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -115.6,
+"z1": -231.7,
+"x2": -126.6,
+"z2": -245.3
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -467.4,
+"z1": 115.5,
+"x2": -467.1,
+"z2": 0.2
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -126.6,
+"z1": -245.3,
+"x2": -218.9,
+"z2": -335.1
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -467.1,
+"z1": -117.8,
+"x2": -467.1,
+"z2": 0.2
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -467.4,
+"z1": 234.7,
+"x2": -467.4,
+"z2": 115.5
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -467.4,
+"z1": 234.7,
+"x2": -467.2,
+"z2": 286.5
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -233.1,
+"z1": -350.4,
+"x2": -115.2,
+"z2": -349.8
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -115.2,
+"z1": -349.8,
+"x2": 0.0,
+"z2": -350.4
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 0.0,
+"z1": 467.2,
+"x2": -116.8,
+"z2": 467.2
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -116.8,
+"z1": 467.2,
+"x2": -233.6,
+"z2": 467.2
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -233.1,
+"z1": -350.4,
+"x2": -218.9,
+"z2": -335.1
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -467.1,
+"z1": -117.8,
+"x2": -466.8,
+"z2": -234.3
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -233.1,
+"z1": -350.4,
+"x2": -252.5,
+"z2": -353.4
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -233.1,
+"z1": -350.4,
+"x2": -264.0,
+"z2": -350.0
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -252.5,
+"z1": -353.4,
+"x2": -264.0,
+"z2": -350.0
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -467.0,
+"z1": 349.5,
+"x2": -467.2,
+"z2": 286.5
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 0.0,
+"z1": -350.4,
+"x2": 116.8,
+"z2": -350.4
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 116.8,
+"z1": 467.2,
+"x2": 0.0,
+"z2": 467.2
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -233.6,
+"z1": 467.2,
+"x2": -350.4,
+"z2": 467.2
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -264.0,
+"z1": -350.0,
+"x2": -346.6,
+"z2": -349.5
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 350.4,
+"z1": 0.0,
+"x2": 350.4,
+"z2": 116.8
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -346.6,
+"z1": -349.5,
+"x2": -359.0,
+"z2": -349.1
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -233.1,
+"z1": -350.4,
+"x2": -312.8,
+"z2": -429.2
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 350.4,
+"z1": -116.8,
+"x2": 350.4,
+"z2": 0.0
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 350.4,
+"z1": 116.8,
+"x2": 350.4,
+"z2": 233.6
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -467.0,
+"z1": 349.5,
+"x2": -466.3,
+"z2": 467.6
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -466.8,
+"z1": -234.3,
+"x2": -467.2,
+"z2": -350.4
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -346.6,
+"z1": -349.5,
+"x2": -467.2,
+"z2": -350.4
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -466.3,
+"z1": 467.6,
+"x2": -350.4,
+"z2": 467.2
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 116.8,
+"z1": -350.4,
+"x2": 233.6,
+"z2": -350.4
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 233.4,
+"z1": 468.4,
+"x2": 116.8,
+"z2": 467.2
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 116.8,
+"z1": -350.4,
+"x2": 58.4,
+"z2": -467.2
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 350.4,
+"z1": -233.6,
+"x2": 350.4,
+"z2": -116.8
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 350.4,
+"z1": 233.6,
+"x2": 350.4,
+"z2": 350.4
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -312.8,
+"z1": -429.2,
+"x2": -392.5,
+"z2": -508.1
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 233.4,
+"z1": 468.4,
+"x2": 350.7,
+"z2": 465.3
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -467.2,
+"z1": -350.4,
+"x2": -584.0,
+"z2": -350.4
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 353.6,
+"z1": -353.5,
+"x2": 233.6,
+"z2": -350.4
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 350.7,
+"z1": 465.3,
+"x2": 350.4,
+"z2": 350.4
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -467.2,
+"z1": -350.4,
+"x2": -467.2,
+"z2": -467.2
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -466.3,
+"z1": 467.6,
+"x2": -467.3,
+"z2": 584.8
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 353.6,
+"z1": -353.5,
+"x2": 350.4,
+"z2": -233.6
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 0.0,
+"z1": -584.0,
+"x2": 58.4,
+"z2": -467.2
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 350.7,
+"z1": 465.3,
+"x2": 354.6,
+"z2": 583.9
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 467.9,
+"z1": 463.2,
+"x2": 350.7,
+"z2": 465.3
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -584.0,
+"z1": -350.4,
+"x2": -700.8,
+"z2": -350.4
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 233.3,
+"z1": 581.4,
+"x2": 354.6,
+"z2": 583.9
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 467.2,
+"z1": -350.1,
+"x2": 353.6,
+"z2": -353.5
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -467.3,
+"z1": 584.8,
+"x2": -467.2,
+"z2": 700.8
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -392.5,
+"z1": -508.1,
+"x2": -472.2,
+"z2": -587.0
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -472.2,
+"z1": -587.0,
+"x2": -467.2,
+"z2": -467.2
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -58.4,
+"z1": -700.8,
+"x2": 0.0,
+"z2": -584.0
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 467.9,
+"z1": 463.2,
+"x2": 470.5,
+"z2": 500.2
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 424.0,
+"z1": 584.0,
+"x2": 354.6,
+"z2": 583.9
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 467.9,
+"z1": 463.2,
+"x2": 467.9,
+"z2": 526.7
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 470.5,
+"z1": 500.2,
+"x2": 467.9,
+"z2": 526.7
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 354.6,
+"z1": 583.9,
+"x2": 350.4,
+"z2": 701.4
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 585.0,
+"z1": 464.4,
+"x2": 467.9,
+"z2": 463.2
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 583.4,
+"z1": -350.2,
+"x2": 467.2,
+"z2": -350.1
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -700.8,
+"z1": -350.4,
+"x2": -817.6,
+"z2": -350.4
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 467.9,
+"z1": 526.7,
+"x2": 472.2,
+"z2": 583.9
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 472.2,
+"z1": 583.9,
+"x2": 424.0,
+"z2": 584.0
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -467.2,
+"z1": 817.6,
+"x2": -467.2,
+"z2": 700.8
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 350.4,
+"z1": 701.4,
+"x2": 347.6,
+"z2": 678.7
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 350.4,
+"z1": 701.4,
+"x2": 352.9,
+"z2": 676.2
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 353.1,
+"z1": 729.6,
+"x2": 350.4,
+"z2": 701.4
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 544.5,
+"z1": 584.4,
+"x2": 472.2,
+"z2": 583.9
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -116.8,
+"z1": -817.6,
+"x2": -58.4,
+"z2": -700.8
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 350.0,
+"z1": 819.9,
+"x2": 350.4,
+"z2": 701.4
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 350.0,
+"z1": 819.9,
+"x2": 350.4,
+"z2": 701.4
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 350.0,
+"z1": 819.9,
+"x2": 353.1,
+"z2": 729.6
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 544.5,
+"z1": 584.4,
+"x2": 584.0,
+"z2": 584.4
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 583.4,
+"z1": -350.2,
+"x2": 700.8,
+"z2": -350.4
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 585.0,
+"z1": 464.4,
+"x2": 702.1,
+"z2": 466.6
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 603.7,
+"z1": 584.5,
+"x2": 584.0,
+"z2": 584.4
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -467.2,
+"z1": 934.4,
+"x2": -467.2,
+"z2": 817.6
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 353.3,
+"z1": 835.2,
+"x2": 350.0,
+"z2": 819.9
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 350.0,
+"z1": 819.9,
+"x2": 348.4,
+"z2": 852.9
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 603.7,
+"z1": 584.5,
+"x2": 700.8,
+"z2": 585.1
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -116.8,
+"z1": -817.6,
+"x2": -175.2,
+"z2": -934.4
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 350.7,
+"z1": 934.3,
+"x2": 350.0,
+"z2": 819.9
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 353.3,
+"z1": 835.2,
+"x2": 350.7,
+"z2": 934.3
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 350.7,
+"z1": 934.3,
+"x2": 348.4,
+"z2": 852.9
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 817.6,
+"z1": -350.4,
+"x2": 700.8,
+"z2": -350.4
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 702.1,
+"z1": 466.6,
+"x2": 818.1,
+"z2": 466.0
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -467.2,
+"z1": 934.4,
+"x2": -467.2,
+"z2": 1051.2
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 350.7,
+"z1": 934.3,
+"x2": 353.6,
+"z2": 953.9
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 817.6,
+"z1": 584.8,
+"x2": 700.8,
+"z2": 585.1
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 350.7,
+"z1": 934.3,
+"x2": 350.4,
+"z2": 1051.2
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -226.7,
+"z1": -1038.2,
+"x2": -175.2,
+"z2": -934.4
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 818.1,
+"z1": 466.0,
+"x2": 934.8,
+"z2": 466.2
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 934.4,
+"z1": -350.4,
+"x2": 817.6,
+"z2": -350.4
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -226.7,
+"z1": -1038.2,
+"x2": -233.6,
+"z2": -1051.2
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 817.6,
+"z1": 584.8,
+"x2": 934.4,
+"z2": 585.1
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -216.7,
+"z1": -1073.3,
+"x2": -237.3,
+"z2": -1076.4
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -240.3,
+"z1": -1085.8,
+"x2": -216.6,
+"z2": -1079.2
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -278.4,
+"z1": -1107.2,
+"x2": -240.3,
+"z2": -1085.8
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -237.3,
+"z1": -1076.4,
+"x2": -312.5,
+"z2": -1113.3
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 934.8,
+"z1": 466.2,
+"x2": 1049.3,
+"z2": 465.5
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 1051.2,
+"z1": -350.4,
+"x2": 934.4,
+"z2": -350.4
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -310.6,
+"z1": -1119.0,
+"x2": -278.4,
+"z2": -1107.2
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -312.5,
+"z1": -1113.3,
+"x2": -430.9,
+"z2": -1124.4
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -443.4,
+"z1": -1133.5,
+"x2": -310.6,
+"z2": -1119.0
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 934.4,
+"z1": 585.1,
+"x2": 1054.0,
+"z2": 585.0
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -430.9,
+"z1": -1124.4,
+"x2": -461.1,
+"z2": -1134.4
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -465.9,
+"z1": -1143.4,
+"x2": -443.4,
+"z2": -1133.5
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -461.1,
+"z1": -1134.4,
+"x2": -485.2,
+"z2": -1151.2
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -501.7,
+"z1": -1173.1,
+"x2": -465.9,
+"z2": -1143.4
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -485.2,
+"z1": -1151.2,
+"x2": -501.7,
+"z2": -1173.1
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 1168.0,
+"z1": 116.8,
+"x2": 1168.0,
+"z2": 0.0
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 1168.0,
+"z1": 233.6,
+"x2": 1168.0,
+"z2": 116.8
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 1168.0,
+"z1": 0.0,
+"x2": 1168.0,
+"z2": -116.8
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 1049.3,
+"z1": 465.5,
+"x2": 1165.4,
+"z2": 467.9
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 1168.0,
+"z1": -350.4,
+"x2": 1051.2,
+"z2": -350.4
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -501.7,
+"z1": -1173.1,
+"x2": -512.1,
+"z2": -1185.6
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 1168.0,
+"z1": 350.4,
+"x2": 1168.0,
+"z2": 233.6
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 1168.0,
+"z1": -116.8,
+"x2": 1168.0,
+"z2": -233.6
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 1165.4,
+"z1": 467.9,
+"x2": 1168.0,
+"z2": 350.4
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 1168.0,
+"z1": -350.4,
+"x2": 1168.0,
+"z2": -233.6
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 1164.8,
+"z1": 584.4,
+"x2": 1054.0,
+"z2": 585.0
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 1170.6,
+"z1": 528.6,
+"x2": 1165.4,
+"z2": 467.9
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 1168.0,
+"z1": -350.4,
+"x2": 1168.0,
+"z2": -467.2
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -19.1,
+"z1": -1328.6,
+"x2": 14.3,
+"z2": -1297.7
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 1170.6,
+"z1": 528.6,
+"x2": 1164.8,
+"z2": 584.4
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -19.1,
+"z1": -1328.6,
+"x2": -33.2,
+"z2": -1351.2
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 1165.4,
+"z1": 467.9,
+"x2": 1284.8,
+"z2": 467.2
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 1284.8,
+"z1": -350.4,
+"x2": 1168.0,
+"z2": -350.4
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 1164.8,
+"z1": 584.4,
+"x2": 1168.0,
+"z2": 700.8
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 1168.0,
+"z1": -584.0,
+"x2": 1168.0,
+"z2": -467.2
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -418.2,
+"z1": -1339.6,
+"x2": -467.6,
+"z2": -1292.3
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -463.9,
+"z1": -1304.7,
+"x2": -435.1,
+"z2": -1332.1
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -33.2,
+"z1": -1351.2,
+"x2": -38.8,
+"z2": -1370.4
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -416.8,
+"z1": -1350.7,
+"x2": -435.1,
+"z2": -1332.1
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -405.1,
+"z1": -1357.4,
+"x2": -418.2,
+"z2": -1339.6
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -38.8,
+"z1": -1370.4,
+"x2": -39.2,
+"z2": -1388.1
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -403.7,
+"z1": -1374.8,
+"x2": -416.8,
+"z2": -1350.7
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -39.2,
+"z1": -1388.1,
+"x2": -32.9,
+"z2": -1407.5
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": 1168.0,
+"z1": -700.8,
+"x2": 1168.0,
+"z2": -584.0
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -388.6,
+"z1": -1404.2,
+"x2": -405.1,
+"z2": -1357.4
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -394.3,
+"z1": -1407.6,
+"x2": -403.7,
+"z2": -1374.8
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -385.8,
+"z1": -1422.1,
+"x2": -388.6,
+"z2": -1404.2
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -389.0,
+"z1": -1448.1,
+"x2": -394.3,
+"z2": -1407.6
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -389.0,
+"z1": -1448.1,
+"x2": -385.8,
+"z2": -1422.1
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -389.0,
+"z1": -1448.1,
+"x2": -384.9,
+"z2": -1456.7
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -384.9,
+"z1": -1456.7,
+"x2": -390.0,
+"z2": -1478.8
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -389.0,
+"z1": -1448.1,
+"x2": -401.5,
+"z2": -1485.3
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -390.0,
+"z1": -1478.8,
+"x2": -427.1,
+"z2": -1553.5
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -401.5,
+"z1": -1485.3,
+"x2": -434.5,
+"z2": -1549.6
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -434.5,
+"z1": -1549.6,
+"x2": -419.5,
+"z2": -1563.8
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -427.1,
+"z1": -1553.5,
+"x2": -419.5,
+"z2": -1563.8
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -444.4,
+"z1": -1568.8,
+"x2": -419.5,
+"z2": -1563.8
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -437.2,
+"z1": -1572.6,
+"x2": -419.5,
+"z2": -1563.8
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -463.1,
+"z1": -1605.3,
+"x2": -444.4,
+"z2": -1568.8
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -503.4,
+"z1": -1705.6,
+"x2": -437.2,
+"z2": -1572.6
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -463.1,
+"z1": -1605.3,
+"x2": -536.9,
+"z2": -1742.7
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -516.3,
+"z1": -1718.0,
+"x2": -503.4,
+"z2": -1705.6
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -227.2,
+"z1": -1769.8,
+"x2": -165.4,
+"z2": -1748.9
+},
+{
+"prefab": "Medium Road",
+"tipo": "avenida",
+"x1": -530.3,
+"z1": -1745.5,
+"x2": -516.3,
+"z2": -1718.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -118.7,
+"z1": 117.4,
+"x2": -119.5,
+"z2": 0.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -139.0,
+"z1": 116.9,
+"x2": -118.7,
+"z2": 117.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -1.0,
+"z1": 0.2,
+"x2": -119.5,
+"z2": 0.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -1.0,
+"z1": 0.2,
+"x2": -119.5,
+"z2": 0.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -228.9,
+"z1": -0.0,
+"x2": -119.5,
+"z2": 0.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -228.9,
+"z1": -0.0,
+"x2": -119.5,
+"z2": 0.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -1.0,
+"z1": 118.0,
+"x2": -118.7,
+"z2": 117.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -1.0,
+"z1": 118.0,
+"x2": -118.7,
+"z2": 117.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -233.7,
+"z1": 115.9,
+"x2": -139.0,
+"z2": 116.9
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -233.7,
+"z1": 115.9,
+"x2": -139.0,
+"z2": 116.9
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -228.9,
+"z1": -0.0,
+"x2": -233.6,
+"z2": 95.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -228.9,
+"z1": -0.0,
+"x2": -233.6,
+"z2": 95.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -1.0,
+"z1": 0.2,
+"x2": -1.0,
+"z2": 118.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -115.9,
+"z1": -116.8,
+"x2": -119.5,
+"z2": 0.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -116.3,
+"z1": 234.2,
+"x2": -118.7,
+"z2": 117.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -233.7,
+"z1": 115.9,
+"x2": -233.6,
+"z2": 95.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 11.2,
+"z1": 0.0,
+"x2": -1.0,
+"z2": 0.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -228.9,
+"z1": -0.0,
+"x2": -261.5,
+"z2": 0.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -228.9,
+"z1": -0.0,
+"x2": -261.5,
+"z2": 0.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -58.5,
+"z1": 231.0,
+"x2": -60.8,
+"z2": 190.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -228.9,
+"z1": -0.0,
+"x2": -233.6,
+"z2": -116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -1.0,
+"z1": 0.2,
+"x2": -0.4,
+"z2": -116.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -1.0,
+"z1": 0.2,
+"x2": -0.4,
+"z2": -116.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -233.6,
+"z1": 233.1,
+"x2": -233.7,
+"z2": 115.9
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -233.6,
+"z1": 233.1,
+"x2": -233.7,
+"z2": 115.9
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1.0,
+"z1": 234.1,
+"x2": -1.0,
+"z2": 118.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -58.5,
+"z1": 231.0,
+"x2": -116.3,
+"z2": 234.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -1.0,
+"z1": 118.0,
+"x2": 116.8,
+"z2": 114.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -115.9,
+"z1": -116.8,
+"x2": -0.4,
+"z2": -116.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -350.5,
+"z1": 115.9,
+"x2": -233.7,
+"z2": 115.9
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -350.5,
+"z1": 115.9,
+"x2": -233.7,
+"z2": 115.9
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -233.6,
+"z1": -116.8,
+"x2": -115.9,
+"z2": -116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -116.3,
+"z1": 234.2,
+"x2": -233.6,
+"z2": 233.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 116.5,
+"z1": -0.8,
+"x2": 11.2,
+"z2": 0.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 116.5,
+"z1": -0.8,
+"x2": 11.2,
+"z2": 0.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1.0,
+"z1": 234.1,
+"x2": -58.5,
+"z2": 231.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -350.4,
+"z1": 0.0,
+"x2": -261.5,
+"z2": 0.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -58.5,
+"z1": 231.0,
+"x2": -52.1,
+"z2": 284.5
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1.0,
+"z1": 234.1,
+"x2": -1.9,
+"z2": 285.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -115.9,
+"z1": -116.8,
+"x2": -115.6,
+"z2": -231.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -350.4,
+"z1": 0.0,
+"x2": -350.5,
+"z2": 115.9
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -115.8,
+"z1": 350.4,
+"x2": -116.3,
+"z2": 234.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 116.5,
+"z1": -0.8,
+"x2": 120.0,
+"z2": 81.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 116.8,
+"z1": 114.7,
+"x2": 120.0,
+"z2": 81.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -1.9,
+"z1": 285.3,
+"x2": -40.5,
+"z2": 284.9
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 116.0,
+"z1": -116.0,
+"x2": -0.4,
+"z2": -116.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 116.0,
+"z1": -116.0,
+"x2": -0.4,
+"z2": -116.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -350.7,
+"z1": 232.8,
+"x2": -233.6,
+"z2": 233.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -350.7,
+"z1": 232.8,
+"x2": -233.6,
+"z2": 233.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -349.6,
+"z1": -116.9,
+"x2": -233.6,
+"z2": -116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 117.2,
+"z1": 234.7,
+"x2": 1.0,
+"z2": 234.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 117.2,
+"z1": 234.7,
+"x2": 1.0,
+"z2": 234.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 116.8,
+"z1": 114.7,
+"x2": 137.9,
+"z2": 119.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -233.6,
+"z1": -116.8,
+"x2": -232.8,
+"z2": -232.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -233.6,
+"z1": -116.8,
+"x2": -232.8,
+"z2": -232.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -0.4,
+"z1": -116.2,
+"x2": -0.8,
+"z2": -233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 116.0,
+"z1": -116.0,
+"x2": 116.5,
+"z2": -0.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 116.0,
+"z1": -116.0,
+"x2": 116.5,
+"z2": -0.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -349.6,
+"z1": -116.9,
+"x2": -350.4,
+"z2": 0.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -350.5,
+"z1": 115.9,
+"x2": -350.7,
+"z2": 232.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -233.6,
+"z1": 233.1,
+"x2": -234.9,
+"z2": 350.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -233.6,
+"z1": 233.1,
+"x2": -234.9,
+"z2": 350.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 117.2,
+"z1": 234.7,
+"x2": 116.8,
+"z2": 114.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 117.2,
+"z1": 234.7,
+"x2": 116.8,
+"z2": 114.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 120.0,
+"z1": 81.1,
+"x2": 170.4,
+"z2": 81.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 0.9,
+"z1": 350.6,
+"x2": -1.9,
+"z2": 285.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 0.9,
+"z1": 350.6,
+"x2": -1.9,
+"z2": 285.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -115.6,
+"z1": -231.7,
+"x2": -206.5,
+"z2": -233.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -115.6,
+"z1": -231.7,
+"x2": -206.5,
+"z2": -233.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -232.8,
+"z1": -232.8,
+"x2": -115.6,
+"z2": -231.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -0.8,
+"z1": -233.6,
+"x2": -115.6,
+"z2": -231.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -115.8,
+"z1": 350.4,
+"x2": -234.9,
+"z2": 350.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -115.8,
+"z1": 350.4,
+"x2": -234.9,
+"z2": 350.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -350.4,
+"z1": 0.0,
+"x2": -467.1,
+"z2": 0.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -350.4,
+"z1": 0.0,
+"x2": -467.1,
+"z2": 0.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -350.5,
+"z1": 115.9,
+"x2": -467.4,
+"z2": 115.5
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -350.5,
+"z1": 115.9,
+"x2": -467.4,
+"z2": 115.5
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 116.8,
+"z1": 114.7,
+"x2": 234.2,
+"z2": 118.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -115.8,
+"z1": 350.4,
+"x2": 0.9,
+"z2": 350.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 234.4,
+"z1": -0.7,
+"x2": 116.5,
+"z2": -0.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 234.4,
+"z1": -0.7,
+"x2": 116.5,
+"z2": -0.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 137.9,
+"z1": 119.6,
+"x2": 234.2,
+"z2": 118.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -232.8,
+"z1": -232.8,
+"x2": -206.5,
+"z2": -233.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 170.8,
+"z1": 234.9,
+"x2": 117.2,
+"z2": 234.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -232.8,
+"z1": -232.8,
+"x2": -231.9,
+"z2": -246.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -0.8,
+"z1": -233.6,
+"x2": -1.6,
+"z2": -246.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 116.0,
+"z1": -116.0,
+"x2": 116.1,
+"z2": -233.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -350.1,
+"z1": -233.6,
+"x2": -349.6,
+"z2": -116.9
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -350.7,
+"z1": 232.8,
+"x2": -351.3,
+"z2": 349.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 117.6,
+"z1": 350.9,
+"x2": 117.2,
+"z2": 234.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -350.7,
+"z1": 232.8,
+"x2": -454.4,
+"z2": 231.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 116.0,
+"z1": -116.0,
+"x2": 230.4,
+"z2": -115.5
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -350.1,
+"z1": -233.6,
+"x2": -232.8,
+"z2": -232.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -0.8,
+"z1": -233.6,
+"x2": 116.1,
+"z2": -233.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -349.6,
+"z1": -116.9,
+"x2": -467.1,
+"z2": -117.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -351.3,
+"z1": 349.8,
+"x2": -234.9,
+"z2": 350.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -351.3,
+"z1": 349.8,
+"x2": -234.9,
+"z2": 350.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -350.7,
+"z1": 232.8,
+"x2": -467.4,
+"z2": 234.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 117.6,
+"z1": 350.9,
+"x2": 0.9,
+"z2": 350.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 234.2,
+"z1": 234.0,
+"x2": 117.2,
+"z2": 234.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 187.8,
+"z1": 235.2,
+"x2": 170.8,
+"z2": 234.9
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -115.6,
+"z1": -231.7,
+"x2": -115.2,
+"z2": -349.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -115.6,
+"z1": -231.7,
+"x2": -115.2,
+"z2": -349.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -115.8,
+"z1": 350.4,
+"x2": -116.8,
+"z2": 467.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 234.4,
+"z1": -0.7,
+"x2": 234.2,
+"z2": 118.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 170.8,
+"z1": 234.9,
+"x2": 171.7,
+"z2": 286.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -126.6,
+"z1": -245.3,
+"x2": -211.1,
+"z2": -334.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -126.6,
+"z1": -245.3,
+"x2": -218.9,
+"z2": -335.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 187.8,
+"z1": 235.2,
+"x2": 187.7,
+"z2": 245.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 187.7,
+"z1": 245.7,
+"x2": 199.4,
+"z2": 244.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 187.7,
+"z1": 245.7,
+"x2": 187.5,
+"z2": 275.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 230.4,
+"z1": -115.5,
+"x2": 234.4,
+"z2": -0.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -232.8,
+"z1": -232.8,
+"x2": -233.1,
+"z2": -350.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -0.8,
+"z1": -233.6,
+"x2": 0.0,
+"z2": -350.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -234.9,
+"z1": 350.1,
+"x2": -233.6,
+"z2": 467.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -467.4,
+"z1": 234.7,
+"x2": -467.4,
+"z2": 115.5
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 0.9,
+"z1": 350.6,
+"x2": 0.0,
+"z2": 467.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 234.2,
+"z1": 234.0,
+"x2": 234.2,
+"z2": 118.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 234.2,
+"z1": 234.0,
+"x2": 187.8,
+"z2": 235.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 171.7,
+"z1": 286.1,
+"x2": 187.4,
+"z2": 285.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 199.4,
+"z1": 244.7,
+"x2": 198.7,
+"z2": 274.9
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 187.4,
+"z1": 285.8,
+"x2": 187.5,
+"z2": 275.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 198.7,
+"z1": 274.9,
+"x2": 187.5,
+"z2": 275.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -351.3,
+"z1": 349.8,
+"x2": -351.4,
+"z2": 368.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -454.4,
+"z1": 231.7,
+"x2": -467.4,
+"z2": 234.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -467.4,
+"z1": 234.7,
+"x2": -467.4,
+"z2": 272.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 234.2,
+"z1": 234.0,
+"x2": 233.6,
+"z2": 284.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -211.1,
+"z1": -334.3,
+"x2": -218.9,
+"z2": -335.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 116.1,
+"z1": -233.4,
+"x2": 233.3,
+"z2": -233.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -467.0,
+"z1": 349.5,
+"x2": -351.3,
+"z2": 349.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -467.1,
+"z1": 0.2,
+"x2": -584.0,
+"z2": 0.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -350.1,
+"z1": -233.6,
+"x2": -466.8,
+"z2": -234.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -467.4,
+"z1": 115.5,
+"x2": -584.0,
+"z2": 116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 234.2,
+"z1": 118.6,
+"x2": 350.4,
+"z2": 116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 234.4,
+"z1": -0.7,
+"x2": 350.4,
+"z2": 0.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 117.6,
+"z1": 350.9,
+"x2": 232.8,
+"z2": 351.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 117.6,
+"z1": 350.9,
+"x2": 232.8,
+"z2": 351.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -467.4,
+"z1": 272.1,
+"x2": -467.2,
+"z2": 286.5
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 230.4,
+"z1": -115.5,
+"x2": 233.3,
+"z2": -233.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -350.1,
+"z1": -233.6,
+"x2": -346.6,
+"z2": -349.5
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 116.1,
+"z1": -233.4,
+"x2": 116.8,
+"z2": -350.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -351.3,
+"z1": 349.8,
+"x2": -350.4,
+"z2": 467.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 117.6,
+"z1": 350.9,
+"x2": 116.8,
+"z2": 467.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -467.0,
+"z1": 349.5,
+"x2": -467.4,
+"z2": 272.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 232.8,
+"z1": 351.2,
+"x2": 233.6,
+"z2": 284.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 232.8,
+"z1": 351.2,
+"x2": 233.6,
+"z2": 284.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 230.4,
+"z1": -115.5,
+"x2": 350.4,
+"z2": -116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -467.1,
+"z1": -117.8,
+"x2": -584.0,
+"z2": -116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -467.4,
+"z1": 234.7,
+"x2": -583.3,
+"z2": 234.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 234.2,
+"z1": 234.0,
+"x2": 350.4,
+"z2": 233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 232.8,
+"z1": 351.2,
+"x2": 232.9,
+"z2": 373.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -115.2,
+"z1": -349.8,
+"x2": -116.8,
+"z2": -467.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -584.0,
+"z1": 116.8,
+"x2": -584.0,
+"z2": 0.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -116.8,
+"z1": 467.2,
+"x2": -116.8,
+"z2": 584.0
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": -584.0,
+"z1": 116.8,
+"x2": -584.0,
+"z2": 219.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 0.0,
+"z1": -350.4,
+"x2": 0.0,
+"z2": -467.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -584.0,
+"z1": 0.0,
+"x2": -584.0,
+"z2": -116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 0.0,
+"z1": 467.2,
+"x2": 0.0,
+"z2": 584.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -233.6,
+"z1": 467.2,
+"x2": -233.6,
+"z2": 584.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -232.7,
+"z1": -468.1,
+"x2": -233.1,
+"z2": -350.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -232.7,
+"z1": -468.1,
+"x2": -233.1,
+"z2": -350.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -233.1,
+"z1": -350.4,
+"x2": -345.9,
+"z2": -456.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -233.1,
+"z1": -350.4,
+"x2": -340.0,
+"z2": -460.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 233.3,
+"z1": -233.3,
+"x2": 233.6,
+"z2": -350.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 232.8,
+"z1": 351.2,
+"x2": 233.4,
+"z2": 468.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 233.3,
+"z1": -233.3,
+"x2": 350.4,
+"z2": -233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 232.8,
+"z1": 351.2,
+"x2": 350.4,
+"z2": 350.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -466.8,
+"z1": -234.3,
+"x2": -584.0,
+"z2": -233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -583.3,
+"z1": 234.6,
+"x2": -585.4,
+"z2": 291.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 116.8,
+"z1": -350.4,
+"x2": 116.8,
+"z2": -467.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 116.8,
+"z1": 467.2,
+"x2": 116.8,
+"z2": 584.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -350.4,
+"z1": 467.2,
+"x2": -350.4,
+"z2": 584.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -584.0,
+"z1": -116.8,
+"x2": -584.0,
+"z2": -233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 350.4,
+"z1": 0.0,
+"x2": 467.2,
+"z2": 0.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 350.4,
+"z1": 116.8,
+"x2": 467.2,
+"z2": 116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -233.6,
+"z1": 584.0,
+"x2": -116.8,
+"z2": 584.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -116.8,
+"z1": 584.0,
+"x2": 0.0,
+"z2": 584.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -116.8,
+"z1": -467.2,
+"x2": 0.0,
+"z2": -467.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -584.0,
+"z1": 116.8,
+"x2": -700.8,
+"z2": 116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -584.0,
+"z1": 0.0,
+"x2": -700.8,
+"z2": 0.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -232.7,
+"z1": -468.1,
+"x2": -116.8,
+"z2": -467.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 58.4,
+"z1": -467.2,
+"x2": 0.0,
+"z2": -467.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 467.2,
+"z1": -116.8,
+"x2": 350.4,
+"z2": -116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 350.4,
+"z1": 233.6,
+"x2": 467.2,
+"z2": 233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -233.6,
+"z1": 584.0,
+"x2": -350.4,
+"z2": 584.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 116.8,
+"z1": 584.0,
+"x2": 0.0,
+"z2": 584.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -584.0,
+"z1": -116.8,
+"x2": -700.8,
+"z2": -116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -583.3,
+"z1": 234.6,
+"x2": -701.9,
+"z2": 233.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -466.3,
+"z1": 467.6,
+"x2": -516.6,
+"z2": 468.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 225.8,
+"z1": -354.9,
+"x2": 231.5,
+"z2": -408.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 231.5,
+"z1": -408.0,
+"x2": 233.6,
+"z2": -350.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 116.8,
+"z1": -467.2,
+"x2": 58.4,
+"z2": -467.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 233.3,
+"z1": 581.4,
+"x2": 233.4,
+"z2": 468.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -116.8,
+"z1": 700.8,
+"x2": -116.8,
+"z2": 584.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -116.8,
+"z1": -467.2,
+"x2": -116.8,
+"z2": -584.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -584.0,
+"z1": -350.4,
+"x2": -584.0,
+"z2": -233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -700.8,
+"z1": 116.8,
+"x2": -700.8,
+"z2": 0.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 467.2,
+"z1": 0.0,
+"x2": 467.2,
+"z2": 116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 231.5,
+"z1": -408.0,
+"x2": 267.7,
+"z2": -408.6
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": -700.8,
+"z1": 116.8,
+"x2": -700.8,
+"z2": 219.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 0.0,
+"z1": 700.3,
+"x2": 0.0,
+"z2": 584.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -233.6,
+"z1": 700.8,
+"x2": -233.6,
+"z2": 584.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 0.0,
+"z1": -584.0,
+"x2": 0.0,
+"z2": -467.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -700.8,
+"z1": 0.0,
+"x2": -700.8,
+"z2": -116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 467.2,
+"z1": -116.8,
+"x2": 467.2,
+"z2": 0.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 467.2,
+"z1": 116.8,
+"x2": 467.2,
+"z2": 233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -232.7,
+"z1": -584.3,
+"x2": -232.7,
+"z2": -468.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 233.3,
+"z1": 581.4,
+"x2": 116.8,
+"z2": 584.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 350.4,
+"z1": -233.6,
+"x2": 467.2,
+"z2": -233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 350.4,
+"z1": 350.4,
+"x2": 467.2,
+"z2": 350.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 116.8,
+"z1": -467.2,
+"x2": 233.6,
+"z2": -467.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -584.0,
+"z1": -233.6,
+"x2": -700.8,
+"z2": -233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -467.3,
+"z1": 584.8,
+"x2": -350.4,
+"z2": 584.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 231.5,
+"z1": -408.0,
+"x2": 231.4,
+"z2": -464.5
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -345.9,
+"z1": -456.7,
+"x2": -409.0,
+"z2": -521.9
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 231.5,
+"z1": -408.0,
+"x2": 233.6,
+"z2": -467.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -701.9,
+"z1": 233.8,
+"x2": -701.0,
+"z2": 291.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 116.8,
+"z1": 700.8,
+"x2": 116.8,
+"z2": 584.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 116.8,
+"z1": -467.2,
+"x2": 116.8,
+"z2": -584.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -350.4,
+"z1": 700.8,
+"x2": -350.4,
+"z2": 584.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -700.8,
+"z1": -116.8,
+"x2": -700.8,
+"z2": -233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 467.2,
+"z1": -233.6,
+"x2": 467.2,
+"z2": -116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 467.2,
+"z1": 233.6,
+"x2": 467.2,
+"z2": 350.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 231.4,
+"z1": -464.5,
+"x2": 245.9,
+"z2": -467.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 363.9,
+"z1": -370.8,
+"x2": 353.6,
+"z2": -353.5
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -340.0,
+"z1": -460.6,
+"x2": -446.8,
+"z2": -570.9
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 350.7,
+"z1": 465.3,
+"x2": 350.5,
+"z2": 522.9
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 0.0,
+"z1": 700.3,
+"x2": -116.8,
+"z2": 700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -233.6,
+"z1": 700.8,
+"x2": -116.8,
+"z2": 700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -116.8,
+"z1": -584.0,
+"x2": 0.0,
+"z2": -584.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 584.0,
+"z1": 116.8,
+"x2": 467.2,
+"z2": 116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 584.0,
+"z1": 0.0,
+"x2": 467.2,
+"z2": 0.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -700.8,
+"z1": 116.8,
+"x2": -817.6,
+"z2": 116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -700.8,
+"z1": 0.0,
+"x2": -817.6,
+"z2": 0.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -232.7,
+"z1": -584.3,
+"x2": -116.8,
+"z2": -584.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 292.6,
+"z1": -468.4,
+"x2": 245.9,
+"z2": -467.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -584.0,
+"z1": -350.4,
+"x2": -584.0,
+"z2": -467.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 410.5,
+"z1": -410.6,
+"x2": 353.6,
+"z2": -353.5
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 116.8,
+"z1": 700.8,
+"x2": 0.0,
+"z2": 700.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -583.1,
+"z1": 583.5,
+"x2": -467.3,
+"z2": 584.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -233.6,
+"z1": 700.8,
+"x2": -350.4,
+"z2": 700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 116.8,
+"z1": -584.0,
+"x2": 0.0,
+"z2": -584.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 584.0,
+"z1": 233.6,
+"x2": 467.2,
+"z2": 233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 584.0,
+"z1": -116.8,
+"x2": 467.2,
+"z2": -116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -584.0,
+"z1": -467.2,
+"x2": -467.2,
+"z2": -467.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -700.8,
+"z1": -116.8,
+"x2": -817.6,
+"z2": -116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 233.3,
+"z1": 581.4,
+"x2": 354.6,
+"z2": 583.9
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -819.1,
+"z1": 234.0,
+"x2": -701.9,
+"z2": 233.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 292.6,
+"z1": -468.4,
+"x2": 326.4,
+"z2": -470.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 233.3,
+"z1": 581.4,
+"x2": 233.5,
+"z2": 700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 467.9,
+"z1": 463.2,
+"x2": 467.2,
+"z2": 350.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 467.2,
+"z1": -350.1,
+"x2": 467.2,
+"z2": -233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -700.8,
+"z1": -350.4,
+"x2": -700.8,
+"z2": -233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 233.6,
+"z1": -584.7,
+"x2": 233.6,
+"z2": -467.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 245.9,
+"z1": -467.3,
+"x2": 247.5,
+"z2": -584.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -409.0,
+"z1": -521.9,
+"x2": -472.2,
+"z2": -587.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 116.8,
+"z1": 700.8,
+"x2": 176.7,
+"z2": 707.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -116.8,
+"z1": -584.0,
+"x2": -116.8,
+"z2": -700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 584.0,
+"z1": 116.8,
+"x2": 584.0,
+"z2": 0.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -116.8,
+"z1": 817.6,
+"x2": -116.8,
+"z2": 700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": -817.6,
+"z1": 0.0,
+"x2": -817.6,
+"z2": 116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -350.4,
+"z1": 700.8,
+"x2": -467.2,
+"z2": 700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 584.0,
+"z1": 350.4,
+"x2": 467.2,
+"z2": 350.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 584.0,
+"z1": -233.6,
+"x2": 467.2,
+"z2": -233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -700.8,
+"z1": -233.6,
+"x2": -817.6,
+"z2": -233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 233.6,
+"z1": -584.7,
+"x2": 116.8,
+"z2": -584.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 449.2,
+"z1": -461.4,
+"x2": 363.9,
+"z2": -370.8
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": -817.6,
+"z1": 116.8,
+"x2": -817.6,
+"z2": 219.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 0.0,
+"z1": 817.6,
+"x2": 0.0,
+"z2": 700.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -232.3,
+"z1": -700.6,
+"x2": -232.7,
+"z2": -584.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -232.3,
+"z1": -700.6,
+"x2": -232.7,
+"z2": -584.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 0.0,
+"z1": -700.8,
+"x2": 0.0,
+"z2": -584.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 584.0,
+"z1": 233.6,
+"x2": 584.0,
+"z2": 116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 584.0,
+"z1": 0.0,
+"x2": 584.0,
+"z2": -116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -233.6,
+"z1": 817.6,
+"x2": -233.6,
+"z2": 700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -817.6,
+"z1": -116.8,
+"x2": -817.6,
+"z2": 0.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 191.5,
+"z1": 700.8,
+"x2": 176.7,
+"z2": 707.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 293.5,
+"z1": -584.7,
+"x2": 292.6,
+"z2": -468.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 480.9,
+"z1": 460.8,
+"x2": 467.9,
+"z2": 463.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 480.8,
+"z1": 469.0,
+"x2": 467.9,
+"z2": 463.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 233.5,
+"z1": 700.8,
+"x2": 191.5,
+"z2": 700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 467.9,
+"z1": 463.2,
+"x2": 481.7,
+"z2": 481.5
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -472.2,
+"z1": -587.0,
+"x2": -465.0,
+"z2": -560.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -446.8,
+"z1": -570.9,
+"x2": -472.2,
+"z2": -587.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 176.6,
+"z1": 736.4,
+"x2": 176.7,
+"z2": 707.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 424.0,
+"z1": 584.0,
+"x2": 354.6,
+"z2": 583.9
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -819.1,
+"z1": 234.0,
+"x2": -815.7,
+"z2": 291.5
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -675.7,
+"z1": 584.7,
+"x2": -583.1,
+"z2": 583.5
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 247.5,
+"z1": -584.7,
+"x2": 233.6,
+"z2": -584.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 162.6,
+"z1": 737.7,
+"x2": 176.6,
+"z2": 736.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 114.5,
+"z1": 816.7,
+"x2": 116.8,
+"z2": 700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 114.5,
+"z1": 816.7,
+"x2": 116.8,
+"z2": 700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 116.8,
+"z1": -584.0,
+"x2": 116.8,
+"z2": -700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -350.4,
+"z1": 817.6,
+"x2": -350.4,
+"z2": 700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 584.0,
+"z1": 350.4,
+"x2": 584.0,
+"z2": 233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 584.0,
+"z1": -116.8,
+"x2": 584.0,
+"z2": -233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -817.6,
+"z1": -233.6,
+"x2": -817.6,
+"z2": -116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 388.6,
+"z1": -584.5,
+"x2": 292.6,
+"z2": -468.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -584.0,
+"z1": -467.2,
+"x2": -700.8,
+"z2": -467.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 467.5,
+"z1": -467.6,
+"x2": 410.5,
+"z2": -410.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -472.2,
+"z1": -587.0,
+"x2": -423.2,
+"z2": -634.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -583.1,
+"z1": 583.5,
+"x2": -584.0,
+"z2": 700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -584.2,
+"z1": -582.8,
+"x2": -584.0,
+"z2": -467.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -700.8,
+"z1": -350.4,
+"x2": -700.8,
+"z2": -467.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 467.5,
+"z1": -467.6,
+"x2": 467.2,
+"z2": -350.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -675.7,
+"z1": 584.7,
+"x2": -674.3,
+"z2": 533.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 161.8,
+"z1": 772.6,
+"x2": 162.6,
+"z2": 737.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 293.5,
+"z1": -584.7,
+"x2": 247.5,
+"z2": -584.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 176.7,
+"z1": 774.8,
+"x2": 176.6,
+"z2": 736.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -116.8,
+"z1": -700.8,
+"x2": -58.4,
+"z2": -700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -232.3,
+"z1": -700.6,
+"x2": -116.8,
+"z2": -700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 584.0,
+"z1": 116.8,
+"x2": 700.8,
+"z2": 116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 584.0,
+"z1": 0.0,
+"x2": 700.8,
+"z2": 0.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 0.0,
+"z1": 817.6,
+"x2": -116.8,
+"z2": 817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -233.6,
+"z1": 817.6,
+"x2": -116.8,
+"z2": 817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -467.2,
+"z1": 700.8,
+"x2": -584.0,
+"z2": 700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 233.5,
+"z1": 700.8,
+"x2": 350.4,
+"z2": 701.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -700.3,
+"z1": 584.6,
+"x2": -698.9,
+"z2": 515.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -584.2,
+"z1": -582.8,
+"x2": -472.2,
+"z2": -587.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 0.0,
+"z1": -700.8,
+"x2": -58.4,
+"z2": -700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 585.0,
+"z1": 464.4,
+"x2": 480.9,
+"z2": 460.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 585.0,
+"z1": 464.4,
+"x2": 480.8,
+"z2": 469.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -423.2,
+"z1": -634.3,
+"x2": -395.2,
+"z2": -670.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 481.7,
+"z1": 481.5,
+"x2": 542.8,
+"z2": 519.5
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 467.9,
+"z1": 526.7,
+"x2": 472.2,
+"z2": 583.9
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 176.7,
+"z1": 774.8,
+"x2": 161.8,
+"z2": 772.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 467.9,
+"z1": 526.7,
+"x2": 528.3,
+"z2": 530.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 293.5,
+"z1": -584.7,
+"x2": 342.9,
+"z2": -584.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -700.3,
+"z1": 584.6,
+"x2": -675.7,
+"z2": 584.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 467.5,
+"z1": -467.6,
+"x2": 449.2,
+"z2": -461.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 114.5,
+"z1": 816.7,
+"x2": 0.0,
+"z2": 817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 116.8,
+"z1": -700.8,
+"x2": 0.0,
+"z2": -700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 584.0,
+"z1": 233.6,
+"x2": 700.8,
+"z2": 233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 584.0,
+"z1": -116.8,
+"x2": 700.8,
+"z2": -116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -233.6,
+"z1": 817.6,
+"x2": -350.4,
+"z2": 817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -819.1,
+"z1": 234.0,
+"x2": -924.2,
+"z2": 280.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 176.7,
+"z1": 793.2,
+"x2": 176.7,
+"z2": 774.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 583.4,
+"z1": -350.2,
+"x2": 584.0,
+"z2": -233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 233.6,
+"z1": -584.7,
+"x2": 230.6,
+"z2": -701.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 585.0,
+"z1": 464.4,
+"x2": 584.0,
+"z2": 350.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -817.6,
+"z1": -350.4,
+"x2": -817.6,
+"z2": -233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 233.2,
+"z1": 819.3,
+"x2": 233.5,
+"z2": 700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 0.0,
+"z1": 817.6,
+"x2": 0.3,
+"z2": 854.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 147.6,
+"z1": 800.3,
+"x2": 176.7,
+"z2": 793.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 247.5,
+"z1": -584.7,
+"x2": 245.9,
+"z2": -700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 114.5,
+"z1": 816.7,
+"x2": 147.6,
+"z2": 800.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 467.5,
+"z1": -467.6,
+"x2": 469.7,
+"z2": -482.0
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": -934.4,
+"z1": 233.6,
+"x2": -846.8,
+"z2": 233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 176.7,
+"z1": 793.2,
+"x2": 191.4,
+"z2": 795.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -900.7,
+"z1": 312.2,
+"x2": -837.6,
+"z2": 336.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 388.6,
+"z1": -584.5,
+"x2": 342.9,
+"z2": -584.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 469.7,
+"z1": -482.0,
+"x2": 479.1,
+"z2": -492.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 117.5,
+"z1": 841.0,
+"x2": 114.5,
+"z2": 816.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 292.9,
+"z1": -700.9,
+"x2": 293.5,
+"z2": -584.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -651.3,
+"z1": -580.0,
+"x2": -584.2,
+"z2": -582.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 230.6,
+"z1": -701.0,
+"x2": 116.8,
+"z2": -700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 113.2,
+"z1": 860.0,
+"x2": 114.5,
+"z2": 816.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 584.0,
+"z1": 350.4,
+"x2": 700.8,
+"z2": 350.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 584.0,
+"z1": -233.6,
+"x2": 700.8,
+"z2": -233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -350.4,
+"z1": 817.6,
+"x2": -467.2,
+"z2": 817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -395.2,
+"z1": -670.8,
+"x2": -353.7,
+"z2": -761.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 113.2,
+"z1": 860.0,
+"x2": 0.3,
+"z2": 854.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 700.8,
+"z1": 116.8,
+"x2": 700.8,
+"z2": 0.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -116.8,
+"z1": 934.4,
+"x2": -116.8,
+"z2": 817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -116.8,
+"z1": -700.8,
+"x2": -116.8,
+"z2": -817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 191.4,
+"z1": 795.7,
+"x2": 233.2,
+"z2": 819.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 117.5,
+"z1": 841.0,
+"x2": 142.5,
+"z2": 840.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 342.9,
+"z1": -584.7,
+"x2": 343.4,
+"z2": -667.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -232.3,
+"z1": -700.6,
+"x2": -232.7,
+"z2": -816.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 113.2,
+"z1": 860.0,
+"x2": 117.5,
+"z2": 841.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -700.8,
+"z1": -583.3,
+"x2": -700.8,
+"z2": -467.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 700.8,
+"z1": 233.6,
+"x2": 700.8,
+"z2": 116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 700.8,
+"z1": 0.0,
+"x2": 700.8,
+"z2": -116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -233.6,
+"z1": 934.4,
+"x2": -233.6,
+"z2": 817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 0.0,
+"z1": -817.6,
+"x2": 0.0,
+"z2": -700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -700.3,
+"z1": 584.6,
+"x2": -700.8,
+"z2": 700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 467.5,
+"z1": -467.6,
+"x2": 525.3,
+"z2": -525.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 472.2,
+"z1": 583.9,
+"x2": 467.2,
+"z2": 700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -700.8,
+"z1": -583.3,
+"x2": -584.2,
+"z2": -582.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 467.5,
+"z1": -467.6,
+"x2": 582.9,
+"z2": -467.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -584.0,
+"z1": 700.8,
+"x2": -700.8,
+"z2": 700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 350.4,
+"z1": 701.4,
+"x2": 467.2,
+"z2": 700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 472.2,
+"z1": 583.9,
+"x2": 584.0,
+"z2": 584.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 542.8,
+"z1": 519.5,
+"x2": 619.5,
+"z2": 517.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 528.3,
+"z1": 530.6,
+"x2": 621.1,
+"z2": 529.9
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 245.9,
+"z1": -700.8,
+"x2": 230.6,
+"z2": -701.0
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": -934.4,
+"z1": 262.8,
+"x2": -934.4,
+"z2": 233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -850.8,
+"z1": 465.6,
+"x2": -841.1,
+"z2": 487.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 582.9,
+"z1": -467.7,
+"x2": 583.4,
+"z2": -350.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -924.2,
+"z1": 280.1,
+"x2": -934.5,
+"z2": 275.5
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -584.0,
+"z1": 817.6,
+"x2": -584.0,
+"z2": 700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 0.6,
+"z1": 932.2,
+"x2": 0.3,
+"z2": 854.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -941.0,
+"z1": 321.0,
+"x2": -900.7,
+"z2": 312.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 233.2,
+"z1": 819.3,
+"x2": 233.4,
+"z2": 841.5
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 542.8,
+"z1": 595.6,
+"x2": 544.5,
+"z2": 584.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 388.6,
+"z1": -584.5,
+"x2": 441.0,
+"z2": -621.5
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 386.1,
+"z1": -666.9,
+"x2": 388.6,
+"z2": -584.5
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -700.8,
+"z1": -583.3,
+"x2": -651.3,
+"z2": -580.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 700.8,
+"z1": 350.4,
+"x2": 700.8,
+"z2": 233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 700.8,
+"z1": -116.8,
+"x2": 700.8,
+"z2": -233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 116.8,
+"z1": -700.8,
+"x2": 116.8,
+"z2": -817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -350.4,
+"z1": 934.4,
+"x2": -350.4,
+"z2": 817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 113.2,
+"z1": 860.0,
+"x2": 176.8,
+"z2": 876.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 292.9,
+"z1": -700.9,
+"x2": 245.9,
+"z2": -700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 292.9,
+"z1": -700.9,
+"x2": 245.9,
+"z2": -700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 233.4,
+"z1": 841.5,
+"x2": 207.3,
+"z2": 841.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -892.9,
+"z1": 467.6,
+"x2": -850.8,
+"z2": 465.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -584.0,
+"z1": 817.6,
+"x2": -467.2,
+"z2": 817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 233.2,
+"z1": 819.3,
+"x2": 350.0,
+"z2": 819.9
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 233.4,
+"z1": 841.5,
+"x2": 233.6,
+"z2": 858.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -353.7,
+"z1": -761.3,
+"x2": -348.3,
+"z2": -796.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 386.1,
+"z1": -666.9,
+"x2": 343.4,
+"z2": -667.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 619.5,
+"z1": 517.0,
+"x2": 621.1,
+"z2": 529.9
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 176.8,
+"z1": 876.0,
+"x2": 208.1,
+"z2": 870.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 117.0,
+"z1": 938.6,
+"x2": 113.2,
+"z2": 860.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -452.7,
+"z1": -747.7,
+"x2": -517.8,
+"z2": -720.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 343.4,
+"z1": -667.7,
+"x2": 347.1,
+"z2": -698.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 479.1,
+"z1": -492.7,
+"x2": 568.2,
+"z2": -579.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 208.1,
+"z1": 870.8,
+"x2": 233.6,
+"z2": 858.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 292.9,
+"z1": -700.9,
+"x2": 347.1,
+"z2": -698.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 292.9,
+"z1": -700.9,
+"x2": 347.1,
+"z2": -698.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 0.6,
+"z1": 932.2,
+"x2": -116.8,
+"z2": 934.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -232.7,
+"z1": -816.6,
+"x2": -116.8,
+"z2": -817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -233.6,
+"z1": 934.4,
+"x2": -116.8,
+"z2": 934.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -116.8,
+"z1": -817.6,
+"x2": 0.0,
+"z2": -817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 700.8,
+"z1": 116.8,
+"x2": 817.6,
+"z2": 116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 700.8,
+"z1": 0.0,
+"x2": 817.6,
+"z2": 0.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -965.2,
+"z1": 330.7,
+"x2": -941.0,
+"z2": 321.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -924.2,
+"z1": 280.1,
+"x2": -999.6,
+"z2": 317.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -517.8,
+"z1": -720.1,
+"x2": -546.8,
+"z2": -718.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -407.2,
+"z1": -791.6,
+"x2": -452.7,
+"z2": -747.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -935.2,
+"z1": 428.8,
+"x2": -892.9,
+"z2": 467.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 621.1,
+"z1": 529.9,
+"x2": 657.8,
+"z2": 517.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 230.6,
+"z1": -701.0,
+"x2": 233.6,
+"z2": -817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 700.8,
+"z1": -350.4,
+"x2": 700.8,
+"z2": -233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 702.1,
+"z1": 466.6,
+"x2": 700.8,
+"z2": 350.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -233.6,
+"z1": 934.4,
+"x2": -350.4,
+"z2": 934.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 116.8,
+"z1": -817.6,
+"x2": 0.0,
+"z2": -817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 700.8,
+"z1": 233.6,
+"x2": 817.6,
+"z2": 233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 700.8,
+"z1": -116.8,
+"x2": 817.6,
+"z2": -116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 117.0,
+"z1": 938.6,
+"x2": 0.6,
+"z2": 932.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 597.6,
+"z1": 602.2,
+"x2": 603.7,
+"z2": 584.5
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -934.5,
+"z1": 275.5,
+"x2": -1035.6,
+"z2": 279.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 233.6,
+"z1": 858.3,
+"x2": 348.4,
+"z2": 852.9
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -348.3,
+"z1": -796.0,
+"x2": -351.2,
+"z2": -816.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 441.0,
+"z1": -621.5,
+"x2": 436.1,
+"z2": -667.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 176.5,
+"z1": 934.8,
+"x2": 176.8,
+"z2": 876.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 386.1,
+"z1": -666.9,
+"x2": 436.1,
+"z2": -667.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -546.8,
+"z1": -718.1,
+"x2": -567.0,
+"z2": -740.5
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -991.0,
+"z1": 332.7,
+"x2": -965.2,
+"z2": 330.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 347.1,
+"z1": -698.8,
+"x2": 403.9,
+"z2": -700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -962.6,
+"z1": 412.0,
+"x2": -935.2,
+"z2": 428.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 233.6,
+"z1": 934.2,
+"x2": 233.6,
+"z2": 858.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 584.0,
+"z1": 700.8,
+"x2": 467.2,
+"z2": 700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 525.3,
+"z1": -525.7,
+"x2": 583.2,
+"z2": -583.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -396.2,
+"z1": -822.2,
+"x2": -407.2,
+"z2": -791.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -700.8,
+"z1": -583.3,
+"x2": -703.6,
+"z2": -696.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 582.9,
+"z1": -467.7,
+"x2": 583.2,
+"z2": -583.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -700.8,
+"z1": 817.6,
+"x2": -700.8,
+"z2": 700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 467.2,
+"z1": 700.8,
+"x2": 467.2,
+"z2": 817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 584.0,
+"z1": 584.4,
+"x2": 584.0,
+"z2": 700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 353.3,
+"z1": 835.2,
+"x2": 365.4,
+"z2": 838.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 117.0,
+"z1": 938.6,
+"x2": 176.5,
+"z2": 934.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -999.6,
+"z1": 317.3,
+"x2": -991.0,
+"z2": 332.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -976.9,
+"z1": 384.2,
+"x2": -962.6,
+"z2": 412.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -567.0,
+"z1": -740.5,
+"x2": -570.5,
+"z2": -749.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 436.1,
+"z1": -667.3,
+"x2": 438.8,
+"z2": -691.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 582.9,
+"z1": -467.7,
+"x2": 700.8,
+"z2": -467.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 116.8,
+"z1": -817.6,
+"x2": 233.6,
+"z2": -817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -350.4,
+"z1": 934.4,
+"x2": -467.2,
+"z2": 934.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 700.8,
+"z1": 350.4,
+"x2": 817.6,
+"z2": 350.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 700.8,
+"z1": -233.6,
+"x2": 817.6,
+"z2": -233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -584.0,
+"z1": 817.6,
+"x2": -700.8,
+"z2": 817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 584.0,
+"z1": 584.4,
+"x2": 700.8,
+"z2": 585.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 350.0,
+"z1": 819.9,
+"x2": 467.2,
+"z2": 817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -991.0,
+"z1": 332.7,
+"x2": -1001.9,
+"z2": 356.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -351.2,
+"z1": -816.8,
+"x2": -368.3,
+"z2": -852.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -1001.9,
+"z1": 356.0,
+"x2": -976.9,
+"z2": 384.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 435.8,
+"z1": -700.8,
+"x2": 403.9,
+"z2": -700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 176.5,
+"z1": 934.8,
+"x2": 233.6,
+"z2": 934.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -116.8,
+"z1": 1051.2,
+"x2": -116.8,
+"z2": 934.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -116.8,
+"z1": -817.6,
+"x2": -116.8,
+"z2": -934.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 817.6,
+"z1": 0.0,
+"x2": 817.6,
+"z2": 116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 438.8,
+"z1": -691.6,
+"x2": 435.8,
+"z2": -700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 403.9,
+"z1": -700.8,
+"x2": 467.2,
+"z2": -700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 347.1,
+"z1": -698.8,
+"x2": 350.4,
+"z2": -817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 0.6,
+"z1": 932.2,
+"x2": 0.0,
+"z2": 1051.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -231.2,
+"z1": -935.0,
+"x2": -232.7,
+"z2": -816.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 540.6,
+"z1": -699.5,
+"x2": 441.0,
+"z2": -621.5
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -233.6,
+"z1": 1051.2,
+"x2": -233.6,
+"z2": 934.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 700.8,
+"z1": -350.4,
+"x2": 700.8,
+"z2": -467.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 0.0,
+"z1": -934.4,
+"x2": 0.0,
+"z2": -817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 817.6,
+"z1": -116.8,
+"x2": 817.6,
+"z2": 0.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 817.6,
+"z1": 116.8,
+"x2": 817.6,
+"z2": 233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -584.0,
+"z1": 934.4,
+"x2": -584.0,
+"z2": 817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 568.2,
+"z1": -579.7,
+"x2": 583.2,
+"z2": -583.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -398.8,
+"z1": -878.3,
+"x2": -396.2,
+"z2": -822.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -570.5,
+"z1": -749.8,
+"x2": -572.0,
+"z2": -804.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 435.8,
+"z1": -700.8,
+"x2": 511.1,
+"z2": -700.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 116.8,
+"z1": -817.6,
+"x2": 116.8,
+"z2": -934.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -350.4,
+"z1": 1051.2,
+"x2": -350.4,
+"z2": 934.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 817.6,
+"z1": -233.6,
+"x2": 817.6,
+"z2": -116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 817.6,
+"z1": 233.6,
+"x2": 817.6,
+"z2": 350.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -368.3,
+"z1": -852.1,
+"x2": -393.6,
+"z2": -886.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 117.0,
+"z1": 938.6,
+"x2": 116.8,
+"z2": 1051.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 350.7,
+"z1": 934.3,
+"x2": 233.6,
+"z2": 934.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 350.4,
+"z1": -817.6,
+"x2": 233.6,
+"z2": -817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -467.2,
+"z1": 934.4,
+"x2": -584.0,
+"z2": 934.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -703.6,
+"z1": -696.6,
+"x2": -697.4,
+"z2": -742.5
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -393.6,
+"z1": -886.7,
+"x2": -398.8,
+"z2": -878.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -572.0,
+"z1": -804.8,
+"x2": -567.8,
+"z2": -835.9
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 584.0,
+"z1": 700.8,
+"x2": 584.0,
+"z2": 817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": 584.0,
+"z1": -686.2,
+"x2": 584.0,
+"z2": -598.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -116.8,
+"z1": -934.4,
+"x2": -175.2,
+"z2": -934.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 540.6,
+"z1": -699.5,
+"x2": 511.1,
+"z2": -700.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 583.2,
+"z1": -583.8,
+"x2": 700.8,
+"z2": -584.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -116.8,
+"z1": -934.4,
+"x2": 0.0,
+"z2": -934.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 700.8,
+"z1": 700.8,
+"x2": 584.0,
+"z2": 700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 817.6,
+"z1": 0.0,
+"x2": 934.4,
+"z2": 0.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 817.6,
+"z1": 116.8,
+"x2": 934.4,
+"z2": 116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 584.0,
+"z1": 817.6,
+"x2": 467.2,
+"z2": 817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": -233.6,
+"z1": 1051.2,
+"x2": -116.8,
+"z2": 1051.2
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": -116.8,
+"z1": 1051.2,
+"x2": 0.0,
+"z2": 1051.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -648.3,
+"z1": -793.4,
+"x2": -697.4,
+"z2": -742.5
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -231.2,
+"z1": -935.0,
+"x2": -175.2,
+"z2": -934.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -393.6,
+"z1": -886.7,
+"x2": -421.0,
+"z2": -904.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 233.6,
+"z1": 934.2,
+"x2": 233.6,
+"z2": 1051.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 817.6,
+"z1": -350.4,
+"x2": 817.6,
+"z2": -233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 233.6,
+"z1": -934.4,
+"x2": 233.6,
+"z2": -817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 818.1,
+"z1": 466.0,
+"x2": 817.6,
+"z2": 350.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -697.4,
+"z1": -742.5,
+"x2": -723.5,
+"z2": -761.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 467.2,
+"z1": -700.8,
+"x2": 465.9,
+"z2": -817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 571.0,
+"z1": -700.7,
+"x2": 511.1,
+"z2": -700.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 467.2,
+"z1": 934.4,
+"x2": 467.2,
+"z2": 817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 700.8,
+"z1": -467.2,
+"x2": 700.8,
+"z2": -584.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 700.8,
+"z1": 585.1,
+"x2": 700.8,
+"z2": 700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -586.1,
+"z1": -839.5,
+"x2": -567.8,
+"z2": -835.9
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -648.3,
+"z1": -793.4,
+"x2": -586.1,
+"z2": -839.5
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 116.8,
+"z1": -934.4,
+"x2": 0.0,
+"z2": -934.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 817.6,
+"z1": -116.8,
+"x2": 934.4,
+"z2": -116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 817.6,
+"z1": 233.6,
+"x2": 934.4,
+"z2": 233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": -233.6,
+"z1": 1051.2,
+"x2": -350.4,
+"z2": 1051.2
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": 116.8,
+"z1": 1051.2,
+"x2": 0.0,
+"z2": 1051.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 540.6,
+"z1": -699.5,
+"x2": 571.0,
+"z2": -700.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -537.9,
+"z1": -881.0,
+"x2": -567.8,
+"z2": -835.9
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -421.0,
+"z1": -904.8,
+"x2": -449.9,
+"z2": -910.9
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 465.9,
+"z1": -817.6,
+"x2": 350.4,
+"z2": -817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 700.8,
+"z1": -467.2,
+"x2": 817.6,
+"z2": -467.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 350.7,
+"z1": 934.3,
+"x2": 467.2,
+"z2": 934.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 817.6,
+"z1": 584.8,
+"x2": 700.8,
+"z2": 585.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 459.4,
+"z1": -796.6,
+"x2": 450.0,
+"z2": -790.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -586.1,
+"z1": -839.5,
+"x2": -582.8,
+"z2": -870.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 571.0,
+"z1": -700.7,
+"x2": 584.0,
+"z2": -700.4
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": -700.8,
+"z1": -759.2,
+"x2": -700.8,
+"z2": -817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -449.9,
+"z1": -910.9,
+"x2": -507.6,
+"z2": -900.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -524.5,
+"z1": -892.8,
+"x2": -537.9,
+"z2": -881.0
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": 116.8,
+"z1": 1051.2,
+"x2": 233.6,
+"z2": 1051.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 116.8,
+"z1": -934.4,
+"x2": 233.6,
+"z2": -934.4
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": -350.4,
+"z1": 1051.2,
+"x2": -467.2,
+"z2": 1051.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 817.6,
+"z1": -233.6,
+"x2": 934.4,
+"z2": -233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 817.6,
+"z1": 350.4,
+"x2": 934.4,
+"z2": 350.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -507.6,
+"z1": -900.0,
+"x2": -524.5,
+"z2": -892.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 571.0,
+"z1": -700.7,
+"x2": 570.1,
+"z2": -732.8
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": -700.8,
+"z1": -817.6,
+"x2": -642.4,
+"z2": -817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 465.9,
+"z1": -817.6,
+"x2": 459.4,
+"z2": -796.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 350.4,
+"z1": -817.6,
+"x2": 350.4,
+"z2": -934.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 817.6,
+"z1": -350.4,
+"x2": 817.6,
+"z2": -467.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -582.8,
+"z1": -870.1,
+"x2": -585.9,
+"z2": -894.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -226.7,
+"z1": -1038.2,
+"x2": -231.2,
+"z2": -935.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -116.8,
+"z1": -934.4,
+"x2": -116.8,
+"z2": -1051.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 934.4,
+"z1": 116.8,
+"x2": 934.4,
+"z2": 0.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 0.0,
+"z1": -1051.2,
+"x2": 0.0,
+"z2": -934.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 934.4,
+"z1": 233.6,
+"x2": 934.4,
+"z2": 116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 934.4,
+"z1": 0.0,
+"x2": 934.4,
+"z2": -116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -231.2,
+"z1": -935.0,
+"x2": -233.6,
+"z2": -1051.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 571.0,
+"z1": -700.7,
+"x2": 700.8,
+"z2": -700.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 350.4,
+"z1": -934.4,
+"x2": 233.6,
+"z2": -934.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 584.0,
+"z1": 817.6,
+"x2": 700.8,
+"z2": 817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": 233.6,
+"z1": 1051.2,
+"x2": 350.4,
+"z2": 1051.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 700.8,
+"z1": -700.0,
+"x2": 700.8,
+"z2": -584.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 116.8,
+"z1": -934.4,
+"x2": 116.8,
+"z2": -1051.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 584.0,
+"z1": 934.4,
+"x2": 584.0,
+"z2": 817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 700.8,
+"z1": 700.8,
+"x2": 700.8,
+"z2": 817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 934.4,
+"z1": 350.4,
+"x2": 934.4,
+"z2": 233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 934.4,
+"z1": -116.8,
+"x2": 934.4,
+"z2": -233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 467.2,
+"z1": 934.4,
+"x2": 584.0,
+"z2": 934.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 817.6,
+"z1": 700.8,
+"x2": 700.8,
+"z2": 700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 700.8,
+"z1": -584.0,
+"x2": 817.6,
+"z2": -584.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 467.2,
+"z1": 934.4,
+"x2": 467.2,
+"z2": 1051.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 817.6,
+"z1": -584.0,
+"x2": 817.6,
+"z2": -467.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 817.6,
+"z1": 584.8,
+"x2": 817.6,
+"z2": 700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 475.7,
+"z1": -942.3,
+"x2": 465.9,
+"z2": -817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 475.7,
+"z1": -942.3,
+"x2": 465.9,
+"z2": -817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 934.4,
+"z1": -350.4,
+"x2": 934.4,
+"z2": -233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 233.6,
+"z1": -1051.2,
+"x2": 233.6,
+"z2": -934.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 934.8,
+"z1": 466.2,
+"x2": 934.4,
+"z2": 350.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 934.4,
+"z1": 116.8,
+"x2": 1051.2,
+"z2": 116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 934.4,
+"z1": 0.0,
+"x2": 1051.2,
+"z2": 0.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -233.6,
+"z1": -1051.2,
+"x2": -116.8,
+"z2": -1051.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -116.8,
+"z1": -1051.2,
+"x2": 0.0,
+"z2": -1051.2
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": -233.6,
+"z1": -1051.2,
+"x2": -233.6,
+"z2": -1065.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 817.6,
+"z1": -467.2,
+"x2": 934.4,
+"z2": -467.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 934.4,
+"z1": 233.6,
+"x2": 1051.2,
+"z2": 233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 934.4,
+"z1": -116.8,
+"x2": 1051.2,
+"z2": -116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": 350.4,
+"z1": 1051.2,
+"x2": 467.2,
+"z2": 1051.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 116.8,
+"z1": -1051.2,
+"x2": 0.0,
+"z2": -1051.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 817.6,
+"z1": 584.8,
+"x2": 934.4,
+"z2": 585.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 475.7,
+"z1": -942.3,
+"x2": 350.4,
+"z2": -934.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 934.8,
+"z1": 466.2,
+"x2": 944.4,
+"z2": 470.0
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": -116.8,
+"z1": -1051.2,
+"x2": -116.8,
+"z2": -1109.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 700.8,
+"z1": -700.0,
+"x2": 699.7,
+"z2": -772.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 934.4,
+"z1": 350.4,
+"x2": 1051.2,
+"z2": 350.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 934.4,
+"z1": -233.6,
+"x2": 1051.2,
+"z2": -233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 116.8,
+"z1": -1051.2,
+"x2": 233.6,
+"z2": -1051.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 350.4,
+"z1": -934.4,
+"x2": 350.4,
+"z2": -1051.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 934.4,
+"z1": -350.4,
+"x2": 934.4,
+"z2": -467.2
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": 0.0,
+"z1": -1051.2,
+"x2": 0.0,
+"z2": -1124.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 700.8,
+"z1": 934.4,
+"x2": 700.8,
+"z2": 817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 817.2,
+"z1": -700.3,
+"x2": 700.8,
+"z2": -700.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 584.0,
+"z1": 934.4,
+"x2": 700.8,
+"z2": 934.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 700.8,
+"z1": 817.6,
+"x2": 817.6,
+"z2": 817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 817.2,
+"z1": -700.3,
+"x2": 817.6,
+"z2": -584.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 584.0,
+"z1": 934.4,
+"x2": 584.0,
+"z2": 1051.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 817.6,
+"z1": 700.8,
+"x2": 817.6,
+"z2": 817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1051.2,
+"z1": 116.8,
+"x2": 1051.2,
+"z2": 0.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 699.7,
+"z1": -772.2,
+"x2": 699.5,
+"z2": -791.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1051.2,
+"z1": 233.6,
+"x2": 1051.2,
+"z2": 116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1051.2,
+"z1": 0.0,
+"x2": 1051.2,
+"z2": -116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 934.4,
+"z1": 700.8,
+"x2": 817.6,
+"z2": 700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 817.6,
+"z1": -584.0,
+"x2": 934.4,
+"z2": -584.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 350.4,
+"z1": -1051.2,
+"x2": 233.6,
+"z2": -1051.2
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": 584.0,
+"z1": 1051.2,
+"x2": 467.2,
+"z2": 1051.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 699.5,
+"z1": -791.8,
+"x2": 684.2,
+"z2": -822.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 944.4,
+"z1": 470.0,
+"x2": 1049.3,
+"z2": 465.5
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 116.8,
+"z1": -1051.2,
+"x2": 116.8,
+"z2": -1168.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1051.2,
+"z1": 350.4,
+"x2": 1051.2,
+"z2": 233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1051.2,
+"z1": -116.8,
+"x2": 1051.2,
+"z2": -233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 768.3,
+"z1": -784.6,
+"x2": 699.7,
+"z2": -772.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 934.4,
+"z1": -584.0,
+"x2": 934.4,
+"z2": -467.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 934.4,
+"z1": 585.1,
+"x2": 934.4,
+"z2": 700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 475.7,
+"z1": -942.3,
+"x2": 467.2,
+"z2": -1047.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 475.7,
+"z1": -942.3,
+"x2": 510.5,
+"z2": -1027.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1049.3,
+"z1": 465.5,
+"x2": 1051.2,
+"z2": 350.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1051.2,
+"z1": -350.4,
+"x2": 1051.2,
+"z2": -233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 233.6,
+"z1": -1168.0,
+"x2": 233.6,
+"z2": -1051.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 448.0,
+"z1": -1051.9,
+"x2": 350.4,
+"z2": -1051.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 811.8,
+"z1": -777.0,
+"x2": 817.2,
+"z2": -700.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1051.2,
+"z1": 116.8,
+"x2": 1168.0,
+"z2": 116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1051.2,
+"z1": 0.0,
+"x2": 1168.0,
+"z2": 0.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 934.4,
+"z1": -467.2,
+"x2": 1051.2,
+"z2": -467.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 934.4,
+"z1": 585.1,
+"x2": 1054.0,
+"z2": 585.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 811.8,
+"z1": -777.0,
+"x2": 768.3,
+"z2": -784.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1051.2,
+"z1": 233.6,
+"x2": 1168.0,
+"z2": 233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1051.2,
+"z1": -116.8,
+"x2": 1168.0,
+"z2": -116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 700.8,
+"z1": 934.4,
+"x2": 817.6,
+"z2": 934.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 768.3,
+"z1": -784.6,
+"x2": 783.8,
+"z2": -818.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 110.1,
+"z1": -1131.9,
+"x2": 80.8,
+"z2": -1195.5
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 700.8,
+"z1": 934.4,
+"x2": 700.8,
+"z2": 1051.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 817.6,
+"z1": 934.4,
+"x2": 817.6,
+"z2": 817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": 116.8,
+"z1": -1168.0,
+"x2": 102.2,
+"z2": -1168.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 448.0,
+"z1": -1051.9,
+"x2": 467.2,
+"z2": -1047.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 817.2,
+"z1": -700.3,
+"x2": 934.4,
+"z2": -700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": 584.0,
+"z1": 1051.2,
+"x2": 700.8,
+"z2": 1051.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 817.6,
+"z1": 817.6,
+"x2": 934.4,
+"z2": 817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 510.5,
+"z1": -1027.7,
+"x2": 467.2,
+"z2": -1047.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 836.6,
+"z1": -775.3,
+"x2": 811.8,
+"z2": -777.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 350.4,
+"z1": -1051.2,
+"x2": 350.4,
+"z2": -1168.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1051.2,
+"z1": -350.4,
+"x2": 1051.2,
+"z2": -467.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 510.5,
+"z1": -1027.7,
+"x2": 557.4,
+"z2": -1012.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1051.2,
+"z1": 350.4,
+"x2": 1168.0,
+"z2": 350.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1051.2,
+"z1": -233.6,
+"x2": 1168.0,
+"z2": -233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 233.6,
+"z1": -1168.0,
+"x2": 116.8,
+"z2": -1168.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 934.4,
+"z1": 700.8,
+"x2": 934.4,
+"z2": 817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 934.4,
+"z1": -700.8,
+"x2": 934.4,
+"z2": -584.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 519.5,
+"z1": -1051.2,
+"x2": 467.2,
+"z2": -1047.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 811.8,
+"z1": -777.0,
+"x2": 817.6,
+"z2": -817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 510.5,
+"z1": -1027.7,
+"x2": 519.5,
+"z2": -1051.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 783.8,
+"z1": -818.3,
+"x2": 787.9,
+"z2": -882.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1051.2,
+"z1": 700.8,
+"x2": 934.4,
+"z2": 700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 934.4,
+"z1": -584.0,
+"x2": 1051.2,
+"z2": -584.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1049.3,
+"z1": 465.5,
+"x2": 1151.4,
+"z2": 462.9
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1049.3,
+"z1": 465.5,
+"x2": 1151.7,
+"z2": 470.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1054.0,
+"z1": 585.0,
+"x2": 1056.5,
+"z2": 615.5
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 519.5,
+"z1": -1051.2,
+"x2": 579.1,
+"z2": -1046.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 350.4,
+"z1": -1168.0,
+"x2": 233.6,
+"z2": -1168.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 80.8,
+"z1": -1195.5,
+"x2": 37.7,
+"z2": -1260.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 467.2,
+"z1": -1047.8,
+"x2": 467.2,
+"z2": -1168.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 817.6,
+"z1": -888.0,
+"x2": 817.6,
+"z2": -817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1051.2,
+"z1": -584.0,
+"x2": 1051.2,
+"z2": -467.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 116.8,
+"z1": -1284.8,
+"x2": 116.8,
+"z2": -1168.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1054.0,
+"z1": 585.0,
+"x2": 1051.2,
+"z2": 700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 787.9,
+"z1": -882.7,
+"x2": 817.6,
+"z2": -888.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 817.6,
+"z1": 934.4,
+"x2": 817.6,
+"z2": 1051.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 817.6,
+"z1": 934.4,
+"x2": 934.4,
+"z2": 934.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 817.6,
+"z1": -817.6,
+"x2": 934.4,
+"z2": -817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": 700.8,
+"z1": 1051.2,
+"x2": 817.6,
+"z2": 1051.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 652.5,
+"z1": -1007.6,
+"x2": 675.2,
+"z2": -1023.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 934.4,
+"z1": 934.4,
+"x2": 934.4,
+"z2": 817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 233.6,
+"z1": -1284.8,
+"x2": 233.6,
+"z2": -1168.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 934.4,
+"z1": -700.8,
+"x2": 934.4,
+"z2": -817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 350.4,
+"z1": -1168.0,
+"x2": 467.2,
+"z2": -1168.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1051.2,
+"z1": -467.2,
+"x2": 1168.0,
+"z2": -467.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 579.1,
+"z1": -1046.7,
+"x2": 685.4,
+"z2": -1048.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1151.4,
+"z1": 462.9,
+"x2": 1165.4,
+"z2": 467.9
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 37.7,
+"z1": -1260.3,
+"x2": 11.1,
+"z2": -1286.5
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1151.7,
+"z1": 470.1,
+"x2": 1165.4,
+"z2": 467.9
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 934.4,
+"z1": -700.8,
+"x2": 1051.2,
+"z2": -700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1168.0,
+"z1": 116.8,
+"x2": 1284.8,
+"z2": 116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1168.0,
+"z1": 0.0,
+"x2": 1284.8,
+"z2": 0.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 934.4,
+"z1": 817.6,
+"x2": 1051.2,
+"z2": 817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 675.2,
+"z1": -1023.4,
+"x2": 697.8,
+"z2": -1020.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 817.6,
+"z1": -888.0,
+"x2": 817.6,
+"z2": -934.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 11.1,
+"z1": -1286.5,
+"x2": 0.0,
+"z2": -1284.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1168.0,
+"z1": 233.6,
+"x2": 1284.8,
+"z2": 233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1168.0,
+"z1": -116.8,
+"x2": 1284.8,
+"z2": -116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 11.1,
+"z1": -1286.5,
+"x2": 116.8,
+"z2": -1284.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 579.1,
+"z1": -1046.7,
+"x2": 584.0,
+"z2": -1168.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -7.4,
+"z1": -1305.6,
+"x2": 11.1,
+"z2": -1286.5
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1051.2,
+"z1": 700.8,
+"x2": 1051.2,
+"z2": 817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1051.2,
+"z1": -700.8,
+"x2": 1051.2,
+"z2": -584.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 350.4,
+"z1": -1168.0,
+"x2": 350.4,
+"z2": -1284.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1170.6,
+"z1": 528.6,
+"x2": 1161.3,
+"z2": 553.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 233.6,
+"z1": -1284.8,
+"x2": 116.8,
+"z2": -1284.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1168.0,
+"z1": 350.4,
+"x2": 1284.8,
+"z2": 350.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1168.0,
+"z1": -233.6,
+"x2": 1284.8,
+"z2": -233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1170.6,
+"z1": 528.6,
+"x2": 1164.8,
+"z2": 584.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1161.3,
+"z1": 553.8,
+"x2": 1164.8,
+"z2": 584.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -19.1,
+"z1": -1328.6,
+"x2": -7.4,
+"z2": -1305.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 814.2,
+"z1": -988.0,
+"x2": 817.6,
+"z2": -934.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1168.0,
+"z1": 700.8,
+"x2": 1051.2,
+"z2": 700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1051.2,
+"z1": -584.0,
+"x2": 1168.0,
+"z2": -584.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 467.2,
+"z1": -1168.0,
+"x2": 584.0,
+"z2": -1168.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 697.8,
+"z1": -1020.1,
+"x2": 799.5,
+"z2": -1026.5
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1164.8,
+"z1": 584.4,
+"x2": 1163.2,
+"z2": 617.9
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 685.4,
+"z1": -1048.6,
+"x2": 791.7,
+"z2": -1050.5
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": 1284.8,
+"z1": 0.0,
+"x2": 1284.8,
+"z2": 116.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 350.4,
+"z1": -1284.8,
+"x2": 233.6,
+"z2": -1284.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 934.4,
+"z1": -934.4,
+"x2": 817.6,
+"z2": -934.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 934.4,
+"z1": -817.6,
+"x2": 934.4,
+"z2": -934.4
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": 1284.8,
+"z1": -116.8,
+"x2": 1284.8,
+"z2": 0.0
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": 1284.8,
+"z1": 116.8,
+"x2": 1284.8,
+"z2": 233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 799.5,
+"z1": -1026.5,
+"x2": 814.2,
+"z2": -988.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 467.2,
+"z1": -1284.8,
+"x2": 467.2,
+"z2": -1168.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 934.4,
+"z1": 934.4,
+"x2": 1051.2,
+"z2": 934.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 934.4,
+"z1": -817.6,
+"x2": 1051.2,
+"z2": -817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": 1284.8,
+"z1": -116.8,
+"x2": 1284.8,
+"z2": -233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": 1284.8,
+"z1": 233.6,
+"x2": 1284.8,
+"z2": 350.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 817.6,
+"z1": -1051.2,
+"x2": 814.2,
+"z2": -988.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1051.2,
+"z1": 934.4,
+"x2": 1051.2,
+"z2": 817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1051.2,
+"z1": -700.8,
+"x2": 1051.2,
+"z2": -817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 799.5,
+"z1": -1026.5,
+"x2": 791.7,
+"z2": -1050.5
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -435.1,
+"z1": -1332.1,
+"x2": -445.1,
+"z2": -1342.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1164.8,
+"z1": 584.4,
+"x2": 1284.8,
+"z2": 584.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 791.7,
+"z1": -1050.5,
+"x2": 817.6,
+"z2": -1051.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1051.2,
+"z1": -700.8,
+"x2": 1168.0,
+"z2": -700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 350.4,
+"z1": -1284.8,
+"x2": 467.2,
+"z2": -1284.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1168.0,
+"z1": -467.2,
+"x2": 1284.8,
+"z2": -467.2
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": 1284.8,
+"z1": 467.2,
+"x2": 1284.8,
+"z2": 350.4
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": 1284.8,
+"z1": -350.4,
+"x2": 1284.8,
+"z2": -233.6
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": -467.2,
+"z1": -1401.6,
+"x2": -467.2,
+"z2": -1314.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 584.0,
+"z1": -1284.8,
+"x2": 584.0,
+"z2": -1168.0
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": 0.0,
+"z1": -1401.6,
+"x2": -29.2,
+"z2": -1401.6
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": 1284.8,
+"z1": -350.4,
+"x2": 1284.8,
+"z2": -467.2
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": 1284.8,
+"z1": 467.2,
+"x2": 1284.8,
+"z2": 584.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 467.2,
+"z1": -1284.8,
+"x2": 584.0,
+"z2": -1284.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1168.0,
+"z1": -584.0,
+"x2": 1284.8,
+"z2": -584.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 934.4,
+"z1": -934.4,
+"x2": 1051.2,
+"z2": -934.4
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": -467.2,
+"z1": -1401.6,
+"x2": -408.8,
+"z2": -1401.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1051.2,
+"z1": -817.6,
+"x2": 1051.2,
+"z2": -934.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1051.2,
+"z1": -817.6,
+"x2": 1168.0,
+"z2": -817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": 1284.8,
+"z1": -584.0,
+"x2": 1284.8,
+"z2": -467.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1168.0,
+"z1": -700.8,
+"x2": 1168.0,
+"z2": -817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": 0.0,
+"z1": -1518.4,
+"x2": 0.0,
+"z2": -1401.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -95.4,
+"z1": -1474.2,
+"x2": -52.0,
+"z2": -1461.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -389.0,
+"z1": -1448.1,
+"x2": -402.0,
+"z2": -1450.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -389.0,
+"z1": -1448.1,
+"x2": -349.3,
+"z2": -1460.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1168.0,
+"z1": -700.8,
+"x2": 1284.8,
+"z2": -700.8
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": -467.2,
+"z1": -1401.6,
+"x2": -467.2,
+"z2": -1518.4
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": 1284.8,
+"z1": -700.8,
+"x2": 1284.8,
+"z2": -584.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1051.2,
+"z1": -934.4,
+"x2": 1168.0,
+"z2": -934.4
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": -87.6,
+"z1": -1518.4,
+"x2": 0.0,
+"z2": -1518.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": 1168.0,
+"z1": -934.4,
+"x2": 1168.0,
+"z2": -817.6
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": -467.2,
+"z1": -1518.4,
+"x2": -438.0,
+"z2": -1518.4
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": 0.0,
+"z1": -1635.2,
+"x2": 0.0,
+"z2": -1518.4
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": -116.8,
+"z1": -1620.6,
+"x2": -116.8,
+"z2": -1576.8
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": -116.8,
+"z1": -1635.2,
+"x2": 0.0,
+"z2": -1635.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -145.6,
+"z1": -1645.6,
+"x2": -130.5,
+"z2": -1631.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -463.1,
+"z1": -1605.3,
+"x2": -480.8,
+"z2": -1602.8
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -155.5,
+"z1": -1667.4,
+"x2": -145.6,
+"z2": -1645.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -293.2,
+"z1": -1666.6,
+"x2": -278.8,
+"z2": -1674.9
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -144.8,
+"z1": -1701.4,
+"x2": -155.5,
+"z2": -1667.4
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -265.9,
+"z1": -1682.3,
+"x2": -278.8,
+"z2": -1674.9
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -253.9,
+"z1": -1689.2,
+"x2": -265.9,
+"z2": -1682.3
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": -116.8,
+"z1": -1752.0,
+"x2": -116.8,
+"z2": -1635.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -240.6,
+"z1": -1696.9,
+"x2": -253.9,
+"z2": -1689.2
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -228.3,
+"z1": -1703.9,
+"x2": -240.6,
+"z2": -1696.9
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -214.6,
+"z1": -1711.6,
+"x2": -228.3,
+"z2": -1703.9
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -202.0,
+"z1": -1718.8,
+"x2": -214.6,
+"z2": -1711.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -319.1,
+"z1": -1748.6,
+"x2": -293.2,
+"z2": -1666.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -278.8,
+"z1": -1674.9,
+"x2": -306.9,
+"z2": -1749.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -265.9,
+"z1": -1682.3,
+"x2": -291.8,
+"z2": -1749.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -202.0,
+"z1": -1718.8,
+"x2": -192.6,
+"z2": -1725.9
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -253.9,
+"z1": -1689.2,
+"x2": -275.9,
+"z2": -1750.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -240.6,
+"z1": -1696.9,
+"x2": -260.5,
+"z2": -1750.9
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -228.3,
+"z1": -1703.9,
+"x2": -245.8,
+"z2": -1751.5
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -202.0,
+"z1": -1718.8,
+"x2": -207.5,
+"z2": -1750.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -214.6,
+"z1": -1711.6,
+"x2": -231.4,
+"z2": -1759.9
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -192.6,
+"z1": -1725.9,
+"x2": -207.5,
+"z2": -1750.1
+},
+{
+"prefab": "Small Road",
+"tipo": "grilla",
+"x1": -146.0,
+"z1": -1752.0,
+"x2": -116.8,
+"z2": -1752.0
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -245.8,
+"z1": -1751.5,
+"x2": -260.5,
+"z2": -1750.9
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -260.5,
+"z1": -1750.9,
+"x2": -275.9,
+"z2": -1750.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -275.9,
+"z1": -1750.3,
+"x2": -291.8,
+"z2": -1749.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -207.5,
+"z1": -1750.1,
+"x2": -231.4,
+"z2": -1759.9
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -291.8,
+"z1": -1749.7,
+"x2": -306.9,
+"z2": -1749.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -319.1,
+"z1": -1748.6,
+"x2": -306.9,
+"z2": -1749.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -231.4,
+"z1": -1759.9,
+"x2": -245.8,
+"z2": -1751.5
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -245.8,
+"z1": -1751.5,
+"x2": -251.2,
+"z2": -1764.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -266.7,
+"z1": -1769.1,
+"x2": -260.5,
+"z2": -1750.9
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -322.9,
+"z1": -1760.8,
+"x2": -319.1,
+"z2": -1748.6
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -231.4,
+"z1": -1759.9,
+"x2": -251.2,
+"z2": -1764.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -275.9,
+"z1": -1750.3,
+"x2": -283.0,
+"z2": -1774.3
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -251.2,
+"z1": -1764.3,
+"x2": -266.7,
+"z2": -1769.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -291.8,
+"z1": -1749.7,
+"x2": -299.3,
+"z2": -1779.5
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -536.9,
+"z1": -1742.7,
+"x2": -558.9,
+"z2": -1728.7
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -536.9,
+"z1": -1742.7,
+"x2": -560.8,
+"z2": -1732.1
+},
+{
+"prefab": "Small Road",
+"tipo": "calle",
+"x1": -530.3,
+"z1": -1745.5,
+"x2": -513.5,
+"z2": -1756.4
+}
+]

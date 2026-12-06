@@ -1,0 +1,81 @@
+{
+ "version": 1,
+ "pieces": {
+  "centro": {
+   "x": 0,
+   "y": 0,
+   "rot": 0,
+   "scale": 0.8
+  },
+  "moreno": {
+   "x": -156,
+   "y": -376,
+   "rot": 0,
+   "scale": 0.8
+  },
+  "parque": {
+   "x": -330,
+   "y": -1250,
+   "rot": 0,
+   "scale": 0.8
+  },
+  "calvario": {
+   "x": -850,
+   "y": 250,
+   "rot": 0,
+   "scale": 0.8
+  },
+  "movediza": {
+   "x": -1050,
+   "y": 1350,
+   "rot": 0,
+   "scale": 0.8
+  },
+  "estacion": {
+   "x": 560,
+   "y": 900,
+   "rot": 0,
+   "scale": 0.8
+  },
+  "cerrito": {
+   "x": 900,
+   "y": -560,
+   "rot": 0,
+   "scale": 0.8
+  },
+  "origen": {
+   "x": 1050,
+   "y": -1250,
+   "rot": 0,
+   "scale": 0.8
+  },
+  "cavas": {
+   "x": 350,
+   "y": -2350,
+   "rot": 0,
+   "scale": 0.8
+  }
+ },
+ "order": [
+  "centro",
+  "moreno",
+  "parque",
+  "calvario",
+  "movediza",
+  "estacion",
+  "cerrito",
+  "origen",
+  "cavas"
+ ],
+ "sierras": {
+  "x": 0,
+  "y": 0,
+  "rot": 0,
+  "scale": 0.8,
+  "alpha": 0.75,
+  "visible": true,
+  "movable": false
+ },
+ "roads": [],
+ "fills": []
+}

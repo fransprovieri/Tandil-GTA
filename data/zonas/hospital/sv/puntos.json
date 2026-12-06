@@ -1,0 +1,1314 @@
+[
+{
+"pano": "moiFztifItFOY6PW9Lt79Q",
+"lat": -37.31479266347095,
+"lon": -59.14004378773502,
+"x": 115.4,
+"z": 916.6,
+"rumbos": [
+154,
+244,
+334,
+64
+],
+"calle": "Alem",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "TehqomaixzfSFRxakmpGhg",
+"lat": -37.31503971092909,
+"lon": -59.13989414416749,
+"x": 115.5,
+"z": 896.1,
+"rumbos": [
+154,
+244,
+334,
+64
+],
+"calle": "Alem",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "JyTj2yPKVkgnA64zOpfErg",
+"lat": -37.31520668333357,
+"lon": -59.13979303848787,
+"x": 115.6,
+"z": 882.3,
+"rumbos": [
+154,
+244,
+334,
+64
+],
+"calle": "Alem",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "TP8SoAKTTiIPCCS0lTZZ8A",
+"lat": -37.31545605238383,
+"lon": -59.13959345577,
+"x": 119.0,
+"z": 860.4,
+"rumbos": [
+155,
+245,
+335,
+65
+],
+"calle": "Alem",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "Ts2A3SGYemusVwf-mtRJcg",
+"lat": -37.31573665090711,
+"lon": -59.13946711779917,
+"x": 116.3,
+"z": 838.3,
+"rumbos": [
+155,
+245,
+335,
+65
+],
+"calle": "Alem",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "SY1DMgd_C2O59CHALzLMJg",
+"lat": -37.31592801961926,
+"lon": -59.1393475261503,
+"x": 116.7,
+"z": 822.4,
+"rumbos": [
+155,
+245,
+335,
+65
+],
+"calle": "Alem",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "6ZEX-_tezKgFR9EXbhdYLw",
+"lat": -37.31621550308222,
+"lon": -59.13917554217359,
+"x": 116.7,
+"z": 788.8,
+"rumbos": [
+155,
+245,
+335,
+65
+],
+"calle": "Alem",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "HDIokuvhhI3Tr9s50MVKjg",
+"lat": -37.31646734601728,
+"lon": -59.13902563682524,
+"x": 116.7,
+"z": 757.3,
+"rumbos": [
+155,
+245,
+335,
+65
+],
+"calle": "Alem",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "sIRxyu4-SdFyMaRM-s4ZQQ",
+"lat": -37.31673872880019,
+"lon": -59.13886425441614,
+"x": 116.6,
+"z": 723.3,
+"rumbos": [
+155,
+245,
+335,
+65
+],
+"calle": "Alem",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "YeZz1L-8LgHbOyA7ZZCDzA",
+"lat": -37.31637843208124,
+"lon": -59.14044794893655,
+"x": 23.5,
+"z": 820.0,
+"rumbos": [
+65,
+155,
+245,
+335
+],
+"calle": "Uriburu Sur",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "gnbu0bLVXLp7cviwK_QPHw",
+"lat": -37.31626358559971,
+"lon": -59.14014349180562,
+"x": 48.9,
+"z": 820.0,
+"rumbos": [
+65,
+155,
+245,
+335
+],
+"calle": "Uriburu Sur",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "ZqS5MIrpsFrnJw7z7u77PQ",
+"lat": -37.31615059550859,
+"lon": -59.13984394177024,
+"x": 73.8,
+"z": 820.0,
+"rumbos": [
+65,
+155,
+245,
+335
+],
+"calle": "Uriburu Sur",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "xKz9_SVjnQb5KKMQjA3D3w",
+"lat": -37.3160345683812,
+"lon": -59.13953641967972,
+"x": 99.5,
+"z": 820.0,
+"rumbos": [
+65,
+155,
+245,
+335
+],
+"calle": "Uriburu Sur",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "4PH1nxD3pYXqlkgb2q4_XQ",
+"lat": -37.31595266281152,
+"lon": -59.13924493150252,
+"x": 122.5,
+"z": 818.2,
+"rumbos": [
+87,
+177,
+267,
+357
+],
+"calle": "Uriburu Sur",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "Y84cuh1lKHUEiljUiGZ4Yw",
+"lat": -37.31595584563108,
+"lon": -59.13890332961628,
+"x": 144.9,
+"z": 804.9,
+"rumbos": [
+86,
+176,
+266,
+356
+],
+"calle": "Uriburu Sur",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "J2_2-f0W3ot22d-ZYlfr_g",
+"lat": -37.31591104258509,
+"lon": -59.13853325467666,
+"x": 171.0,
+"z": 795.2,
+"rumbos": [
+74,
+164,
+254,
+344
+],
+"calle": "Uriburu Sur",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "2aZF_3jxK0nl8CYKVhIx4Q",
+"lat": -37.31579963112084,
+"lon": -59.13826717639005,
+"x": 192.9,
+"z": 796.3,
+"rumbos": [
+50,
+140,
+230,
+320
+],
+"calle": "Uriburu Sur",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "Srqsl-Vk1aIzsD4Vt60tXw",
+"lat": -37.31559382632024,
+"lon": -59.13805305256331,
+"x": 215.2,
+"z": 809.1,
+"rumbos": [
+32,
+122,
+212,
+302
+],
+"calle": "Uriburu Sur",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "D7GDo96qcHZ55rQHNKG6_Q",
+"lat": -37.31637045804907,
+"lon": -59.13734760305356,
+"x": 231.1,
+"z": 702.4,
+"rumbos": [
+334,
+64,
+154,
+244
+],
+"calle": "General Paz",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "KmptA5hEJynwYjT8Oxk7lA",
+"lat": -37.31608134587874,
+"lon": -59.13747823181149,
+"x": 233.8,
+"z": 737.0,
+"rumbos": [
+334,
+64,
+154,
+244
+],
+"calle": "General Paz",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "ohdo7IoxjN6rb2GhXgg0ng",
+"lat": -37.31583172313582,
+"lon": -59.13762428035917,
+"x": 234.0,
+"z": 768.2,
+"rumbos": [
+334,
+64,
+154,
+244
+],
+"calle": "General Paz",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "fTIitzOWNJh7MK-Uh2stfA",
+"lat": -37.31558791711586,
+"lon": -59.13776691222178,
+"x": 234.2,
+"z": 798.7,
+"rumbos": [
+334,
+64,
+154,
+244
+],
+"calle": "General Paz",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "MY35mOnLLMBSCAlj0yykcA",
+"lat": -37.31443988648748,
+"lon": -59.13934156847415,
+"x": 175.6,
+"z": 922.5,
+"rumbos": [
+154,
+244,
+334,
+64
+],
+"calle": "Pasaje Santa Ana",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "mQZTvAb9z_nNe_hMvLkMiQ",
+"lat": -37.31468578738539,
+"lon": -59.13919744536663,
+"x": 175.4,
+"z": 902.3,
+"rumbos": [
+154,
+244,
+334,
+64
+],
+"calle": "Pasaje Santa Ana",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "T--goxe_IBfQsJeGQhGe5w",
+"lat": -37.31493269318755,
+"lon": -59.13905270913938,
+"x": 175.3,
+"z": 882.0,
+"rumbos": [
+154,
+244,
+334,
+64
+],
+"calle": "Pasaje Santa Ana",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "X3zU7lvuYGqZxnmcg7c7Kw",
+"lat": -37.31605000237693,
+"lon": -59.13837651636038,
+"x": 175.9,
+"z": 774.9,
+"rumbos": [
+155,
+245,
+335,
+65
+],
+"calle": "Pasaje Santa Ana",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "xtwhgjvr9sB_MSonXHcJcA",
+"lat": -37.31631180416502,
+"lon": -59.13822345795158,
+"x": 175.7,
+"z": 742.2,
+"rumbos": [
+155,
+245,
+335,
+65
+],
+"calle": "Pasaje Santa Ana",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "T2Cd_tQN12vwHTEjVFqL5Q",
+"lat": -37.31654549435185,
+"lon": -59.1380867831741,
+"x": 175.5,
+"z": 713.0,
+"rumbos": [
+154,
+244,
+334,
+64
+],
+"calle": "Pasaje Santa Ana",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "T9ZccNkL4MRZVUl9bNSd2g",
+"lat": -37.31533822684571,
+"lon": -59.13767816154088,
+"x": 247.7,
+"z": 819.7,
+"rumbos": [
+65,
+155,
+245,
+335
+],
+"calle": "footway",
+"tipo": "footway",
+"fecha": "2024-03"
+},
+{
+"pano": "PVZ28I2EC6Bd01oz17HlKA",
+"lat": -37.31522071257558,
+"lon": -59.1373629350602,
+"x": 269.8,
+"z": 819.6,
+"rumbos": [
+65,
+155,
+245,
+335
+],
+"calle": "footway",
+"tipo": "footway",
+"fecha": "2024-03"
+},
+{
+"pano": "Z9Eljv1n4ubPwfjKrteclA",
+"lat": -37.3151041766197,
+"lon": -59.13705033772566,
+"x": 291.6,
+"z": 819.5,
+"rumbos": [
+65,
+155,
+245,
+335
+],
+"calle": "footway",
+"tipo": "footway",
+"fecha": "2024-03"
+},
+{
+"pano": "i-9DD4_Q_GOhWGRmLTwJPw",
+"lat": -37.31498766513383,
+"lon": -59.13673782879744,
+"x": 313.4,
+"z": 819.4,
+"rumbos": [
+65,
+155,
+245,
+335
+],
+"calle": "footway",
+"tipo": "footway",
+"fecha": "2024-03"
+},
+{
+"pano": "rH2of0xcclEtkkiGaoq1DQ",
+"lat": -37.31489630866395,
+"lon": -59.1364928686121,
+"x": 330.5,
+"z": 819.4,
+"rumbos": [
+65,
+155,
+245,
+335
+],
+"calle": "footway",
+"tipo": "footway",
+"fecha": "2024-03"
+},
+{
+"pano": "ucFNG4-aRflJOxc6FlQNqA",
+"lat": -37.31469970775556,
+"lon": -59.1363314895294,
+"x": 346.5,
+"z": 828.5,
+"rumbos": [
+334,
+64,
+154,
+244
+],
+"calle": "footway",
+"tipo": "footway",
+"fecha": "2024-03"
+},
+{
+"pano": "FNn5xGrrb-YLlyw95p075Q",
+"lat": -37.31449560819217,
+"lon": -59.13645230479449,
+"x": 346.5,
+"z": 845.3,
+"rumbos": [
+335,
+65,
+155,
+245
+],
+"calle": "footway",
+"tipo": "footway",
+"fecha": "2024-03"
+},
+{
+"pano": "87-HXV2m10m6nYNHdcKZIg",
+"lat": -37.31440405439098,
+"lon": -59.13677357410135,
+"x": 331.3,
+"z": 859.6,
+"rumbos": [
+244,
+334,
+64,
+154
+],
+"calle": "footway",
+"tipo": "footway",
+"fecha": "2024-03"
+},
+{
+"pano": "YqL4bXYr_BuN8Qw0_86A9w",
+"lat": -37.31452056136889,
+"lon": -59.13709274157756,
+"x": 309.1,
+"z": 859.9,
+"rumbos": [
+244,
+334,
+64,
+154
+],
+"calle": "footway",
+"tipo": "footway",
+"fecha": "2024-03"
+},
+{
+"pano": "oqG-w6VLoMhRSjow_Hrcjg",
+"lat": -37.31459688352381,
+"lon": -59.13730169465651,
+"x": 294.5,
+"z": 860.1,
+"rumbos": [
+244,
+334,
+64,
+154
+],
+"calle": "footway",
+"tipo": "footway",
+"fecha": "2024-03"
+},
+{
+"pano": "m3GUqIBQSm3IcdjBJxiodQ",
+"lat": -37.31471210717702,
+"lon": -59.13761718381506,
+"x": 272.6,
+"z": 860.3,
+"rumbos": [
+244,
+334,
+64,
+154
+],
+"calle": "footway",
+"tipo": "footway",
+"fecha": "2024-03"
+},
+{
+"pano": "DHzUqQ7W4z6vCk28b-Uqmg",
+"lat": -37.31482597411886,
+"lon": -59.1379289940848,
+"x": 250.9,
+"z": 860.6,
+"rumbos": [
+244,
+334,
+64,
+154
+],
+"calle": "footway",
+"tipo": "footway",
+"fecha": "2024-03"
+},
+{
+"pano": "vHpuRq9tHXY72hedJZPo8g",
+"lat": -37.31508884683927,
+"lon": -59.13807145107713,
+"x": 233.8,
+"z": 846.5,
+"rumbos": [
+154,
+244,
+334,
+64
+],
+"calle": "footway",
+"tipo": "footway",
+"fecha": "2024-03"
+},
+{
+"pano": "yPykvsIETueQ-ASrYNedfw",
+"lat": -37.31533651816229,
+"lon": -59.13791681603469,
+"x": 234.2,
+"z": 825.9,
+"rumbos": [
+154,
+244,
+334,
+64
+],
+"calle": "footway",
+"tipo": "footway",
+"fecha": "2024-03"
+},
+{
+"pano": "0RGKwQOZbOW95980oNHFOA",
+"lat": -37.31525329030142,
+"lon": -59.13796876988277,
+"x": 234.0,
+"z": 832.8,
+"rumbos": [
+242,
+332,
+62,
+152
+],
+"calle": "footway",
+"tipo": "footway",
+"fecha": "2024-03"
+},
+{
+"pano": "CAoSF0NJSE0wb2dLRUlDQWdJRDRnNVdxendF",
+"lat": -37.31463259045329,
+"lon": -59.13657793877847,
+"x": 334.7,
+"z": 839.3,
+"rumbos": [
+210,
+300,
+30,
+120
+],
+"calle": "footway",
+"tipo": "footway",
+"fecha": "2017-01"
+},
+{
+"pano": "CAoSFkNJSE0wb2dLRUlDQWdJRDRnNVdxTHc.",
+"lat": -37.31466039658193,
+"lon": -59.13644783664262,
+"x": 341.2,
+"z": 834.1,
+"rumbos": [
+66,
+156,
+246,
+336
+],
+"calle": "footway",
+"tipo": "footway",
+"fecha": "2017-01"
+},
+{
+"pano": "CAoSFkNJSE0wb2dLRUlDQWdJRDRnNVhxY0E.",
+"lat": -37.31506889568541,
+"lon": -59.13738291047744,
+"x": 273.8,
+"z": 830.4,
+"rumbos": [
+65,
+155,
+245,
+335
+],
+"calle": "footway",
+"tipo": "footway",
+"fecha": "2017-01"
+},
+{
+"pano": "CAoSFkNJSE0wb2dLRUlDQWdJRDRnNVdxZHc.",
+"lat": -37.31468216412512,
+"lon": -59.13668789052259,
+"x": 326.7,
+"z": 838.7,
+"rumbos": [
+65,
+155,
+245,
+335
+],
+"calle": "footway",
+"tipo": "footway",
+"fecha": "2017-01"
+},
+{
+"pano": "D3q_aSscgQWPA1ySzgoNxw",
+"lat": -37.31537851902782,
+"lon": -59.1377861868105,
+"x": 240.2,
+"z": 819.8,
+"rumbos": [
+65,
+155,
+245,
+335
+],
+"calle": "Uriburu Sur",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "UyoC8kDlxH99SoG-WsBrrg",
+"lat": -37.31525949941881,
+"lon": -59.13746701753305,
+"x": 262.5,
+"z": 819.7,
+"rumbos": [
+65,
+155,
+245,
+335
+],
+"calle": "Uriburu Sur",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "53c0Hw6S7jN453SPryiUYA",
+"lat": -37.31514276356589,
+"lon": -59.13715398187709,
+"x": 284.4,
+"z": 819.6,
+"rumbos": [
+65,
+155,
+245,
+335
+],
+"calle": "Uriburu Sur",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "B6X1g7sPpkaO8ejAS_LcLg",
+"lat": -37.3150261766085,
+"lon": -59.13684120985196,
+"x": 306.2,
+"z": 819.5,
+"rumbos": [
+65,
+155,
+245,
+335
+],
+"calle": "Uriburu Sur",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "-kMWWlKTPMcutDfPvfuoYg",
+"lat": -37.31484071067172,
+"lon": -59.13822319511532,
+"x": 233.6,
+"z": 867.1,
+"rumbos": [
+335,
+65,
+155,
+245
+],
+"calle": "General Paz",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "dPq1FKWuciDwCuSbl9y8AQ",
+"lat": -37.3145788264875,
+"lon": -59.13837599068722,
+"x": 233.8,
+"z": 888.6,
+"rumbos": [
+335,
+65,
+155,
+245
+],
+"calle": "General Paz",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "4kwgXbLvvNrePkisetXrWQ",
+"lat": -37.31432995188329,
+"lon": -59.13852107656667,
+"x": 234.0,
+"z": 909.0,
+"rumbos": [
+335,
+65,
+155,
+245
+],
+"calle": "General Paz",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "AtkYRvSsMoxrvavvGbO_Lw",
+"lat": -37.31407768851376,
+"lon": -59.13866826531504,
+"x": 234.1,
+"z": 929.8,
+"rumbos": [
+335,
+65,
+155,
+245
+],
+"calle": "General Paz",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "nivhYmZIt1YdbrFb9a5xhA",
+"lat": -37.31517057808015,
+"lon": -59.13802046091698,
+"x": 233.9,
+"z": 839.7,
+"rumbos": [
+253,
+343,
+73,
+163
+],
+"calle": "service",
+"tipo": "service",
+"fecha": "2024-03"
+},
+{
+"pano": "iqZGXd0hbV2iDIi_VTYIJg",
+"lat": -37.31580331467795,
+"lon": -59.13585628981341,
+"x": 336.0,
+"z": 702.8,
+"rumbos": [
+244,
+334,
+64,
+154
+],
+"calle": "Pellegrini",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "RPuncBReoEzJczBytEZCNg",
+"lat": -37.31592525684616,
+"lon": -59.13617685667672,
+"x": 313.5,
+"z": 702.7,
+"rumbos": [
+244,
+334,
+64,
+154
+],
+"calle": "Pellegrini",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "GZf_7y4s5ucOIB2T41sYxw",
+"lat": -37.31604453852898,
+"lon": -59.13649050311913,
+"x": 291.5,
+"z": 702.6,
+"rumbos": [
+244,
+334,
+64,
+154
+],
+"calle": "Pellegrini",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "0iskawrpWfCPUJx6f5aeQA",
+"lat": -37.31616271589917,
+"lon": -59.13680134680792,
+"x": 269.7,
+"z": 702.6,
+"rumbos": [
+244,
+334,
+64,
+154
+],
+"calle": "Pellegrini",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "_3mrt42qCUqv9PgjzLB8xg",
+"lat": -37.31628006307352,
+"lon": -59.13710982577822,
+"x": 248.1,
+"z": 702.5,
+"rumbos": [
+244,
+334,
+64,
+154
+],
+"calle": "Pellegrini",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "Qg1STSpjbD2-gT2HWH5mbw",
+"lat": -37.31649579165478,
+"lon": -59.13767816154088,
+"x": 204.4,
+"z": 702.3,
+"rumbos": [
+244,
+334,
+64,
+154
+],
+"calle": "Pellegrini",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "oW5bcUHxRJEB-1gXyZllQA",
+"lat": -37.31355529743579,
+"lon": -59.13700881000057,
+"x": 346.8,
+"z": 922.8,
+"rumbos": [
+154,
+244,
+334,
+64
+],
+"calle": "Avenida Colón",
+"tipo": "secondary",
+"fecha": "2024-03"
+},
+{
+"pano": "W5H6IhhhRgiDMdf0NXVF6w",
+"lat": -37.31380538801025,
+"lon": -59.13686153562883,
+"x": 346.7,
+"z": 902.2,
+"rumbos": [
+154,
+244,
+334,
+64
+],
+"calle": "Avenida Colón",
+"tipo": "secondary",
+"fecha": "2024-03"
+},
+{
+"pano": "2ws3dabJJVTM9ob6Gjr_lw",
+"lat": -37.31405552571763,
+"lon": -59.1367141738226,
+"x": 346.6,
+"z": 881.6,
+"rumbos": [
+154,
+244,
+334,
+64
+],
+"calle": "Avenida Colón",
+"tipo": "secondary",
+"fecha": "2024-03"
+},
+{
+"pano": "dst9-H7fmdz4p6s65FdQXg",
+"lat": -37.31430050724321,
+"lon": -59.13656996618572,
+"x": 346.5,
+"z": 861.4,
+"rumbos": [
+154,
+244,
+334,
+64
+],
+"calle": "Avenida Colón",
+"tipo": "secondary",
+"fecha": "2024-03"
+},
+{
+"pano": "eWbLE9_hmPW-oA9qVDvvqw",
+"lat": -37.31436306741021,
+"lon": -59.13666134439529,
+"x": 339.1,
+"z": 859.6,
+"rumbos": [
+244,
+334,
+64,
+154
+],
+"calle": "Uriburu Norte",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "MDffrJYqlmTkw_uyn1WRig",
+"lat": -37.31448238754041,
+"lon": -59.13698822136573,
+"x": 316.4,
+"z": 859.8,
+"rumbos": [
+244,
+334,
+64,
+154
+],
+"calle": "Uriburu Norte",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "BhMnwRLqb9nMKHfaJ0WyOg",
+"lat": -37.31492406523257,
+"lon": -59.1382807562689,
+"x": 226.5,
+"z": 862.9,
+"rumbos": [
+277,
+7,
+97,
+187
+],
+"calle": "Uriburu Norte",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "MIpQzoHmkWoIO9Wenuvskw",
+"lat": -37.31491920758036,
+"lon": -59.1385752209786,
+"x": 207.3,
+"z": 870.7,
+"rumbos": [
+273,
+3,
+93,
+183
+],
+"calle": "Uriburu Norte",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "yVuoMbbyKEjcQZ4kFLwLDw",
+"lat": -37.31494363490724,
+"lon": -59.13886302784054,
+"x": 187.3,
+"z": 876.4,
+"rumbos": [
+252,
+342,
+72,
+162
+],
+"calle": "Uriburu Norte",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "VZIjp8cqEC78JdgAHmx9jA",
+"lat": -37.31508602607938,
+"lon": -59.13919814626887,
+"x": 159.6,
+"z": 875.3,
+"rumbos": [
+228,
+318,
+48,
+138
+],
+"calle": "Uriburu Norte",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "velfAcGgwqCQQmqSWczBlg",
+"lat": -37.31529050837355,
+"lon": -59.13943180977645,
+"x": 136.2,
+"z": 867.5,
+"rumbos": [
+220,
+310,
+40,
+130
+],
+"calle": "Uriburu Norte",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "e3GLfLT7NhAVhAj482WQaQ",
+"lat": -37.31559389455908,
+"lon": -59.13991587226202,
+"x": 91.5,
+"z": 859.4,
+"rumbos": [
+244,
+334,
+64,
+154
+],
+"calle": "Uriburu Norte",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "wGZqB3JlzpS483N5SfHnfQ",
+"lat": -37.31571132963185,
+"lon": -59.140234960286,
+"x": 65.1,
+"z": 859.6,
+"rumbos": [
+244,
+334,
+64,
+154
+],
+"calle": "Uriburu Norte",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "-gTWdnXCy-gJyMMtwCieig",
+"lat": -37.31582595124728,
+"lon": -59.14054633912887,
+"x": 39.2,
+"z": 859.7,
+"rumbos": [
+244,
+334,
+64,
+154
+],
+"calle": "Uriburu Norte",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "s5DB7846SEqZnjxvCGRHqQ",
+"lat": -37.31595227338025,
+"lon": -59.14088961024738,
+"x": 10.7,
+"z": 860.0,
+"rumbos": [
+244,
+334,
+64,
+154
+],
+"calle": "Uriburu Norte",
+"tipo": "residential",
+"fecha": "2024-03"
+},
+{
+"pano": "H9SySQyeu1Mld0tnbvKAuA",
+"lat": -37.31495732992281,
+"lon": -59.13618009826994,
+"x": 346.3,
+"z": 802.0,
+"rumbos": [
+155,
+245,
+335,
+65
+],
+"calle": "Avenida Colón",
+"tipo": "secondary",
+"fecha": "2024-03"
+},
+{
+"pano": "_texPB84XNoQlGhPWaDLHA",
+"lat": -37.3152120539575,
+"lon": -59.13603045940744,
+"x": 346.2,
+"z": 770.1,
+"rumbos": [
+155,
+245,
+335,
+65
+],
+"calle": "Avenida Colón",
+"tipo": "secondary",
+"fecha": "2024-03"
+},
+{
+"pano": "CNzWgQsZj1E1Y4bWDvui9Q",
+"lat": -37.31546051635777,
+"lon": -59.13588450036469,
+"x": 346.1,
+"z": 739.0,
+"rumbos": [
+155,
+245,
+335,
+65
+],
+"calle": "Avenida Colón",
+"tipo": "secondary",
+"fecha": "2024-03"
+},
+{
+"pano": "_eVnqNZJMKZ3ZOXznFmYNw",
+"lat": -37.31639267148103,
+"lon": -59.13817614743449,
+"x": 175.6,
+"z": 732.1,
+"rumbos": [
+264,
+354,
+84,
+174
+],
+"calle": "service",
+"tipo": "service",
+"fecha": "2024-03"
+},
+{
+"pano": "714WzoyLg-AVFY_BZyYUhA",
+"lat": -37.3161407392696,
+"lon": -59.13832342338187,
+"x": 175.8,
+"z": 763.6,
+"rumbos": [
+335,
+65,
+155,
+245
+],
+"calle": "service",
+"tipo": "service",
+"fecha": "2024-03"
+}
+]

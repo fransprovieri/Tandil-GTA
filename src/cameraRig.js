@@ -43,8 +43,13 @@ export function createCameraRig(camera, phys, cfg) {
     // hombro: corre un poco el encuadre a la derecha
     const right = new THREE.Vector3(Math.cos(yaw), 0, -Math.sin(yaw));
     camera.position.addScaledVector(right, C.shoulderOffset);
-    if (camera.position.y < 0.4) camera.position.y = 0.4;
+    // que no quede bajo el piso: 0,4 m sobre lo que haya debajo de la cámara (antes era y >= 0,4 fijo, y en el
+    // relieve, donde el piso baja de 0, la cámara se quedaba arriba y miraba al personaje desde lo alto)
+    // (el rayo sale apenas por encima de la cámara o de la cabeza, así un techo o una copa no la suben)
+    const y0 = Math.max(camera.position.y, smoothTarget.y) + 1;
+    const abajo = world.castRay(new RAPIER.Ray({ x: camera.position.x, y: y0, z: camera.position.z }, { x: 0, y: -1, z: 0 }), 200, true, undefined, undefined, player.collider);
+    if (abajo) { const piso = y0 - (abajo.timeOfImpact ?? abajo.toi); if (camera.position.y < piso + 0.4) camera.position.y = piso + 0.4; }
     camera.lookAt(smoothTarget.clone().addScaledVector(right, C.shoulderOffset));
   }
-  return { update, get yaw() { return yaw; }, set yaw(v) { yaw = v; }, reset() { first = true; } };
+  return { update, get yaw() { return yaw; }, set yaw(v) { yaw = v; }, reset() { first = true; pitch = C.pitch; } };   // (reset: vuelve también a la inclinación normal)
 }

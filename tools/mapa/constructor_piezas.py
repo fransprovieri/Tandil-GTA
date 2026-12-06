@@ -207,7 +207,7 @@ def exportar_vector(p, mu, mv, c0, r0):
               open(os.path.join(OUT, p["id"] + ".json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print("  vector", p["id"], len(calles), "calles", len(eds), "edificios")
 
-defs = []
+defs, mapeo = [], {"global": dict(u=[round(float(x), 2) for x in UL], zu=int(i0), v=[round(float(x), 2) for x in VL], zv=int(j0))}
 for p in PIEZAS:
     if p.get("local"):   # otro barrio: sus calles definen su propia grilla; arranca donde caería en la del centro
         us_, vs_ = [q[0] for q in p["poly"]], [q[1] for q in p["poly"]]
@@ -245,6 +245,9 @@ for p in PIEZAS:
                      caminos=[[[round(float(to_cell(*mu, np.array(a))) - c0, 3), round(float(to_cell(*mv, np.array(b))) - r0, 3)] for a, b in run] for run in p.get("caminos", [])],
                      contorno=[[round(float(a) - c0, 3), round(float(b) - r0, 3)] for a, b in zip(cu, cv)], img=p["id"] + ".png"))
     print(p["id"], "celdas", c1 - c0, "x", r1 - r0, "desde", (c0, r0))
+    # cómo se pasa de celda a metros reales en esta pieza (para el terreno de CS2: tools/cs2/terreno_diseno.py)
+    mapeo[p["id"]] = dict(u=[round(float(x), 2) for x in mu[0]], zu=int(mu[1]), v=[round(float(x), 2) for x in mv[0]], zv=int(mv[1]), celda=[c0, r0])
 json.dump(dict(paso=round(0.8 * P, 1), px=PX, piezas=defs, nota="celdas: x a lo largo de Pinto, y a lo largo de Chacabuco; celda (0,0) = manzana de la Plaza Independencia"),
           open(os.path.join(OUT, "piezas.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+json.dump(mapeo, open(os.path.join(ROOT, "data", "mapa", "mapeo_piezas.json"), "w", encoding="utf-8"))
 print("lineas u", [round(x) for x in UL]); print("lineas v", [round(y) for y in VL])

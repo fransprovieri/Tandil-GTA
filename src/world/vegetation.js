@@ -333,8 +333,36 @@ function makeConiferTrunk() {
 
 // trees: [{x, z, y, kind:'leafy'|'palm'|'conifer', s, rot, tint}]
 export function buildTrees(trees, cfg, geos) {
-  const T = cfg.trees;
   const group = new THREE.Group(); group.name = 'arboles';
+  const parts = treeParts(cfg, geos);
+  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), Sc = new THREE.Vector3(), C = new THREE.Color();
+  for (const [kind, list] of Object.entries(parts)) {
+    const ts = trees.filter((t) => t.kind === kind);
+    if (!ts.length) continue;
+    for (const [geo, m, name, tinted, pick] of list) {
+      const sel = pick ? ts.filter(pick) : ts;
+      if (!sel.length) continue;
+      const im = new THREE.InstancedMesh(geo, m, sel.length);
+      sel.forEach((t, i) => {
+        Q.setFromAxisAngle(V.set(0, 1, 0), t.rot);
+        M.compose(V.set(t.x, t.y, t.z), Q, Sc.set(t.s * (t.sx || 1), t.s, t.s * (t.sx || 1)));
+        im.setMatrixAt(i, M);
+        if (tinted) im.setColorAt(i, C.setHex(t.tint));
+        else im.setColorAt(i, C.setRGB(1, 1, 1));
+      });
+      im.name = name; im.castShadow = true; im.receiveShadow = true;
+      if (m.userData.depth) im.customDepthMaterial = m.userData.depth;
+      group.add(im);
+    }
+  }
+  return group;
+}
+
+// Las piezas de cada tipo de árbol (big, leafy, palm, conifer): [geometría, material, nombre, lleva color, pick(t, i)]
+// (pick elige qué árboles usan esa pieza: las copas tienen varias formas y cada árbol usa una según su índice).
+// También las usa el mapa diseñado (src/world/ciudad/verde.js) para los árboles de cerca.
+export function treeParts(cfg, geos) {
+  const T = cfg.trees;
   const mat = (opts) => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, flatShading: true, ...opts });
   let leafMat = mat({}), woodMat = mat({ color: T.trunkColor });
   const palmLeaf = mat({ side: THREE.DoubleSide }), palmTrunk = mat({ color: T.palmTrunkColor });
@@ -378,33 +406,12 @@ export function buildTrees(trees, cfg, geos) {
     geos.cards.big ||= [41, 53].map((s, i) => makeCardCanopy(s, { rx: [3.4, 3.1][i], ry: [2.7, 2.9][i], clusters: 42 }));
     bigParts = [...geos.cards.big.map((g, v, all) => [g, leafMat, 'copas grandes ' + v, true, (t, i) => i % all.length === v]), [wood, woodMat, 'troncos grandes', false]];
   }
-  const parts = {
+  return {
     big: bigParts,
     leafy: [...canopyParts, [wood, woodMat, 'troncos', false]],
     palm: palmParts,
     conifer: coniferParts,
   };
-  const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), Sc = new THREE.Vector3(), C = new THREE.Color();
-  for (const [kind, list] of Object.entries(parts)) {
-    const ts = trees.filter((t) => t.kind === kind);
-    if (!ts.length) continue;
-    for (const [geo, m, name, tinted, pick] of list) {
-      const sel = pick ? ts.filter(pick) : ts;
-      if (!sel.length) continue;
-      const im = new THREE.InstancedMesh(geo, m, sel.length);
-      sel.forEach((t, i) => {
-        Q.setFromAxisAngle(V.set(0, 1, 0), t.rot);
-        M.compose(V.set(t.x, t.y, t.z), Q, Sc.set(t.s * (t.sx || 1), t.s, t.s * (t.sx || 1)));
-        im.setMatrixAt(i, M);
-        if (tinted) im.setColorAt(i, C.setHex(t.tint));
-        else im.setColorAt(i, C.setRGB(1, 1, 1));
-      });
-      im.name = name; im.castShadow = true; im.receiveShadow = true;
-      if (m.userData.depth) im.customDepthMaterial = m.userData.depth;
-      group.add(im);
-    }
-  }
-  return group;
 }
 
 // colores de copa: mezcla de verdes y algunos amarillentos (otoño, como en los videos)

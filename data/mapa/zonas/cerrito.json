@@ -1,0 +1,29 @@
+{
+  "nota": "Parque El Cerrito.",
+  "pieza": "cerrito",
+  "arboles": {
+    "satelite": "todo",
+    "especies": {
+      "frondoso": 0.5,
+      "eucalipto": 0.4,
+      "alamo": 0.1
+    }
+  },
+  "satelite": {
+    "z": 17,
+    "m_por_px": 0.6,
+    "margen_celdas": 0.3
+  },
+  "sv": {
+    "paso_m": 30
+  },
+  "copas": {
+    "brillo": [
+      14,
+      70
+    ],
+    "textura": 5,
+    "espaciado_m": 6
+  },
+  "edificios": false
+}
