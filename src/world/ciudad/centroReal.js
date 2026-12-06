@@ -101,6 +101,8 @@ export async function crearCentroReal(loteP, PASO, suelo, mats, phys, scene, ren
   mats = makeMaterials(cfg, renderer);
   const layout = computeLayout(map, cfg);
   layout.frentes = frentes;
+  // la manzana de la plaza la arma plazaReal.js hasta el cordón: acá sin vereda ni árboles de vereda (sí el cordón)
+  if (layout.plazaBlock) layout.plazaBlock.sinVereda = true;
   const raiz = new THREE.Group(); raiz.name = 'centro real'; raiz.userData.contexto = 'centro';
   const calleG = buildStreets(map, layout, cfg, mats);
   // (el juego de la plaza pone un piso gris de 6 km para no ver el vacío: acá está el mapa)
@@ -168,5 +170,7 @@ export async function crearCentroReal(loteP, PASO, suelo, mats, phys, scene, ren
     }
   };
   console.log(`centro real: ${map.blocks.length} manzanas, ${layout.buildings.length} edificios, ${n0} mallas deformadas en ${msD.toFixed(0)} ms; escala u ${FU.pend((u0 + u1) / 2).toFixed(2)}, v ${FV.pend((v0 + v1) / 2).toFixed(2)}`);
-  return { grupo: raiz, region, actualizar, deformador: D, dentro: (x, z) => G.pointInPoly([x, z], region) };
+  // cordón de la plaza ya llevado al diseño (x, norte): plazaReal.js ocupa hasta acá
+  const plazaCordon = layout.plazaBlock ? (layout.plazaBlock.curbCut || layout.plazaBlock.curb).map((p) => W(p[0], p[1])) : null;
+  return { grupo: raiz, region, actualizar, plazaCordon, deformador: D, dentro: (x, z) => G.pointInPoly([x, z], region) };
 }

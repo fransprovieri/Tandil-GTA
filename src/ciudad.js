@@ -88,7 +88,7 @@ async function init() {
   const tren = crearTren(data, suelo, mats, phys, scene);
   suelo.hundir(centro ? lotes.concat([{ poly: centro.region }]) : lotes, cintas.concat(tren.cintas));
   help.textContent = 'La plaza…'; await tick();
-  if (loteP) plazaReal = await crearPlazaReal(loteP, suelo, mats, phys, scene, cfg).catch((e) => { console.error('plaza real:', e); return null; });
+  if (loteP) plazaReal = await crearPlazaReal(loteP, suelo, mats, phys, scene, cfg, centro?.plazaCordon).catch((e) => { console.error('plaza real:', e); return null; });
   help.textContent = 'Edificios…'; await tick();
   const ed = crearEdificios(data, suelo, lotes, phys, scene);
   help.textContent = 'Árboles…'; await tick();

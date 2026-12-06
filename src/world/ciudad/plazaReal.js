@@ -12,13 +12,15 @@ import { buildPlaza } from '../plaza.js';
 // medidas reales de la plaza en el marco de plaza-paths.json (u a lo largo de Belgrano, v hacia Pinto; de cordón a cordón)
 const U_REAL = 235.2, V_REAL = 157.2;
 
-export async function crearPlazaReal(lote, suelo, mats, phys, scene, cfg) {
+export async function crearPlazaReal(lote, suelo, mats, phys, scene, cfg, cordon = null) {
   const [map, spec] = await Promise.all([fetch('data/map.json').then((r) => r.json()), fetch('data/plaza-paths.json').then((r) => r.json())]);
   if (cfg.buildings?.useMeasuredHeights) map.heights = {};
   const real = computeLayout(map, cfg).plazaBlock, Fr = plazaFrame(real);
 
   // manzana del diseño: el rectángulo del lote, con el lado largo (u) en la dirección del eje x más parecida a la real
-  const xs = lote.poly.map((p) => p[0]), ys = lote.poly.map((p) => p[1]);
+  // (con el centro real: hasta su cordón de la plaza, así no queda una vereda de más entre la plaza y la calle)
+  const borde = cordon?.length >= 3 ? cordon : lote.poly;
+  const xs = borde.map((p) => p[0]), ys = borde.map((p) => p[1]);
   const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
   const este = Fr.e1[0] >= 0;
   const rect = este ? [[x0, y0], [x1, y0], [x1, y1], [x0, y1]] : [[x1, y1], [x0, y1], [x0, y0], [x1, y0]];

@@ -24,7 +24,7 @@ export function buildStreetProps(map, layout, cfg) {
     for (let i = 0; i < n; i++) {
       if (b.isZone[i]) continue;
       const a = b.curbRaw[i], c = b.curbRaw[(i + 1) % n];
-      edges.push({ a, c, d: G.norm(G.sub(c, a)), L: G.dist(a, c), plaza: b.kind === 'plaza', street: b.names[i] });
+      edges.push({ a, c, d: G.norm(G.sub(c, a)), L: G.dist(a, c), plaza: b.kind === 'plaza', sinArboles: b.sinVereda, street: b.names[i] });
     }
   }
   if (SP.busStops) for (const p of map.points.filter((x) => x.kind === 'bus_stop')) {
@@ -50,7 +50,7 @@ export function buildStreetProps(map, layout, cfg) {
       lamps.push({ p, rot: Math.atan2(inward[0], -inward[1]) }); // brazo hacia la calle
       taken.push({ p, r: 1 });
     }
-    if (e.plaza && map.plazaTrace) continue; // la vereda de la plaza ya trae sus árboles reales (calco)
+    if (e.plaza && (map.plazaTrace || e.sinArboles)) continue; // la vereda de la plaza ya trae sus árboles reales (calco, o la plaza del mapa)
     // sólo las calles relevadas con árboles (config.streetProps.treeStreets), cerca de la plaza
     const TS = SP.treeStreets, ts = TS ? TS[e.street] : null;
     if (!e.plaza && TS && (!ts || G.dist(G.lerp2(e.a, e.c, 0.5), plazaC) > (SP.treeStreetsRadius ?? 280))) continue;

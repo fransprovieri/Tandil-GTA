@@ -90,7 +90,8 @@ export function buildStreets(map, layout, cfg, mats) {
   for (const b of layout.blocks) {
     const holes = b.kind === 'plaza' ? [b.lot] : [];
     const s = slab(b.curbCut || b.curb, S.curbHeight, holes);
-    tops.push(s.top); sides.push(s.sides);
+    if (!b.sinVereda) tops.push(s.top);   // (sinVereda: la plaza llega hasta el cordón; sólo queda la cara del cordón)
+    sides.push(s.sides);
   }
   // las vainillas siguen la grilla de las calles (todas las cuadras tienen el mismo ángulo)
   // (ga = ángulo de la grilla, en radianes)
