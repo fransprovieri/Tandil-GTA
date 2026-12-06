@@ -1,7 +1,7 @@
 // La CIUDAD DISEÑADA (ciudad.html): el mapa que armaste en el constructor y el editor de red (public/data/red/red.json)
 // hecho ciudad para recorrer, con el relieve de cada pieza y las sierras alrededor (tools/mapa/ciudad_terreno.py).
 // Mismo personaje, cámara y física que el juego. Teclas: 1-7 ir a un lugar · V: vista libre · M: vista de mapa · F: medidor.
-import { MOVIL, PERFIL } from './world/ciudad/perfil.js';
+import { MOVIL, PERFIL, limitarTexturas, compactarTexturas } from './world/ciudad/perfil.js';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import cfg from './config.js';
@@ -33,6 +33,7 @@ renderer.setSize(innerWidth, innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.info.autoReset = false;   // (con post-proceso hay varias pasadas: se cuenta todo el cuadro)
 document.getElementById('app').appendChild(renderer.domElement);
+limitarTexturas(renderer);   // celular: texturas de 512 px como mucho (el iPhone cierra la página si se pasa de memoria)
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(cfg.camera.fov, innerWidth / innerHeight, 0.3, PERFIL.lejosCamara);
@@ -47,7 +48,7 @@ const help = document.getElementById('help'), info = document.getElementById('in
 let suelo, player, rig, input, phys, detalles, plazaReal, centro, barrio, verde, mode = 'play', lugares = [], cuadras = [];
 // (cada paso de la carga queda medido en window.__tiempos: cuánto tardó lo anterior al cartel nuevo)
 let tPaso = performance.now(), nPaso = 'inicio';
-const tick = () => { const t = performance.now(); (window.__tiempos ??= {})[nPaso] = Math.round(t - tPaso); tPaso = t; nPaso = help.textContent;
+const tick = () => { compactarTexturas(scene, renderer); const t = performance.now(); (window.__tiempos ??= {})[nPaso] = Math.round(t - tPaso); tPaso = t; nPaso = help.textContent;
   return new Promise((r) => { requestAnimationFrame(() => setTimeout(r, 0)); setTimeout(r, 60); }); };
 
 async function init() {
@@ -226,8 +227,10 @@ addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; cam
 
 const clock = new THREE.Clock(); let distT = 1, acc = 0, fpsAcc = 0, fpsN = 0, fpsShow = true;
 addEventListener('keydown', (e) => { if (e.code === 'KeyF') { fpsShow = !fpsShow; fpsEl.style.display = fpsShow ? 'block' : 'none'; } });
+let tCompactar = 4;
 function frame() {
   const dt = Math.min(0.1, clock.getDelta());
+  if ((tCompactar -= dt) < 0) { tCompactar = 4; compactarTexturas(scene, renderer); }   // (sólo en el celular)
   if (player) {
     input.update(); acc += dt;
     while (acc >= 1 / 60) { player.update(1 / 60, mode === 'play' ? input : { move: { x: 0, y: 0 }, run: false }, rig.yaw); phys.world.step(); player.sync(); acc -= 1 / 60; }

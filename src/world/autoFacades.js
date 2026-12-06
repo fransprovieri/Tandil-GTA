@@ -3,6 +3,7 @@
 // del frente, las pega a la línea de vereda y recorta la franja de adelante del volumen
 // generado (el resto queda con paredes lisas y techo). Todas las copias de un mismo modelo se
 // dibujan juntas (instancias), así 100 casas iguales cuestan casi lo mismo que una.
+import { TEX_MAX } from './ciudad/perfil.js';
 import * as THREE from 'three';
 import * as G from '../lib/geo.js';
 import { loadModel, saStyleTextures, frontWallZ } from './modelLoader.js';
@@ -85,8 +86,10 @@ function flipWinding(geo) {
 // poco saturados) y la carpintería de madera (tonos marrón-naranja) respetando las luces y
 // sombras de la textura original. wall / wood: THREE.Color.
 function recolorTexture(img, wall, wood) {
-  const W = img.width, H = img.height, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-  const g = cv.getContext('2d'); g.drawImage(img, 0, 0);
+  // (en el celular, más chica: ver perfil.js TEX_MAX)
+  const k = TEX_MAX ? Math.min(1, TEX_MAX / Math.max(img.width, img.height)) : 1;
+  const W = Math.max(1, Math.round(img.width * k)), H = Math.max(1, Math.round(img.height * k)), cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const g = cv.getContext('2d'); g.drawImage(img, 0, 0, W, H);
   const d = g.getImageData(0, 0, W, H), p = d.data;
   // color de pared de referencia: el balde más poblado entre píxeles claros y poco saturados
   const hist = new Map();

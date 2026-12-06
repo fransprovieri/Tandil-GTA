@@ -215,6 +215,7 @@ export function paintFacade({ w, H, ops, base = 'stucco', ground = null, groundT
     for (let k = 0; k < 3; k++) dta[i + k] = Math.max(0, Math.min(255, dta[i + k] * 0.88 + avg * 0.12 + n)); // un poco menos saturado + grano
   }
   o2.putImageData(img, 0, 0);
+  cv.width = cv.height = 0;   // suelta el lienzo grande ya (Safari del iPhone tiene un tope de memoria para lienzos)
   const t = new THREE.CanvasTexture(out); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
   if (tile) t.wrapS = t.wrapT = THREE.RepeatWrapping;
   return t;

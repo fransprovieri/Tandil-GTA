@@ -30,3 +30,46 @@ export const PERFIL = MOVIL ? {
   autos: 200,
   fachadas: null,                 // (las de config.js)
 };
+
+// Texturas: en el celular ninguna pasa de TEX_MAX px de lado. El iPhone (Safari) cierra la página si junta
+// más de ~1 GB entre imágenes y lienzos; en la PC las texturas de la ciudad suman ~1,4 GB.
+export const TEX_MAX = MOVIL ? 512 : 0;
+
+// La placa de video recibe las texturas ya achicadas (three las achica al subirlas si pasan este tope)
+export function limitarTexturas(renderer) {
+  if (TEX_MAX) renderer.capabilities.maxTextureSize = Math.min(renderer.capabilities.maxTextureSize, TEX_MAX);
+}
+
+// Además se suelta la imagen grande que queda en memoria: cada textura pasa a apuntar a una copia chica
+// (la ya subida no se vuelve a subir). Los lienzos que se repintan (version > 1) no se tocan.
+const chicas = new WeakMap();
+export function compactarTexturas(scene, renderer) {
+  if (!TEX_MAX) return 0;
+  let n = 0;
+  const vistas = new Set();
+  const revisar = (t) => {
+    if (!t?.isTexture || vistas.has(t)) return; vistas.add(t);
+    const im = t.source?.data;
+    if (!im || im.data || t.isVideoTexture || t.isCubeTexture || t.isRenderTargetTexture) return;
+    const esLienzo = typeof HTMLCanvasElement !== 'undefined' && im instanceof HTMLCanvasElement;
+    const esImagen = (typeof HTMLImageElement !== 'undefined' && im instanceof HTMLImageElement) || (typeof ImageBitmap !== 'undefined' && im instanceof ImageBitmap);
+    if (!esLienzo && !esImagen) return;
+    const w = im.naturalWidth || im.width, h = im.naturalHeight || im.height;
+    if (!w || !h || Math.max(w, h) <= TEX_MAX) return;
+    if (esLienzo && t.version > 1) return;
+    if (esLienzo && renderer.properties.get(t).__version !== t.version) return;   // lienzo todavía no subido (o pendiente)
+    let c = chicas.get(im);
+    if (!c) {
+      const k = TEX_MAX / Math.max(w, h);
+      c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
+      c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+      chicas.set(im, c);   // (la grande se libera sola cuando nada más la usa)
+    }
+    t.source.data = c; n++;
+  };
+  scene.traverse((o) => {
+    const ms = Array.isArray(o.material) ? o.material : o.material ? [o.material] : [];
+    for (const m of ms) for (const k in m) revisar(m[k]);
+  });
+  return n;
+}

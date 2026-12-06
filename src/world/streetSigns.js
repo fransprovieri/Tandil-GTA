@@ -5,6 +5,7 @@
 // Caños, bases, cuerpos de placa y ménsulas instanciados; las caras impresas (canvas)
 // se comparten entre carteles iguales.
 // Numeración: public/data/streets-numbers.json (aproximada, se corrige a mano).
+import { TEX_MAX } from './ciudad/perfil.js';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import * as G from '../lib/geo.js';
@@ -76,7 +77,7 @@ export function buildStreetSigns(map, layout, numbers, cfg) {
   }
 
   // ---- caras impresas (canvas) ----
-  const H = C.plateHeight, PX = 2048;               // px por metro
+  const H = C.plateHeight, PX = TEX_MAX ? 512 : 2048;   // px por metro (en el celular menos: memoria)
   const label = (name) => {
     let s = name;
     for (const [k, v] of Object.entries(C.abbreviations || {})) s = s.split(k).join(v);
