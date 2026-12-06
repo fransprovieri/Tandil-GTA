@@ -1,6 +1,7 @@
 // La CIUDAD DISEÑADA (ciudad.html): el mapa que armaste en el constructor y el editor de red (public/data/red/red.json)
 // hecho ciudad para recorrer, con el relieve de cada pieza y las sierras alrededor (tools/mapa/ciudad_terreno.py).
 // Mismo personaje, cámara y física que el juego. Teclas: 1-7 ir a un lugar · V: vista libre · M: vista de mapa · F: medidor.
+import { MOVIL, PERFIL } from './world/ciudad/perfil.js';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import cfg from './config.js';
@@ -27,14 +28,16 @@ import { crearLook, NIEBLA_CIUDAD } from './world/ciudad/look.js';
 import { applyGrime } from './world/grime.js';
 
 const renderer = new THREE.WebGLRenderer({ antialias: !cfg.post.enabled, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+renderer.setPixelRatio(Math.min(devicePixelRatio, PERFIL.pixelRatio));
 renderer.setSize(innerWidth, innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.info.autoReset = false;   // (con post-proceso hay varias pasadas: se cuenta todo el cuadro)
 document.getElementById('app').appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(cfg.camera.fov, innerWidth / innerHeight, 0.3, 12000);
+const camera = new THREE.PerspectiveCamera(cfg.camera.fov, innerWidth / innerHeight, 0.3, PERFIL.lejosCamara);
+// en el celular los modelos de las fachadas se ven más cerca (más lejos, cajas)
+if (PERFIL.fachadas) cfg.autoFacades.streaming = { ...cfg.autoFacades.streaming, ...PERFIL.fachadas };
 const orbit = new OrbitControls(camera, renderer.domElement); orbit.enabled = false; orbit.maxPolarAngle = Math.PI * 0.49;
 // el look del juego de la plaza: cielo, luz, sombras suaves, niebla y post-proceso (config.js, preset 'sa')
 const look = crearLook(renderer, scene, camera, cfg);
@@ -42,7 +45,10 @@ const NIEBLA = NIEBLA_CIUDAD;
 
 const help = document.getElementById('help'), info = document.getElementById('info'), fpsEl = document.getElementById('fps');
 let suelo, player, rig, input, phys, detalles, plazaReal, centro, barrio, verde, mode = 'play', lugares = [], cuadras = [];
-const tick = () => new Promise((r) => { requestAnimationFrame(() => setTimeout(r, 0)); setTimeout(r, 60); });
+// (cada paso de la carga queda medido en window.__tiempos: cuánto tardó lo anterior al cartel nuevo)
+let tPaso = performance.now(), nPaso = 'inicio';
+const tick = () => { const t = performance.now(); (window.__tiempos ??= {})[nPaso] = Math.round(t - tPaso); tPaso = t; nPaso = help.textContent;
+  return new Promise((r) => { requestAnimationFrame(() => setTimeout(r, 0)); setTimeout(r, 60); }); };
 
 async function init() {
   help.textContent = 'Cargando la ciudad…'; await tick();
@@ -121,13 +127,43 @@ async function init() {
   input.onToggleView = toggleView;
   rig = createCameraRig(camera, phys, cfg);
   phys.world.step(); player.sync();
-  help.textContent = 'WASD / joystick: caminar · Shift: correr · V: vista libre · M: mapa · ' + lugares.map((l, i) => `${i + 1} ${l.nombre}`).join(' · ');
+  help.textContent = 'WASD / joystick: caminar · Shift: correr · V: vista libre · M: mapa · ☰: menú · ' + lugares.map((l, i) => `${i + 1} ${l.nombre}`).join(' · ');
+  crearMenu();
   console.log('ciudad:', lotes.length, 'manzanas,', ed.cuenta, 'edificios,', ve.cuenta, 'árboles');
-  window.__ciudad = { look, barrio, centro, detalles, scene, camera, renderer, suelo, player, phys, lugares, ir, mapa, orbit, data, lotes, lugarLibre, rig, toggleView, get mode() { return mode; } };
+  window.__ciudad = { input, look, barrio, centro, detalles, scene, camera, renderer, suelo, player, phys, lugares, ir, mapa, orbit, data, lotes, lugarLibre, rig, toggleView, get mode() { return mode; } };
   // prueba automática (tools/mapa/probar_juego.py): ciudad.html?prueba=PUERTO
   const puertoPrueba = new URLSearchParams(location.search).get('prueba');
   const camPrueba = new URLSearchParams(location.search).get('camaras') ?? undefined;
   if (puertoPrueba) import('./world/ciudad/prueba.js').then((m) => m.correrPrueba(window.__ciudad, puertoPrueba, performance.now(), camPrueba));
+}
+// ---------- menú con botones (para el celular, sin teclado; también anda en la PC) ----------
+const menu = document.getElementById('menu'), menuBtn = document.getElementById('menu-btn');
+const altoUI = document.getElementById('alto'), modoBtn = document.getElementById('modo');
+let subiendo = 0;   // vista libre táctil: +1 subir, -1 bajar (mientras se mantiene apretado el botón)
+function crearMenu() {
+  if (input.isTouch || MOVIL) document.body.classList.add('tactil');
+  const boton = (texto, fn) => { const b = document.createElement('button'); b.className = 'btn'; b.textContent = texto; b.onclick = () => { fn(); menu.classList.remove('abierto'); }; menu.appendChild(b); };
+  const titulo = (t) => { const h = document.createElement('h3'); h.textContent = t; menu.appendChild(h); };
+  titulo('Ir a');
+  lugares.forEach((l, i) => boton(l.nombre, () => ir(i)));
+  titulo('Cámara');
+  boton('Cámara libre', () => { if (mode === 'play') toggleView(); });
+  boton('Vista de mapa', () => mapa());
+  boton('Volver al personaje', () => { if (mode !== 'play') toggleView(); });
+  titulo('Calidad: ' + (MOVIL ? 'celular' : 'PC'));
+  boton(MOVIL ? 'Usar calidad de PC' : 'Usar calidad de celular', () => { const u = new URL(location.href); u.searchParams.set('movil', MOVIL ? '0' : '1'); location.href = u.toString(); });
+  menuBtn.onclick = () => menu.classList.toggle('abierto');
+  modoBtn.onclick = () => { if (mode !== 'play') toggleView(); };
+  for (const [id, v] of [['subir', 1], ['bajar', -1]]) {
+    const b = document.getElementById(id);
+    b.addEventListener('pointerdown', (e) => { e.preventDefault(); subiendo = v; });
+    for (const ev of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(ev, () => { subiendo = 0; });
+  }
+}
+function interfazModo() {   // botones de la vista libre (táctil): subir/bajar y "volver al personaje"
+  const libre = mode !== 'play', tactil = input.isTouch || MOVIL;
+  altoUI.style.display = libre && tactil ? 'flex' : 'none';
+  modoBtn.style.display = libre ? 'block' : 'none';
 }
 function ir(i) {
   const l = lugares[i]; if (!l) return;
@@ -142,14 +178,15 @@ function mapa() {
   mapaOn = true;
   const c = suelo.meta.cerca, cx = c.x0 + c.nx * c.paso / 2, cz = c.z0 + c.ny * c.paso / 2;
   orbit.target.set(cx, 0, -cz); camera.position.set(cx, 2600, -cz + 1500); orbit.update();
-  scene.fog.near = 4000; scene.fog.far = 14000;
+  scene.fog.near = 4000; scene.fog.far = 14000; camera.far = 16000; camera.updateProjectionMatrix();
 }
 function toggleView() {
   mode = mode === 'play' ? 'orbit' : 'play';
-  orbit.enabled = mode === 'orbit'; input.freeView = mode === 'orbit';
+  // (en el celular la órbita no: el joystick mueve la cámara y arrastrar la gira, ver frame())
+  orbit.enabled = mode === 'orbit' && !input.isTouch; input.freeView = mode === 'orbit';
   if (mode === 'orbit') { document.exitPointerLock?.(); orbit.target.copy(player.position); camera.position.copy(player.position).add(new THREE.Vector3(-150, 160, 200)); }
   else {   // volver al personaje: aparece donde estaba la cámara libre (el lugar libre más cercano), mirando hacia allá
-    mapaOn = false; scene.fog.near = NIEBLA.near; scene.fog.far = NIEBLA.far;
+    mapaOn = false; scene.fog.near = NIEBLA.near; scene.fog.far = NIEBLA.far; camera.far = PERFIL.lejosCamara; camera.updateProjectionMatrix();
     const p = lugarLibre(camera.position.x, -camera.position.z);
     if (p) {
       player.teleport(p[0], p[1], -p[2]);
@@ -158,6 +195,7 @@ function toggleView() {
     }
     rig.reset(); input.resetLook();
   }
+  input.resetLook(); interfazModo();
 }
 // Lugar libre para el personaje cerca de (x, z norte): busca en espiral (hasta 300 m) un punto que no sea agua, cuyo
 // piso esté a la altura del terreno (calle, vereda, pasto: no un techo ni la copa de un árbol) y donde la cápsula del
@@ -201,8 +239,19 @@ function frame() {
         if (k.has('KeyW')) mv.add(fw); if (k.has('KeyS')) mv.sub(fw); if (k.has('KeyD')) mv.add(rt); if (k.has('KeyA')) mv.sub(rt);
         if (k.has('KeyE')) mv.y += 1; if (k.has('KeyQ')) mv.y -= 1;
         if (mv.lengthSq()) { mv.normalize().multiplyScalar(sp); camera.position.add(mv); orbit.target.add(mv); }
+        if (input.isTouch) {   // celular: joystick = mover, arrastrar = girar, pellizco o ▲▼ = subir/bajar
+          const [dx, dy, zoom] = input.consumeLook();
+          const dir = new THREE.Vector3().subVectors(orbit.target, camera.position), L = dir.length();
+          const yaw = Math.atan2(dir.x, dir.z) - dx * 0.004, pitch = Math.max(-1.45, Math.min(0.6, Math.asin(dir.y / L) - dy * 0.004));
+          dir.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)).multiplyScalar(L);
+          const f2 = new THREE.Vector3(dir.x, 0, dir.z).normalize(), r2 = new THREE.Vector3(-f2.z, 0, f2.x);
+          const v = (input.run ? 260 : 90) * dt, m2 = new THREE.Vector3().addScaledVector(f2, input.move.y * v).addScaledVector(r2, input.move.x * v);
+          m2.y += (subiendo * 70 * dt) - zoom * 6;
+          camera.position.add(m2); camera.position.y = Math.max(camera.position.y, suelo.altura(camera.position.x, -camera.position.z) + 2);
+          orbit.target.copy(camera.position).add(dir); camera.lookAt(orbit.target);
+        }
       }
-      orbit.update();
+      if (!input.isTouch) orbit.update();
     }
     const c = mode === 'play' ? player.position : orbit.target;
     detalles.actualizar(camera.position.x, -camera.position.z);

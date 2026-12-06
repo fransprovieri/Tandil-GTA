@@ -57,7 +57,7 @@ perfil = tempfile.mkdtemp(prefix="prueba_tandil_")
 t0 = time.time()
 navp = subprocess.Popen([nav, "--headless=new", f"--user-data-dir={perfil}", "--window-size=1280,720", "--ignore-gpu-blocklist", "--enable-gpu",
                          "--use-angle=d3d11", "--disable-gpu-vsync", "--disable-frame-rate-limit", "--no-first-run", "--disable-background-timer-throttling", "--disable-renderer-backgrounding",
-                         f"http://localhost:{VITE}/ciudad.html?prueba={PUERTO}" + (f"&camaras={CAMS_URL}" if CAMS_URL else "")], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                         f"http://localhost:{VITE}/ciudad.html?prueba={PUERTO}&movil={'1' if '--movil' in sys.argv else '0'}" + (f"&camaras={CAMS_URL}" if CAMS_URL else "")], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 res_f = os.path.join(DEST, "resultado.json"); res = None
 while time.time() - t0 < lim.get("tiempo_max_s", 300):
     if os.path.exists(res_f):

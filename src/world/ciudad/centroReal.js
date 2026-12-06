@@ -7,6 +7,7 @@
 //  - se gira con la grilla (la real está a ~25°) y se apoya sobre el relieve del mapa;
 //  - las cosas sueltas (árboles, autos, bancos, modelos instanciados) se mueven sin deformarse.
 // Lo que carga después (modelos GLB, fachadas que cargan por distancia) se deforma cuando aparece (actualizar()).
+import { PERFIL } from './perfil.js';
 import * as THREE from 'three';
 import * as G from '../../lib/geo.js';
 import { computeLayout } from '../layout.js';
@@ -138,7 +139,7 @@ export async function crearCentroReal(loteP, PASO, suelo, mats, phys, scene, ren
   // ---- por cuadro: lo que cargó (se deforma) y la carga de fachadas por distancia (con la cámara llevada a lo real) ----
   let t = 0;
   const cam = new THREE.Vector3();
-  const AUTOS_M = 200, copiaAutos = new Map(); let tAutos = 1;
+  const AUTOS_M = PERFIL.autos, copiaAutos = new Map(); let tAutos = 1;
   const actualizar = (dt, camara) => {
     D.procesar();
     // los autos estacionados (modelo pesado: ~3000 triángulos cada uno) sólo se dibujan a menos de AUTOS_M de la cámara

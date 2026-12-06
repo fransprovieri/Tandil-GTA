@@ -1,6 +1,7 @@
 // El LOOK del juego de la plaza (src/main.js) para todo el mapa diseñado: cielo pintado con nubes en franjas,
 // reflejos del cielo (IBL), luz y sol de config.js (preset 'sa'), sombras suaves, niebla que funde lo lejano y el
 // post-proceso (colores oliva, contraste, viñeta, bloom). Todo sale de config.js: lo mismo que en index.html.
+import { MOVIL, PERFIL } from './perfil.js';
 import * as THREE from 'three';
 import { Sky } from 'three/examples/jsm/objects/Sky.js';
 import * as G from '../../lib/geo.js';
@@ -8,7 +9,7 @@ import { createPost } from '../../post.js';
 
 // niebla del mapa: la del preset es para un barrio (850 m); en la ciudad se ve lejos, hasta las sierras de alrededor
 // (lo lejano se dibuja con menos detalle: verde.js, autoFacades)
-export const NIEBLA_CIUDAD = { near: 450, far: 5200 };
+export const NIEBLA_CIUDAD = PERFIL.niebla;   // (perfil.js: en el celular más cerca)
 
 function nubes(cfg) {   // textura de nubes pintada por código (igual que main.js)
   const S = 512, cv = document.createElement('canvas'); cv.width = cv.height = S;
@@ -30,8 +31,8 @@ function nubes(cfg) {   // textura de nubes pintada por código (igual que main.
 
 export function crearLook(renderer, scene, camera, cfg) {
   const isLow = matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) < 700;
-  const qName = cfg.quality.preset === 'auto' ? (isLow ? 'low' : 'high') : cfg.quality.preset;
-  const quality = { ...cfg.quality[qName], low: qName === 'low', name: qName };
+  const qName = MOVIL ? 'low' : cfg.quality.preset === 'auto' ? (isLow ? 'low' : 'high') : cfg.quality.preset;
+  const quality = { ...cfg.quality[qName], low: qName === 'low', name: qName, shadows: PERFIL.sombras, bloom: PERFIL.bloom };
   cfg.runtime = { quality };
 
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = cfg.renderer.exposure;

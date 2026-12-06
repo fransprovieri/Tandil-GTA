@@ -1,5 +1,6 @@
 // Árboles de la CIUDAD DISEÑADA: en plazas y parques (lotes tipo parque) y salpicados en el campo alrededor.
 // Árbol bajo de polígonos estilo San Andreas (tronco + copa facetada), todos en dos mallas instanciadas.
+import { PERFIL } from './perfil.js';
 import * as THREE from 'three';
 import * as G from '../../lib/geo.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
@@ -67,7 +68,7 @@ export function crearVerde(data, suelo, lotes, phys, scene, evitar = () => false
   // los de lejos no tienen la textura de hojas ni la de corteza: se les aplica su color promedio (medido: las hojas
   // dejan ~1/3 del color y lo corren al verde; la corteza es un marrón grisáceo) para que no desentonen
   const TEX_HOJAS = new THREE.Color().setRGB(0.32, 0.41, 0.25), CORTEZA = new THREE.Color().setRGB(0.19, 0.15, 0.1);
-  const CERCA = 520, MEDIO = 1100, LEJOS = 2800;
+  const { cerca: CERCA, medio: MEDIO, lejos: LEJOS } = PERFIL.arboles;   // (perfil.js)
   const caja = (geo) => { const b = geo.clone(); b.computeBoundingBox(); const bb = b.boundingBox; return [bb.getCenter(new THREE.Vector3()), bb.getSize(new THREE.Vector3())]; };
   const g = new THREE.Group(); g.name = 'arboles';
   const q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3(), col = new THREE.Color(), up = new THREE.Vector3(0, 1, 0);

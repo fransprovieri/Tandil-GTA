@@ -29,7 +29,7 @@ function partir(g, max) {   // triángulos de piso de más de `max` m -> más ch
   return ng;
 }
 
-export function crearDeformador(raiz, { W = (x, n) => [x, n], giro = 0, escala = () => [1, 1], altura, partirMax = 8 }) {
+export function crearDeformador(raiz, { W = (x, n) => [x, n], giro = 0, escala = () => [1, 1], altura, partirMax = 8, sinSombra = false }) {
   const qGiro = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), giro);
   const cg = Math.cos(giro), sg = Math.sin(giro);
   const hecho = new WeakSet();
@@ -71,7 +71,7 @@ export function crearDeformador(raiz, { W = (x, n) => [x, n], giro = 0, escala =
     desde.updateWorldMatrix(true, true);
     const nuevos = [];
     desde.traverse((o) => { if ((o.isMesh || o.isLine || o.isPoints) && !hecho.has(o)) nuevos.push(o); });
-    for (const o of nuevos) { hecho.add(o); if (o.isInstancedMesh) instancias(o); else malla(o); }
+    for (const o of nuevos) { hecho.add(o); if (o.isInstancedMesh) instancias(o); else malla(o); if (sinSombra) o.castShadow = false; }
     return nuevos.length;
   };
   const cola = [], vigilado = new WeakSet();

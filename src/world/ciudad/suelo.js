@@ -3,6 +3,7 @@
 //  - lejos: las sierras de fondo, 20 km de lado, cada 100 m (sólo se ve).
 // Coordenadas del diseño: x este, z norte (m). En three.js el norte es -z: punto (x, z) -> (x, y, -z).
 // `altura(x, z)` da la altura EXACTA de la malla (misma triangulación), para apoyar calles, veredas y edificios.
+import { PERFIL } from './perfil.js';
 import * as THREE from 'three';
 
 export async function cargarCiudad(base = 'data/') {
@@ -70,7 +71,7 @@ export function crearSuelo(data, scene, phys) {
   const C = meta.cerca, hueco = { x0: C.x0, z0: C.z0, x1: C.x0 + (C.nx - 1) * C.paso, z1: C.z0 + (C.ny - 1) * C.paso };
   // sierras: pedazos de TROZO_L celdas, cada uno en dos versiones (fina y gruesa, ésta con pollera); se cambian por
   // distancia en actualizar(). No van triángulos dentro del cuadrado de cerca (hueco).
-  const geoL = malla(meta.lejos, lejos), L = meta.lejos, TROZO_L = 40, GRUESO_L = 4, LEJOS_FINO = 2500;
+  const geoL = malla(meta.lejos, lejos), L = meta.lejos, TROZO_L = 40, GRUESO_L = 4, LEJOS_FINO = PERFIL.suelo.sierrasFinas;
   const PL = geoL.attributes.position.array, NL = geoL.attributes.normal.array, CL = geoL.attributes.color.array;
   const sierras = new THREE.Group(); sierras.name = 'sierras'; g.add(sierras);
   const dentroHueco = (xa, za, paso) => xa >= hueco.x0 - 1e-3 && xa + paso <= hueco.x1 + 1e-3 && za >= hueco.z0 - 1e-3 && za + paso <= hueco.z1 + 1e-3;
@@ -171,7 +172,7 @@ export function crearSuelo(data, scene, phys) {
     }
   }
   // detalle por distancia del piso: los pedazos a más de SUELO_FINO m (desde su borde) van en la versión gruesa
-  const pedazos = [], GRUESO = 4, SUELO_FINO = 500;
+  const pedazos = [], GRUESO = 4, SUELO_FINO = PERFIL.suelo.fino;
   function actualizar(x, z) {
     for (const q of pedazos) { const fino = Math.hypot(q.cx - x, q.cz - z) - q.r < SUELO_FINO; q.fino.visible = fino; q.grueso.visible = !fino; }
     for (const q of trozosL) { const fino = Math.hypot(q.cx - x, q.cz - z) - q.r < LEJOS_FINO; q.fino.visible = fino; q.grueso.visible = !fino; }

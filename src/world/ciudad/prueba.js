@@ -48,7 +48,7 @@ export async function correrPrueba(c, puerto, tCarga, archivoCamaras = 'data/ciu
     try { await fetch(base + `cam_${cam.nombre}.jpg`, { method: 'POST', body: blob }); } catch (e) { reg.error_foto = String(e); }
     resultados.push(reg);
   }
-  const res = { tiempo_carga_s: +(tCarga / 1000).toFixed(1), errores: window.__errores ?? [], camaras: resultados,
+  const res = { tiempo_carga_s: +(tCarga / 1000).toFixed(1), tiempos_ms: window.__tiempos, errores: window.__errores ?? [], camaras: resultados,
     gpu: (() => { const gl = c.renderer.getContext(), d = gl.getExtension('WEBGL_debug_renderer_info'); return d ? gl.getParameter(d.UNMASKED_RENDERER_WEBGL) : '?'; })(),
     pantalla: [c.renderer.domElement.width, c.renderer.domElement.height] };
   await fetch(base + 'resultado.json', { method: 'POST', body: JSON.stringify(res, null, 1) });
