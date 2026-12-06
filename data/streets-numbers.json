@@ -1,0 +1,1051 @@
+{
+ "_nota": "Numeración aproximada generada por tools/street-numbers.mjs: corregí \"numero\" de cada cuadra a mano. \"entre\" = calles de cada punta, \"extremos\"/\"centro\" = posición local en metros (no tocar).",
+ "14 de Julio": {
+  "cuadras": [
+   {
+    "numero": 0,
+    "entre": [
+     "",
+     "Maipú"
+    ],
+    "centro": [
+     -124.6,
+     -355.2
+    ],
+    "extremos": [
+     [
+      -111,
+      -384.7
+     ],
+     [
+      -138.3,
+      -325.8
+     ]
+    ]
+   },
+   {
+    "numero": 100,
+    "entre": [
+     "Maipú",
+     "Belgrano"
+    ],
+    "centro": [
+     -170.8,
+     -259.9
+    ],
+    "extremos": [
+     [
+      -138.3,
+      -325.8
+     ],
+     [
+      -203.4,
+      -194.1
+     ]
+    ]
+   },
+   {
+    "numero": 200,
+    "entre": [
+     "Belgrano",
+     "General Pinto"
+    ],
+    "centro": [
+     -238.8,
+     -119.9
+    ],
+    "extremos": [
+     [
+      -203.4,
+      -194.1
+     ],
+     [
+      -274.3,
+      -45.8
+     ]
+    ]
+   },
+   {
+    "numero": 300,
+    "entre": [
+     "General Pinto",
+     "San Martín"
+    ],
+    "centro": [
+     -305.8,
+     20
+    ],
+    "extremos": [
+     [
+      -274.3,
+      -45.8
+     ],
+     [
+      -337.3,
+      85.7
+     ]
+    ]
+   },
+   {
+    "numero": 400,
+    "entre": [
+     "San Martín",
+     ""
+    ],
+    "centro": [
+     -354.4,
+     120.8
+    ],
+    "extremos": [
+     [
+      -337.3,
+      85.7
+     ],
+     [
+      -371.4,
+      155.9
+     ]
+    ]
+   }
+  ]
+ },
+ "9 de Julio": {
+  "cuadras": [
+   {
+    "numero": 0,
+    "entre": [
+     "",
+     "Maipú"
+    ],
+    "centro": [
+     353,
+     -128.2
+    ],
+    "extremos": [
+     [
+      367,
+      -157.9
+     ],
+     [
+      339,
+      -98.5
+     ]
+    ]
+   },
+   {
+    "numero": 100,
+    "entre": [
+     "Maipú",
+     "Belgrano"
+    ],
+    "centro": [
+     308.3,
+     -34.1
+    ],
+    "extremos": [
+     [
+      339,
+      -98.5
+     ],
+     [
+      277.6,
+      30.2
+     ]
+    ]
+   },
+   {
+    "numero": 200,
+    "entre": [
+     "Belgrano",
+     "General Pinto"
+    ],
+    "centro": [
+     240.9,
+     108.1
+    ],
+    "extremos": [
+     [
+      277.6,
+      30.2
+     ],
+     [
+      204.2,
+      186
+     ]
+    ]
+   },
+   {
+    "numero": 300,
+    "entre": [
+     "General Pinto",
+     "San Martín"
+    ],
+    "centro": [
+     173.5,
+     250.8
+    ],
+    "extremos": [
+     [
+      204.2,
+      186
+     ],
+     [
+      142.7,
+      315.6
+     ]
+    ]
+   },
+   {
+    "numero": 400,
+    "entre": [
+     "San Martín",
+     ""
+    ],
+    "centro": [
+     126.5,
+     350
+    ],
+    "extremos": [
+     [
+      142.7,
+      315.6
+     ],
+     [
+      110.2,
+      384.4
+     ]
+    ]
+   }
+  ]
+ },
+ "Belgrano": {
+  "cuadras": [
+   {
+    "numero": 0,
+    "entre": [
+     "14 de Julio",
+     ""
+    ],
+    "centro": [
+     -227.4,
+     -205.4
+    ],
+    "extremos": [
+     [
+      -203.4,
+      -194.1
+     ],
+     [
+      -251.4,
+      -216.7
+     ]
+    ]
+   },
+   {
+    "numero": 100,
+    "entre": [
+     "Chacabuco",
+     "14 de Julio"
+    ],
+    "centro": [
+     -139,
+     -163.9
+    ],
+    "extremos": [
+     [
+      -74.6,
+      -133.8
+     ],
+     [
+      -203.4,
+      -194.1
+     ]
+    ]
+   },
+   {
+    "numero": 200,
+    "entre": [
+     "Fuerte Independencia",
+     "Chacabuco"
+    ],
+    "centro": [
+     -22.2,
+     -108.4
+    ],
+    "extremos": [
+     [
+      30.2,
+      -83.1
+     ],
+     [
+      -74.6,
+      -133.8
+     ]
+    ]
+   },
+   {
+    "numero": 300,
+    "entre": [
+     "General Rodríguez",
+     "Fuerte Independencia"
+    ],
+    "centro": [
+     88.7,
+     -56
+    ],
+    "extremos": [
+     [
+      147.2,
+      -28.8
+     ],
+     [
+      30.2,
+      -83.1
+     ]
+    ]
+   },
+   {
+    "numero": 400,
+    "entre": [
+     "9 de Julio",
+     "General Rodríguez"
+    ],
+    "centro": [
+     212.4,
+     0.7
+    ],
+    "extremos": [
+     [
+      277.6,
+      30.2
+     ],
+     [
+      147.2,
+      -28.8
+     ]
+    ]
+   },
+   {
+    "numero": 500,
+    "entre": [
+     "",
+     "9 de Julio"
+    ],
+    "centro": [
+     303,
+     42.2
+    ],
+    "extremos": [
+     [
+      328.5,
+      54.3
+     ],
+     [
+      277.6,
+      30.2
+     ]
+    ]
+   }
+  ]
+ },
+ "Chacabuco": {
+  "cuadras": [
+   {
+    "numero": 0,
+    "entre": [
+     "Maipú",
+     ""
+    ],
+    "centro": [
+     2.4,
+     -295.2
+    ],
+    "extremos": [
+     [
+      -11.8,
+      -266.3
+     ],
+     [
+      16.7,
+      -324.2
+     ]
+    ]
+   },
+   {
+    "numero": 100,
+    "entre": [
+     "Belgrano",
+     "Maipú"
+    ],
+    "centro": [
+     -43.2,
+     -200
+    ],
+    "extremos": [
+     [
+      -74.6,
+      -133.8
+     ],
+     [
+      -11.8,
+      -266.3
+     ]
+    ]
+   },
+   {
+    "numero": 200,
+    "entre": [
+     "General Pinto",
+     "Belgrano"
+    ],
+    "centro": [
+     -110.4,
+     -59.6
+    ],
+    "extremos": [
+     [
+      -146.1,
+      14.5
+     ],
+     [
+      -74.6,
+      -133.8
+     ]
+    ]
+   },
+   {
+    "numero": 300,
+    "entre": [
+     "San Martín",
+     "General Pinto"
+    ],
+    "centro": [
+     -177.8,
+     81
+    ],
+    "extremos": [
+     [
+      -209.5,
+      147.4
+     ],
+     [
+      -146.1,
+      14.5
+     ]
+    ]
+   },
+   {
+    "numero": 400,
+    "entre": [
+     "",
+     "San Martín"
+    ],
+    "centro": [
+     -226.5,
+     182
+    ],
+    "extremos": [
+     [
+      -243.4,
+      216.6
+     ],
+     [
+      -209.5,
+      147.4
+     ]
+    ]
+   }
+  ]
+ },
+ "Fuerte Independencia": {
+  "cuadras": [
+   {
+    "numero": 0,
+    "entre": [
+     "",
+     "Maipú"
+    ],
+    "centro": [
+     106.9,
+     -245.7
+    ],
+    "extremos": [
+     [
+      120.5,
+      -274.9
+     ],
+     [
+      93.4,
+      -216.5
+     ]
+    ]
+   },
+   {
+    "numero": 100,
+    "entre": [
+     "Maipú",
+     "Belgrano"
+    ],
+    "centro": [
+     61.8,
+     -149.8
+    ],
+    "extremos": [
+     [
+      93.4,
+      -216.5
+     ],
+     [
+      30.2,
+      -83.1
+     ]
+    ]
+   }
+  ]
+ },
+ "General Pinto": {
+  "cuadras": [
+   {
+    "numero": 0,
+    "entre": [
+     "",
+     "14 de Julio"
+    ],
+    "centro": [
+     -298,
+     -57.2
+    ],
+    "extremos": [
+     [
+      -321.6,
+      -68.6
+     ],
+     [
+      -274.3,
+      -45.8
+     ]
+    ]
+   },
+   {
+    "numero": 100,
+    "entre": [
+     "14 de Julio",
+     "Chacabuco"
+    ],
+    "centro": [
+     -210.2,
+     -15.6
+    ],
+    "extremos": [
+     [
+      -274.3,
+      -45.8
+     ],
+     [
+      -146.1,
+      14.5
+     ]
+    ]
+   },
+   {
+    "numero": 200,
+    "entre": [
+     "Chacabuco",
+     "Yrigoyen"
+    ],
+    "centro": [
+     -94.2,
+     40.8
+    ],
+    "extremos": [
+     [
+      -146.1,
+      14.5
+     ],
+     [
+      -42.4,
+      67
+     ]
+    ]
+   },
+   {
+    "numero": 300,
+    "entre": [
+     "Yrigoyen",
+     "General Rodríguez"
+    ],
+    "centro": [
+     15.8,
+     95.7
+    ],
+    "extremos": [
+     [
+      -42.4,
+      67
+     ],
+     [
+      74.1,
+      124.3
+     ]
+    ]
+   },
+   {
+    "numero": 400,
+    "entre": [
+     "General Rodríguez",
+     "9 de Julio"
+    ],
+    "centro": [
+     139.2,
+     155.2
+    ],
+    "extremos": [
+     [
+      74.1,
+      124.3
+     ],
+     [
+      204.2,
+      186
+     ]
+    ]
+   },
+   {
+    "numero": 500,
+    "entre": [
+     "9 de Julio",
+     ""
+    ],
+    "centro": [
+     229.3,
+     198.1
+    ],
+    "extremos": [
+     [
+      204.2,
+      186
+     ],
+     [
+      254.5,
+      210.2
+     ]
+    ]
+   }
+  ]
+ },
+ "General Rodríguez": {
+  "cuadras": [
+   {
+    "numero": 0,
+    "entre": [
+     "Maipú",
+     ""
+    ],
+    "centro": [
+     224.5,
+     -189.7
+    ],
+    "extremos": [
+     [
+      210.8,
+      -160.3
+     ],
+     [
+      238.2,
+      -219
+     ]
+    ]
+   },
+   {
+    "numero": 100,
+    "entre": [
+     "Belgrano",
+     "Maipú"
+    ],
+    "centro": [
+     179,
+     -94.6
+    ],
+    "extremos": [
+     [
+      147.2,
+      -28.8
+     ],
+     [
+      210.8,
+      -160.3
+     ]
+    ]
+   },
+   {
+    "numero": 200,
+    "entre": [
+     "General Pinto",
+     "Belgrano"
+    ],
+    "centro": [
+     110.7,
+     47.7
+    ],
+    "extremos": [
+     [
+      74.1,
+      124.3
+     ],
+     [
+      147.2,
+      -28.8
+     ]
+    ]
+   },
+   {
+    "numero": 300,
+    "entre": [
+     "San Martín",
+     "General Pinto"
+    ],
+    "centro": [
+     44.9,
+     189.6
+    ],
+    "extremos": [
+     [
+      15.7,
+      254.9
+     ],
+     [
+      74.1,
+      124.3
+     ]
+    ]
+   },
+   {
+    "numero": 400,
+    "entre": [
+     "",
+     "San Martín"
+    ],
+    "centro": [
+     -1.1,
+     289.2
+    ],
+    "extremos": [
+     [
+      -17.9,
+      323.6
+     ],
+     [
+      15.7,
+      254.9
+     ]
+    ]
+   }
+  ]
+ },
+ "Maipú": {
+  "cuadras": [
+   {
+    "numero": 0,
+    "entre": [
+     "",
+     "14 de Julio"
+    ],
+    "centro": [
+     -163.2,
+     -338
+    ],
+    "extremos": [
+     [
+      -188,
+      -350.2
+     ],
+     [
+      -138.3,
+      -325.8
+     ]
+    ]
+   },
+   {
+    "numero": 100,
+    "entre": [
+     "14 de Julio",
+     "Chacabuco"
+    ],
+    "centro": [
+     -75,
+     -296.1
+    ],
+    "extremos": [
+     [
+      -138.3,
+      -325.8
+     ],
+     [
+      -11.8,
+      -266.3
+     ]
+    ]
+   },
+   {
+    "numero": 200,
+    "entre": [
+     "Chacabuco",
+     "Fuerte Independencia"
+    ],
+    "centro": [
+     40.8,
+     -241.4
+    ],
+    "extremos": [
+     [
+      -11.8,
+      -266.3
+     ],
+     [
+      93.4,
+      -216.5
+     ]
+    ]
+   },
+   {
+    "numero": 300,
+    "entre": [
+     "Fuerte Independencia",
+     "General Rodríguez"
+    ],
+    "centro": [
+     152.1,
+     -188.4
+    ],
+    "extremos": [
+     [
+      93.4,
+      -216.5
+     ],
+     [
+      210.8,
+      -160.3
+     ]
+    ]
+   },
+   {
+    "numero": 400,
+    "entre": [
+     "General Rodríguez",
+     "9 de Julio"
+    ],
+    "centro": [
+     274.9,
+     -129.4
+    ],
+    "extremos": [
+     [
+      210.8,
+      -160.3
+     ],
+     [
+      339,
+      -98.5
+     ]
+    ]
+   },
+   {
+    "numero": 500,
+    "entre": [
+     "9 de Julio",
+     ""
+    ],
+    "centro": [
+     364.4,
+     -86.7
+    ],
+    "extremos": [
+     [
+      339,
+      -98.5
+     ],
+     [
+      389.8,
+      -74.9
+     ]
+    ]
+   }
+  ]
+ },
+ "San Martín": {
+  "cuadras": [
+   {
+    "numero": 0,
+    "entre": [
+     "14 de Julio",
+     ""
+    ],
+    "centro": [
+     -360.8,
+     74.6
+    ],
+    "extremos": [
+     [
+      -337.3,
+      85.7
+     ],
+     [
+      -384.3,
+      63.4
+     ]
+    ]
+   },
+   {
+    "numero": 100,
+    "entre": [
+     "Chacabuco",
+     "14 de Julio"
+    ],
+    "centro": [
+     -273.4,
+     116.6
+    ],
+    "extremos": [
+     [
+      -209.5,
+      147.4
+     ],
+     [
+      -337.3,
+      85.7
+     ]
+    ]
+   },
+   {
+    "numero": 200,
+    "entre": [
+     "Yrigoyen",
+     "Chacabuco"
+    ],
+    "centro": [
+     -156.8,
+     173.5
+    ],
+    "extremos": [
+     [
+      -104,
+      199.5
+     ],
+     [
+      -209.5,
+      147.4
+     ]
+    ]
+   },
+   {
+    "numero": 300,
+    "entre": [
+     "General Rodríguez",
+     "Yrigoyen"
+    ],
+    "centro": [
+     -44.1,
+     227.2
+    ],
+    "extremos": [
+     [
+      15.7,
+      254.9
+     ],
+     [
+      -104,
+      199.5
+     ]
+    ]
+   },
+   {
+    "numero": 400,
+    "entre": [
+     "9 de Julio",
+     "General Rodríguez"
+    ],
+    "centro": [
+     79.2,
+     285.3
+    ],
+    "extremos": [
+     [
+      142.7,
+      315.6
+     ],
+     [
+      15.7,
+      254.9
+     ]
+    ]
+   },
+   {
+    "numero": 500,
+    "entre": [
+     "",
+     "9 de Julio"
+    ],
+    "centro": [
+     167.9,
+     327.6
+    ],
+    "extremos": [
+     [
+      193.1,
+      339.6
+     ],
+     [
+      142.7,
+      315.6
+     ]
+    ]
+   }
+  ]
+ },
+ "Yrigoyen": {
+  "cuadras": [
+   {
+    "numero": 0,
+    "entre": [
+     "General Pinto",
+     "San Martín"
+    ],
+    "centro": [
+     -73.2,
+     133.3
+    ],
+    "extremos": [
+     [
+      -42.4,
+      67
+     ],
+     [
+      -104,
+      199.5
+     ]
+    ]
+   },
+   {
+    "numero": 100,
+    "entre": [
+     "San Martín",
+     ""
+    ],
+    "centro": [
+     -119.9,
+     233.6
+    ],
+    "extremos": [
+     [
+      -104,
+      199.5
+     ],
+     [
+      -135.9,
+      267.6
+     ]
+    ]
+   }
+  ]
+ }
+}

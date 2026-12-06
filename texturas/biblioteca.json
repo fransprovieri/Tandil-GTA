@@ -1,0 +1,1018 @@
+{
+ "version": 1,
+ "receta_gta": {
+  "sat": 0.18,
+  "calido": 0.12,
+  "kmin": 0.7,
+  "simplificar": true
+ },
+ "piezas": [
+  {
+   "id": "revoque_beige_manchado",
+   "categoria": "muros",
+   "archivo": "muros/revoque_beige_manchado.png",
+   "tile": "xy",
+   "m": [
+    2.84,
+    1.72
+   ],
+   "px": [
+    136,
+    82
+   ],
+   "fuente": "edificio-522/concepto.png",
+   "favorita": true,
+   "nota": "revoque pintado con manchas de humedad"
+  },
+  {
+   "id": "revoque_blanco_liso",
+   "categoria": "muros",
+   "archivo": "muros/revoque_blanco_liso.png",
+   "tile": "xy",
+   "m": [
+    9.18,
+    22.86
+   ],
+   "px": [
+    206,
+    512
+   ],
+   "fuente": "hotel-dior/costado.png",
+   "favorita": true,
+   "nota": "medianera lisa, casi plana"
+  },
+  {
+   "id": "revoque_ocre",
+   "categoria": "muros",
+   "archivo": "muros/revoque_ocre.png",
+   "tile": "xy",
+   "m": [
+    21.28,
+    19.15
+   ],
+   "px": [
+    512,
+    461
+   ],
+   "fuente": "escuela/e1_limpia.png",
+   "favorita": false,
+   "nota": "revoque ocre gastado",
+   "archivo_gta": "muros/revoque_ocre_gta.png"
+  },
+  {
+   "id": "revoque_descascarado",
+   "categoria": "muros",
+   "archivo": "muros/revoque_descascarado.png",
+   "tile": "xy",
+   "m": [
+    3.0,
+    3.67
+   ],
+   "px": [
+    90,
+    110
+   ],
+   "fuente": "iglesia/lado_fuerte_limpia.png",
+   "favorita": false,
+   "nota": "revoque viejo con parches",
+   "archivo_gta": "muros/revoque_descascarado_gta.png"
+  },
+  {
+   "id": "piedra_almohadillada",
+   "categoria": "muros",
+   "archivo": "muros/piedra_almohadillada.png",
+   "tile": "xy",
+   "m": [
+    3.0,
+    4.67
+   ],
+   "px": [
+    135,
+    210
+   ],
+   "fuente": "municipio/m1_limpia.png",
+   "favorita": false,
+   "nota": "buñado horizontal, planta baja",
+   "archivo_gta": "muros/piedra_almohadillada_gta.png"
+  },
+  {
+   "id": "pilar_gris_oscuro",
+   "categoria": "muros",
+   "archivo": "muros/pilar_gris_oscuro.png",
+   "tile": "xy",
+   "m": [
+    1.73,
+    1.79
+   ],
+   "px": [
+    83,
+    86
+   ],
+   "fuente": "edificio-522/concepto.png",
+   "favorita": true,
+   "nota": "revestimiento oscuro de la caja de escalera"
+  },
+  {
+   "id": "ventana_persiana_balcon",
+   "categoria": "ventanas",
+   "archivo": "ventanas/ventana_persiana_balcon.png",
+   "tile": "",
+   "m": [
+    2.76,
+    1.94
+   ],
+   "px": [
+    133,
+    93
+   ],
+   "fuente": "edificio-522/concepto.png",
+   "favorita": true,
+   "nota": "persiana + balcón de hierro con círculos"
+  },
+  {
+   "id": "ventana_persiana_balcon_aire",
+   "categoria": "ventanas",
+   "archivo": "ventanas/ventana_persiana_balcon_aire.png",
+   "tile": "",
+   "m": [
+    2.84,
+    1.94
+   ],
+   "px": [
+    136,
+    93
+   ],
+   "fuente": "edificio-522/concepto.png",
+   "favorita": true,
+   "nota": "igual, con aire acondicionado split"
+  },
+  {
+   "id": "ventana_bow_aire",
+   "categoria": "ventanas",
+   "archivo": "ventanas/ventana_bow_aire.png",
+   "tile": "",
+   "m": [
+    3.57,
+    3.02
+   ],
+   "px": [
+    171,
+    145
+   ],
+   "fuente": "hotel-dior/frente.png",
+   "favorita": true,
+   "nota": "módulo de piso: ventana saliente + aire de ventana"
+  },
+  {
+   "id": "ventana_arco_columnas",
+   "categoria": "ventanas",
+   "archivo": "ventanas/ventana_arco_columnas.png",
+   "tile": "",
+   "m": [
+    3.8,
+    7.35
+   ],
+   "px": [
+    100,
+    193
+   ],
+   "fuente": "banco/frente.png",
+   "favorita": true,
+   "nota": "ventanal con arco y herrería verde"
+  },
+  {
+   "id": "ventana_arco_piedra",
+   "categoria": "ventanas",
+   "archivo": "ventanas/ventana_arco_piedra.png",
+   "tile": "",
+   "m": [
+    2.56,
+    4.11
+   ],
+   "px": [
+    115,
+    185
+   ],
+   "fuente": "municipio/m1_limpia.png",
+   "favorita": false,
+   "nota": "ventana con arco y marco de piedra",
+   "archivo_gta": "ventanas/ventana_arco_piedra_gta.png"
+  },
+  {
+   "id": "ventana_alta_balaustre",
+   "categoria": "ventanas",
+   "archivo": "ventanas/ventana_alta_balaustre.png",
+   "tile": "",
+   "m": [
+    2.78,
+    5.33
+   ],
+   "px": [
+    125,
+    240
+   ],
+   "fuente": "municipio/m1_limpia.png",
+   "favorita": false,
+   "nota": "ventana alta con ménsula y balaustrada",
+   "archivo_gta": "ventanas/ventana_alta_balaustre_gta.png"
+  },
+  {
+   "id": "ventana_escuela_alta",
+   "categoria": "ventanas",
+   "archivo": "ventanas/ventana_escuela_alta.png",
+   "tile": "",
+   "m": [
+    1.49,
+    3.51
+   ],
+   "px": [
+    70,
+    165
+   ],
+   "fuente": "escuela/e2_limpia.png",
+   "favorita": false,
+   "nota": "ventana alta con alféizar",
+   "archivo_gta": "ventanas/ventana_escuela_alta_gta.png"
+  },
+  {
+   "id": "ventana_escuela_baja",
+   "categoria": "ventanas",
+   "archivo": "ventanas/ventana_escuela_baja.png",
+   "tile": "",
+   "m": [
+    1.49,
+    3.3
+   ],
+   "px": [
+    70,
+    155
+   ],
+   "fuente": "escuela/e2_limpia.png",
+   "favorita": false,
+   "nota": "ventana planta baja con postigos",
+   "archivo_gta": "ventanas/ventana_escuela_baja_gta.png"
+  },
+  {
+   "id": "ventana_rejas",
+   "categoria": "ventanas",
+   "archivo": "ventanas/ventana_rejas.png",
+   "tile": "",
+   "m": [
+    1.83,
+    2.83
+   ],
+   "px": [
+    55,
+    85
+   ],
+   "fuente": "iglesia/lado_fuerte_limpia.png",
+   "favorita": false,
+   "nota": "ventana con reja",
+   "archivo_gta": "ventanas/ventana_rejas_gta.png"
+  },
+  {
+   "id": "ventana_arco_rejas",
+   "categoria": "ventanas",
+   "archivo": "ventanas/ventana_arco_rejas.png",
+   "tile": "",
+   "m": [
+    2.1,
+    3.83
+   ],
+   "px": [
+    63,
+    115
+   ],
+   "fuente": "iglesia/lado_fuerte_limpia.png",
+   "favorita": false,
+   "nota": "ventana con arco de medio punto y reja",
+   "archivo_gta": "ventanas/ventana_arco_rejas_gta.png"
+  },
+  {
+   "id": "puerta_edificio_522",
+   "categoria": "puertas",
+   "archivo": "puertas/puerta_edificio_522.png",
+   "tile": "",
+   "m": [
+    2.76,
+    3.21
+   ],
+   "px": [
+    133,
+    154
+   ],
+   "fuente": "edificio-522/concepto.png",
+   "favorita": true,
+   "nota": "puerta de edificio de departamentos"
+  },
+  {
+   "id": "cochera_rejas",
+   "categoria": "puertas",
+   "archivo": "puertas/cochera_rejas.png",
+   "tile": "",
+   "m": [
+    3.88,
+    3.21
+   ],
+   "px": [
+    186,
+    154
+   ],
+   "fuente": "edificio-522/concepto.png",
+   "favorita": true,
+   "nota": "portón de cochera con rejas"
+  },
+  {
+   "id": "entrada_vidrio",
+   "categoria": "puertas",
+   "archivo": "puertas/entrada_vidrio.png",
+   "tile": "",
+   "m": [
+    4.29,
+    3.06
+   ],
+   "px": [
+    206,
+    147
+   ],
+   "fuente": "hotel-dior/frente.png",
+   "favorita": true,
+   "nota": "entrada de vidrio de hotel"
+  },
+  {
+   "id": "puerta_banco",
+   "categoria": "puertas",
+   "archivo": "puertas/puerta_banco.png",
+   "tile": "",
+   "m": [
+    3.61,
+    5.67
+   ],
+   "px": [
+    95,
+    149
+   ],
+   "fuente": "banco/frente.png",
+   "favorita": true,
+   "nota": "puerta de madera verde"
+  },
+  {
+   "id": "puerta_municipio",
+   "categoria": "puertas",
+   "archivo": "puertas/puerta_municipio.png",
+   "tile": "",
+   "m": [
+    2.78,
+    4.11
+   ],
+   "px": [
+    125,
+    185
+   ],
+   "fuente": "municipio/m1_limpia.png",
+   "favorita": false,
+   "nota": "puerta de madera con montante",
+   "archivo_gta": "puertas/puerta_municipio_gta.png"
+  },
+  {
+   "id": "puerta_reja_escuela",
+   "categoria": "puertas",
+   "archivo": "puertas/puerta_reja_escuela.png",
+   "tile": "",
+   "m": [
+    1.6,
+    4.36
+   ],
+   "px": [
+    75,
+    205
+   ],
+   "fuente": "escuela/e2_limpia.png",
+   "favorita": false,
+   "nota": "puerta de hierro forjado",
+   "archivo_gta": "puertas/puerta_reja_escuela_gta.png"
+  },
+  {
+   "id": "puerta_iglesia_lateral",
+   "categoria": "puertas",
+   "archivo": "puertas/puerta_iglesia_lateral.png",
+   "tile": "",
+   "m": [
+    1.73,
+    3.83
+   ],
+   "px": [
+    52,
+    115
+   ],
+   "fuente": "iglesia/lado_fuerte_limpia.png",
+   "favorita": false,
+   "nota": "puerta lateral simple",
+   "archivo_gta": "puertas/puerta_iglesia_lateral_gta.png"
+  },
+  {
+   "id": "vidriera_local",
+   "categoria": "locales",
+   "archivo": "locales/vidriera_local.png",
+   "tile": "x",
+   "m": [
+    6.72,
+    3.21
+   ],
+   "px": [
+    322,
+    154
+   ],
+   "fuente": "edificio-522/concepto.png",
+   "favorita": true,
+   "nota": "local con vidriera oscura y cartel"
+  },
+  {
+   "id": "vidriera_hotel",
+   "categoria": "locales",
+   "archivo": "locales/vidriera_hotel.png",
+   "tile": "x",
+   "m": [
+    8.29,
+    2.45
+   ],
+   "px": [
+    398,
+    118
+   ],
+   "fuente": "hotel-dior/frente.png",
+   "favorita": true,
+   "nota": "paño de vidrio con carpintería"
+  },
+  {
+   "id": "balaustrada_banco",
+   "categoria": "molduras",
+   "archivo": "molduras/balaustrada_banco.png",
+   "tile": "x",
+   "m": [
+    12.55,
+    1.73
+   ],
+   "px": [
+    330,
+    45
+   ],
+   "fuente": "banco/frente.png",
+   "favorita": true,
+   "nota": "balaustrada del remate"
+  },
+  {
+   "id": "cornisa_banco",
+   "categoria": "molduras",
+   "archivo": "molduras/cornisa_banco.png",
+   "tile": "x",
+   "m": [
+    12.93,
+    1.8
+   ],
+   "px": [
+    340,
+    47
+   ],
+   "fuente": "banco/frente.png",
+   "favorita": true,
+   "nota": "cornisa + friso con ménsulas"
+  },
+  {
+   "id": "zocalo_rejas_banco",
+   "categoria": "molduras",
+   "archivo": "molduras/zocalo_rejas_banco.png",
+   "tile": "x",
+   "m": [
+    13.69,
+    2.58
+   ],
+   "px": [
+    360,
+    68
+   ],
+   "fuente": "banco/frente.png",
+   "favorita": true,
+   "nota": "zócalo de piedra con rejas de sótano"
+  },
+  {
+   "id": "balaustrada_municipio",
+   "categoria": "molduras",
+   "archivo": "molduras/balaustrada_municipio.png",
+   "tile": "x",
+   "m": [
+    2.67,
+    0.67
+   ],
+   "px": [
+    120,
+    30
+   ],
+   "fuente": "municipio/m1_limpia.png",
+   "favorita": false,
+   "nota": "balaustrada de balcón",
+   "archivo_gta": "molduras/balaustrada_municipio_gta.png"
+  },
+  {
+   "id": "cornisa_municipio",
+   "categoria": "molduras",
+   "archivo": "molduras/cornisa_municipio.png",
+   "tile": "x",
+   "m": [
+    11.33,
+    2.0
+   ],
+   "px": [
+    510,
+    90
+   ],
+   "fuente": "municipio/m1_limpia.png",
+   "favorita": false,
+   "nota": "cornisa con dentículos",
+   "archivo_gta": "molduras/cornisa_municipio_gta.png"
+  },
+  {
+   "id": "zocalo_granito",
+   "categoria": "molduras",
+   "archivo": "molduras/zocalo_granito.png",
+   "tile": "x",
+   "m": [
+    13.11,
+    2.04
+   ],
+   "px": [
+    512,
+    80
+   ],
+   "fuente": "municipio/m1_limpia.png",
+   "favorita": false,
+   "nota": "zócalo de granito gris",
+   "archivo_gta": "molduras/zocalo_granito_gta.png"
+  },
+  {
+   "id": "cornisa_escuela",
+   "categoria": "molduras",
+   "archivo": "molduras/cornisa_escuela.png",
+   "tile": "x",
+   "m": [
+    7.23,
+    1.53
+   ],
+   "px": [
+    340,
+    72
+   ],
+   "fuente": "escuela/e2_limpia.png",
+   "favorita": false,
+   "nota": "cornisa simple",
+   "archivo_gta": "molduras/cornisa_escuela_gta.png"
+  },
+  {
+   "id": "zocalo_escuela",
+   "categoria": "molduras",
+   "archivo": "molduras/zocalo_escuela.png",
+   "tile": "x",
+   "m": [
+    7.23,
+    2.17
+   ],
+   "px": [
+    340,
+    102
+   ],
+   "fuente": "escuela/e2_limpia.png",
+   "favorita": false,
+   "nota": "zócalo de revoque",
+   "archivo_gta": "molduras/zocalo_escuela_gta.png"
+  },
+  {
+   "id": "cornisa_iglesia",
+   "categoria": "molduras",
+   "archivo": "molduras/cornisa_iglesia.png",
+   "tile": "x",
+   "m": [
+    21.0,
+    1.07
+   ],
+   "px": [
+    512,
+    26
+   ],
+   "fuente": "iglesia/lado_fuerte_limpia.png",
+   "favorita": false,
+   "nota": "cornisa fina",
+   "archivo_gta": "molduras/cornisa_iglesia_gta.png"
+  },
+  {
+   "id": "toldo_fijo",
+   "categoria": "molduras",
+   "archivo": "molduras/toldo_fijo.png",
+   "tile": "x",
+   "m": [
+    7.46,
+    1.64
+   ],
+   "px": [
+    358,
+    79
+   ],
+   "fuente": "edificio-522/concepto.png",
+   "favorita": true,
+   "nota": "marquesina/toldo de material"
+  },
+  {
+   "id": "marquesina_hotel",
+   "categoria": "molduras",
+   "archivo": "molduras/marquesina_hotel.png",
+   "tile": "x",
+   "m": [
+    15.1,
+    1.9
+   ],
+   "px": [
+    512,
+    64
+   ],
+   "fuente": "hotel-dior/frente.png",
+   "favorita": true,
+   "nota": "marquesina con luces abajo"
+  },
+  {
+   "id": "columna_jonica_banco",
+   "categoria": "columnas",
+   "archivo": "columnas/columna_jonica_banco.png",
+   "tile": "y",
+   "m": [
+    1.37,
+    8.14
+   ],
+   "px": [
+    36,
+    214
+   ],
+   "fuente": "banco/frente.png",
+   "favorita": true,
+   "nota": "columna con capitel"
+  },
+  {
+   "id": "columna_municipio",
+   "categoria": "columnas",
+   "archivo": "columnas/columna_municipio.png",
+   "tile": "y",
+   "m": [
+    0.82,
+    5.78
+   ],
+   "px": [
+    37,
+    260
+   ],
+   "fuente": "municipio/m1_limpia.png",
+   "favorita": false,
+   "nota": "columna con capitel",
+   "archivo_gta": "columnas/columna_municipio_gta.png"
+  },
+  {
+   "id": "chapa_curva",
+   "categoria": "techos",
+   "archivo": "techos/chapa_curva.png",
+   "tile": "x",
+   "m": [
+    24.33,
+    2.9
+   ],
+   "px": [
+    512,
+    61
+   ],
+   "fuente": "iglesia/lado_fuerte_limpia.png",
+   "favorita": false,
+   "nota": "techo de chapa de la nave",
+   "archivo_gta": "techos/chapa_curva_gta.png"
+  },
+  {
+   "id": "baranda_azotea",
+   "categoria": "techos",
+   "archivo": "techos/baranda_azotea.png",
+   "tile": "x",
+   "m": [
+    8.06,
+    1.94
+   ],
+   "px": [
+    387,
+    93
+   ],
+   "fuente": "hotel-dior/frente.png",
+   "favorita": true,
+   "nota": "baranda metálica + equipos de aire"
+  },
+  {
+   "id": "aire_split",
+   "categoria": "detalles",
+   "archivo": "detalles/aire_split.png",
+   "tile": "",
+   "m": [
+    1.07,
+    0.75
+   ],
+   "px": [
+    52,
+    36
+   ],
+   "fuente": "edificio-522/concepto.png",
+   "favorita": true,
+   "nota": "unidad exterior de aire split"
+  },
+  {
+   "id": "aire_ventana",
+   "categoria": "detalles",
+   "archivo": "detalles/aire_ventana.png",
+   "tile": "",
+   "m": [
+    0.92,
+    0.82
+   ],
+   "px": [
+    44,
+    39
+   ],
+   "fuente": "hotel-dior/frente.png",
+   "favorita": true,
+   "nota": "aire de ventana"
+  },
+  {
+   "id": "rejilla_ventilacion",
+   "categoria": "detalles",
+   "archivo": "detalles/rejilla_ventilacion.png",
+   "tile": "",
+   "m": [
+    0.55,
+    0.41
+   ],
+   "px": [
+    26,
+    20
+   ],
+   "fuente": "hotel-dior/costado.png",
+   "favorita": true,
+   "nota": "rejilla de ventilación"
+  },
+  {
+   "id": "reloj",
+   "categoria": "detalles",
+   "archivo": "detalles/reloj.png",
+   "tile": "",
+   "m": [
+    2.67,
+    1.67
+   ],
+   "px": [
+    120,
+    75
+   ],
+   "fuente": "municipio/m1_limpia.png",
+   "favorita": false,
+   "nota": "reloj con ornamento",
+   "archivo_gta": "detalles/reloj_gta.png"
+  },
+  {
+   "id": "piedra_municipio",
+   "categoria": "materiales",
+   "archivo": "materiales/piedra_municipio.png",
+   "tile": "xy",
+   "m": [
+    3,
+    3
+   ],
+   "px": [
+    256,
+    256
+   ],
+   "fuente": "municipio/tile_piedra.png",
+   "favorita": false,
+   "nota": "procedural (ruido + color), repetible"
+  },
+  {
+   "id": "granito_municipio",
+   "categoria": "materiales",
+   "archivo": "materiales/granito_municipio.png",
+   "tile": "xy",
+   "m": [
+    2,
+    2
+   ],
+   "px": [
+    240,
+    110
+   ],
+   "fuente": "municipio/tile_granito.png",
+   "favorita": false,
+   "nota": "procedural (ruido + color), repetible"
+  },
+  {
+   "id": "vereda_municipio",
+   "categoria": "materiales",
+   "archivo": "materiales/vereda_municipio.png",
+   "tile": "xy",
+   "m": [
+    2,
+    2
+   ],
+   "px": [
+    256,
+    256
+   ],
+   "fuente": "municipio/tile_vereda.png",
+   "favorita": false,
+   "nota": "procedural (ruido + color), repetible"
+  },
+  {
+   "id": "pasto_municipio",
+   "categoria": "materiales",
+   "archivo": "materiales/pasto_municipio.png",
+   "tile": "xy",
+   "m": [
+    3,
+    3
+   ],
+   "px": [
+    256,
+    256
+   ],
+   "fuente": "municipio/tile_pasto.png",
+   "favorita": false,
+   "nota": "procedural (ruido + color), repetible"
+  },
+  {
+   "id": "ligustro_municipio",
+   "categoria": "materiales",
+   "archivo": "materiales/ligustro_municipio.png",
+   "tile": "xy",
+   "m": [
+    2,
+    2
+   ],
+   "px": [
+    256,
+    256
+   ],
+   "fuente": "municipio/tile_ligustro.png",
+   "favorita": false,
+   "nota": "procedural (ruido + color), repetible"
+  },
+  {
+   "id": "tierra_municipio",
+   "categoria": "materiales",
+   "archivo": "materiales/tierra_municipio.png",
+   "tile": "xy",
+   "m": [
+    3,
+    3
+   ],
+   "px": [
+    256,
+    256
+   ],
+   "fuente": "municipio/tile_tierra.png",
+   "favorita": false,
+   "nota": "procedural (ruido + color), repetible"
+  },
+  {
+   "id": "metal_municipio",
+   "categoria": "materiales",
+   "archivo": "materiales/metal_municipio.png",
+   "tile": "xy",
+   "m": [
+    2,
+    2
+   ],
+   "px": [
+    256,
+    256
+   ],
+   "fuente": "municipio/tile_metal.png",
+   "favorita": false,
+   "nota": "procedural (ruido + color), repetible"
+  },
+  {
+   "id": "techo_municipio",
+   "categoria": "materiales",
+   "archivo": "materiales/techo_municipio.png",
+   "tile": "xy",
+   "m": [
+    5,
+    5
+   ],
+   "px": [
+    256,
+    256
+   ],
+   "fuente": "municipio/tile_techo.png",
+   "favorita": false,
+   "nota": "procedural (ruido + color), repetible"
+  },
+  {
+   "id": "revoque_escuela",
+   "categoria": "materiales",
+   "archivo": "materiales/revoque_escuela.png",
+   "tile": "xy",
+   "m": [
+    3,
+    3
+   ],
+   "px": [
+    256,
+    256
+   ],
+   "fuente": "escuela/tile_revoque.png",
+   "favorita": false,
+   "nota": "procedural (ruido + color), repetible"
+  },
+  {
+   "id": "rampa_escuela",
+   "categoria": "materiales",
+   "archivo": "materiales/rampa_escuela.png",
+   "tile": "xy",
+   "m": [
+    2,
+    2
+   ],
+   "px": [
+    2200,
+    220
+   ],
+   "fuente": "escuela/tile_rampa.png",
+   "favorita": false,
+   "nota": "procedural (ruido + color), repetible"
+  },
+  {
+   "id": "baranda_escuela",
+   "categoria": "materiales",
+   "archivo": "materiales/baranda_escuela.png",
+   "tile": "xy",
+   "m": [
+    1,
+    1
+   ],
+   "px": [
+    256,
+    256
+   ],
+   "fuente": "escuela/tile_baranda.png",
+   "favorita": false,
+   "nota": "procedural (ruido + color), repetible"
+  },
+  {
+   "id": "pizarra_iglesia",
+   "categoria": "materiales",
+   "archivo": "materiales/pizarra_iglesia.png",
+   "tile": "xy",
+   "m": [
+    3,
+    3
+   ],
+   "px": [
+    190,
+    150
+   ],
+   "fuente": "iglesia/tile_pizarra.png",
+   "favorita": false,
+   "nota": "procedural (ruido + color), repetible"
+  },
+  {
+   "id": "chapa_iglesia",
+   "categoria": "materiales",
+   "archivo": "materiales/chapa_iglesia.png",
+   "tile": "xy",
+   "m": [
+    4,
+    4
+   ],
+   "px": [
+    600,
+    110
+   ],
+   "fuente": "iglesia/tile_chapa.png",
+   "favorita": false,
+   "nota": "procedural (ruido + color), repetible"
+  },
+  {
+   "id": "chapa_banco",
+   "categoria": "materiales",
+   "archivo": "materiales/chapa_banco.png",
+   "tile": "xy",
+   "m": [
+    4,
+    4
+   ],
+   "px": [
+    256,
+    256
+   ],
+   "fuente": "banco/tile_chapa.png",
+   "favorita": false,
+   "nota": "procedural (ruido + color), repetible"
+  }
+ ]
+}

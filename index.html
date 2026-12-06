@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+    <title>Plaza Independencia — Tandil</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#15120e" />
+    <style>html,body{background:#d9c9b0;height:100%;margin:0;font-family:system-ui,sans-serif;overflow:hidden}#app{position:fixed;inset:0}.hud{color:#fff;text-shadow:0 1px 3px #000a;pointer-events:none;font-size:12px;position:fixed}#info{max-width:70vw;bottom:10px;left:10px}#credit{bottom:10px;right:10px}#help{opacity:.85;top:10px;left:10px}canvas{touch-action:none;display:block}#app canvas{width:100%!important;height:100%!important}#touch{pointer-events:none;display:none;position:fixed;inset:0}#stick-base{background:#ffffff1f;border:2px solid #ffffff73;border-radius:50%;width:110px;height:110px;display:none;position:absolute}#stick-base.home{opacity:.55}#stick-knob{background:#ffffff8c;border-radius:50%;width:50px;height:50px;position:absolute;top:30px;left:30px}#loading{z-index:10;color:#f2e6cf;background:radial-gradient(#3a3328 0%,#15120e 100%);flex-direction:column;justify-content:center;align-items:center;gap:14px;font-family:Arial Black,Impact,system-ui,sans-serif;transition:opacity .6s;display:flex;position:fixed;inset:0}#loading.done{opacity:0;pointer-events:none}#loading h1{letter-spacing:.04em;text-transform:uppercase;color:#e8d9b5;text-shadow:3px 3px #000,-1px -1px #000,1px -1px #000,-1px 1px #000;margin:0;font-size:clamp(28px,7vw,64px)}#loading .sub{opacity:.75;margin-top:-8px;font-family:system-ui,sans-serif;font-size:14px}#loading .bar{background:#2a241c;border:2px solid #000;width:min(420px,80vw);height:14px;box-shadow:0 0 0 2px #8a7a5a}#loading .bar>i{background:linear-gradient(#c9e07a,#7fa33a);width:0;height:100%;transition:width .25s;display:block}#loading .row{opacity:.8;justify-content:space-between;gap:12px;width:min(420px,80vw);font-family:system-ui,sans-serif;font-size:12px;display:flex}#loading .what{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}#loading.error .bar>i{background:#b33}#rotate{z-index:20;color:#f2e6cf;text-align:center;background:#0f0c09ed;flex-direction:column;justify-content:center;align-items:center;gap:18px;padding:24px;font-family:Arial Black,Impact,system-ui,sans-serif;font-size:22px;display:none;position:fixed;inset:0}#rotate .ico{font-size:64px;animation:2s ease-in-out infinite girar}#rotate small{opacity:.75;font-family:system-ui,sans-serif;font-size:14px}@keyframes girar{0%,30%{transform:rotate(0)}60%,to{transform:rotate(-90deg)}}</style>
+    <script type="module" crossorigin src="./assets/main-Cwdc3jjh.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
+    <link rel="modulepreload" crossorigin href="./assets/BufferGeometryUtils-DQDB5c6B.js">
+    <link rel="modulepreload" crossorigin href="./assets/GLTFLoader-BS0tZeRS.js">
+    <link rel="modulepreload" crossorigin href="./assets/input-DKsBzPme.js">
+    <link rel="modulepreload" crossorigin href="./assets/modelLoader-B5C3ZYge.js">
+    <link rel="modulepreload" crossorigin href="./assets/grime-Bqd5hV05.js">
+  </head>
+  <body>
+    <div id="loading">
+      <h1>Tandil</h1>
+      <div class="sub">Plaza Independencia</div>
+      <div class="bar"><i></i></div>
+      <div class="row"><span class="what">Cargando mapa…</span><span class="pct">0%</span></div>
+    </div>
+    <div id="rotate"><div class="ico">📱</div><div>Girá el celular</div><small>El juego se ve en horizontal · tocá para pantalla completa</small></div>
+    <div id="app"></div>
+    <div id="touch"><div id="stick-base"><div id="stick-knob"></div></div></div>
+    <div id="help" class="hud"></div>
+    <div id="info" class="hud">Cargando mapa…</div>
+    <div id="fps" class="hud" style="right: 10px; top: 10px; display: none"></div>
+    <div id="credit" class="hud">© OpenStreetMap contributors</div>
+    <script>
+      // errores a la vista (en el celular no hay consola): cartel rojo abajo, se cierra tocándolo
+      (() => {
+        let box = null;
+        const mostrar = (m) => {
+          if (!box) { box = document.createElement('div'); box.id = 'errores'; box.style.cssText = 'position:fixed;left:8px;right:8px;bottom:8px;z-index:99;background:rgba(150,20,20,.92);color:#fff;font:12px/1.35 monospace;padding:8px;border-radius:6px;max-height:40vh;overflow:auto;white-space:pre-wrap'; box.onclick = () => { box.remove(); box = null; }; document.body.appendChild(box); }
+          box.textContent += (box.textContent ? '\n' : '') + m;
+        };
+        addEventListener('error', (e) => mostrar('Error: ' + (e.message || e.target?.src || e.target?.href || '?') + (e.filename ? ' (' + e.filename.split('/').pop() + ':' + e.lineno + ')' : '')), true);
+        addEventListener('unhandledrejection', (e) => mostrar('Error: ' + (e.reason?.message || e.reason)));
+        const ce = console.error; console.error = (...a) => { ce(...a); mostrar(a.map((x) => x?.message || String(x)).join(' ')); };
+      })();
+    </script>
+  </body>
+</html>

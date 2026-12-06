@@ -1,0 +1,17 @@
+{
+ "cell": 30.0,
+ "nx": 1446,
+ "ny": 1448,
+ "x0": -23293.681972993003,
+ "y0": -22415.368469406952,
+ "min": 110.94918920072662,
+ "max": 498.44057474759984,
+ "unidad": "dec\u00edmetros sobre min, uint16, fila 0 = sur",
+ "fuente": "AWS Terrain Tiles (Terrarium) z12",
+ "bbox": [
+  -37.53,
+  -59.4,
+  -37.14,
+  -58.91
+ ]
+}

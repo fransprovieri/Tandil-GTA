@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kit de fachadas</title>
+    <style>:root{--bg:#1b1c1f;--panel:#25272b;--line:#383b41;--text:#e9e6df;--muted:#9a978f;--no:#d06a5a;--sel:#f2c14e}*{box-sizing:border-box}html,body{background:var(--bg);color:var(--text);margin:0;font:14px/1.4 system-ui,sans-serif}header{z-index:2;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:baseline;gap:14px;padding:10px 16px;display:flex;position:sticky;top:0}header h1{margin:0;font-size:16px}header p{color:var(--muted);flex-basis:100%;margin:0;font-size:12px}#saved{color:var(--muted);margin-left:auto;font-size:12px}main{padding:8px 16px 40px}h2{color:var(--sel);margin:20px 0 4px;font-size:15px}h2 small{color:var(--muted);font-weight:400}.grid{flex-wrap:wrap;gap:10px;display:flex}.mod{cursor:pointer;color:inherit;font:inherit;background:#000;border:2px solid #0000;border-radius:6px;padding:0;position:relative}.mod img{border-radius:4px;width:auto;height:120px;display:block}.mod .tag{background:#000a;border-radius:4px;padding:1px 6px;font-size:11px;position:absolute;top:4px;left:4px}.mod.off{border-color:var(--no)}.mod.off img{opacity:.3;filter:grayscale()}.mod.off:after{content:"vetado";color:var(--no);place-items:center;font-size:16px;font-weight:700;display:grid;position:absolute;inset:0}.mod:focus-visible{outline:2px solid var(--sel);outline-offset:2px}</style>
+    <script type="module" crossorigin src="./assets/kit-C5nZN0nm.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/modulepreload-polyfill-P2Xu9kJm.js">
+  </head>
+  <body>
+    <header>
+      <h1>Kit de fachadas</h1>
+      <span>vetados <b id="n-off">0</b> de <b id="n-all">0</b></span>
+      <span id="saved">—</span>
+      <p>Hacé clic en un módulo para vetarlo (otro clic lo recupera). Se guarda solo. Después corré <code>npm run kit-build</code> y recargá el juego.</p>
+    </header>
+    <main id="main"></main>
+  </body>
+</html>

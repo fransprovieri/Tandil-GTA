@@ -1,0 +1,10 @@
+{
+  "name": "Tandil GTA",
+  "short_name": "Tandil GTA",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#15120e",
+  "theme_color": "#15120e"
+}
